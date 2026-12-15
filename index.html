@@ -6,53 +6,53 @@
 <title>L.X Log — Каталог</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://image.tmdb.org">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b0a12;--plum:#1a1530;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--text:#f6f3ff;--hint:#a49fbd;--amber:#ffb347;--coral:#ff5d73;--ice:#8fd3ff;--r:22px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--ink);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:120px}
 body.locked{overflow:hidden}
-#ambient{position:fixed;inset:-10%;background:var(--plum) center/cover;filter:blur(75px) saturate(1.7);opacity:.58;transform:scale(1.2);z-index:-2;transition:background-image .6s}
+#ambient{position:fixed;inset:-10%;background:var(--plum) center/cover;filter:blur(75px) saturate(1.7);opacity:.58;transform:scale(1.2);z-index:-2;transition:background-image .5s}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 60% at 50% 0,transparent,var(--ink) 75%),linear-gradient(transparent 40%,var(--ink));z-index:-1}
 .skel{background:linear-gradient(90deg,#1a1530 25%,#2a2447 50%,#1a1530 75%);background-size:200% 100%;animation:sh 1.4s infinite;border-radius:var(--r)}
 @keyframes sh{to{background-position:-200% 0}}
 #skeleton{padding:70px 40px 0;display:none}
 #app{display:none}
-
-/* Верхние кнопки карточки */
-.close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:50;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,18,.55);backdrop-filter:blur(12px);color:#fff;font-size:16px;cursor:pointer;display:none}
+.close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:50;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,18,.62);backdrop-filter:blur(12px);color:#fff;font-size:16px;cursor:pointer;display:none}
 .top-left{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:50;display:none;align-items:center;gap:8px}
-.search-fab,.back-fab,.home-fab{height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(11,10,18,.55);backdrop-filter:blur(12px);color:#fff;font:700 13px Manrope;display:flex;align-items:center;gap:6px;cursor:pointer}
-.back-fab{background:rgba(26,21,48,.82);border-color:rgba(143,211,255,.35)}
+.search-fab,.back-fab,.home-fab{height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(11,10,18,.62);backdrop-filter:blur(12px);color:#fff;font:700 13px Manrope;display:flex;align-items:center;gap:6px;cursor:pointer}
+.back-fab{background:rgba(26,21,48,.86);border-color:rgba(143,211,255,.35)}
 .search-fab:active,.back-fab:active,.home-fab:active,.close:active{transform:scale(.95)}
 
-/* ================= ГЛАВНОЕ МЕНЮ (WEB HOME) ================= */
 #homeView{display:none;max-width:680px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 104px}
 .h-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.h-brand{display:flex;align-items:center;gap:11px}
-.h-logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--coral),#b35cff);display:grid;place-items:center;font:800 15px Unbounded,sans-serif;color:#fff;box-shadow:0 10px 24px -6px rgba(255,93,115,.75),0 1px 0 rgba(255,255,255,.35) inset}
+.h-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.h-logo{position:relative;width:42px;height:42px;border-radius:14px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,var(--coral),#b35cff);display:grid;place-items:center;font:800 15px Unbounded,sans-serif;color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 24px -6px rgba(255,93,115,.65)}
+.h-logo img{width:100%;height:100%;object-fit:cover;display:none}
 .h-brand-txt b{display:block;font:800 17px/1.1 Unbounded,sans-serif;letter-spacing:-.4px;background:linear-gradient(90deg,#fff,#d8ceff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .h-brand-txt small{display:block;font-size:11.5px;color:var(--hint);margin-top:3px}
-.h-top-acts{display:flex;gap:8px}
-.h-icon-btn{height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);color:var(--text);font:700 13px Manrope;display:flex;align-items:center;gap:6px;cursor:pointer}
+.h-top-acts{display:flex;gap:8px;flex-shrink:0}
+.h-icon-btn{height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:700 13px Manrope;display:flex;align-items:center;gap:6px;cursor:pointer}
 .h-icon-btn:active{transform:scale(.94)}
 .h-icon-btn.rnd{background:linear-gradient(135deg,rgba(255,179,71,.2),rgba(255,93,115,.2));border-color:rgba(255,179,71,.4);color:var(--amber)}
 
-.h-search{width:100%;height:48px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);backdrop-filter:blur(16px);padding:0 14px;display:flex;align-items:center;gap:10px;color:var(--hint);font:600 14.5px Manrope;cursor:pointer;margin-bottom:16px;box-shadow:0 12px 30px -18px #000}
+.h-search{width:100%;height:48px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);padding:0 14px;display:flex;align-items:center;gap:10px;color:var(--hint);font:600 14.5px Manrope;cursor:pointer;margin-bottom:16px;box-shadow:0 12px 30px -18px #000}
 .h-search:active{transform:scale(.985);background:rgba(255,255,255,.12);border-color:var(--ice)}
 .h-search span:last-child{margin-left:auto;font-size:11px;font-weight:800;padding:4px 9px;border-radius:9px;background:rgba(143,211,255,.15);color:var(--ice)}
 
-/* Hero Spotlight */
 .hero-wrap{position:relative;margin-bottom:16px}
 .hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;border-radius:26px}
 .hero-track::-webkit-scrollbar{display:none}
-.hero-slide{position:relative;flex:0 0 100%;min-height:282px;border-radius:26px;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(255,255,255,.16);background:var(--plum);display:flex;align-items:flex-end;cursor:pointer;box-shadow:0 28px 54px -20px rgba(0,0,0,.92)}
+.hero-slide{position:relative;flex:0 0 100%;min-height:274px;border-radius:26px;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(255,255,255,.16);background:var(--plum);display:flex;align-items:flex-end;cursor:pointer;box-shadow:0 28px 54px -20px rgba(0,0,0,.92)}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(18px) saturate(1.5) brightness(.5);transform:scale(1.18)}
 .hero-grad{position:absolute;inset:0;background:linear-gradient(95deg,rgba(11,10,18,.95) 0%,rgba(11,10,18,.78) 54%,rgba(11,10,18,.35) 100%),linear-gradient(180deg,rgba(11,10,18,.15) 0%,rgba(11,10,18,.97) 100%)}
 .hero-body{position:relative;z-index:2;display:flex;align-items:flex-end;gap:14px;padding:18px;width:100%}
 .hero-info{flex:1;min-width:0}
 .hero-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
-.hb{padding:4px 9px;border-radius:9px;font:800 10.5px Manrope;backdrop-filter:blur(8px)}
+.hb{padding:4px 9px;border-radius:9px;font:800 10.5px Manrope}
 .hb.hot{background:rgba(255,93,115,.22);border:1px solid rgba(255,93,115,.5);color:#ffb3bd}
 .hb.kp{background:#d96226;color:#fff}
 .hb.tm{background:#e5a00d;color:#140e00}
@@ -62,14 +62,13 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .hero-btns{display:flex;gap:8px;align-items:center}
 .hero-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:13px;background:linear-gradient(100deg,var(--coral),#b35cff);color:#fff;font:800 12.5px Manrope;box-shadow:0 10px 24px -6px rgba(255,93,115,.75)}
 .hero-sub{display:inline-flex;align-items:center;gap:5px;padding:9px 12px;border-radius:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;font:700 12px Manrope}
-.hero-poster{width:112px;aspect-ratio:2/3;border-radius:16px;object-fit:cover;flex-shrink:0;box-shadow:0 20px 36px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.22);background:var(--plum)}
+.hero-poster{width:110px;aspect-ratio:2/3;border-radius:16px;object-fit:cover;flex-shrink:0;box-shadow:0 20px 36px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.22);background:var(--plum)}
 .hero-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
 .hero-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);transition:width .25s,background .25s;cursor:pointer}
 .hero-dot.on{width:22px;background:var(--amber)}
 
-/* Bento плитки быстрого доступа */
-.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-.bcard{position:relative;overflow:hidden;padding:13px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:center;gap:11px;transition:transform .14s}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.bcard{position:relative;overflow:hidden;padding:13px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:center;gap:11px;transition:transform .12s}
 .bcard:active{transform:scale(.96)}
 .bcard-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex-shrink:0;background:rgba(255,255,255,.12)}
 .bcard b{display:block;font:800 13.5px Manrope;color:#fff}
@@ -79,21 +78,34 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .b3{background:linear-gradient(135deg,rgba(143,211,255,.22),rgba(79,70,229,.18))}
 .b4{background:linear-gradient(135deg,rgba(52,211,153,.22),rgba(16,185,129,.12))}
 
-/* Жанровые карточки */
-.g-rail{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 8px;margin:0 -16px}
-.g-rail::-webkit-scrollbar{display:none}
-.g-pill{padding:11px 15px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));color:#fff;font:700 13px Manrope;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:7px;transition:transform .12s,border-color .15s}
-.g-pill:active{transform:scale(.95)}
-.g-pill.on{border-color:var(--ice);background:rgba(143,211,255,.2);color:var(--ice)}
-
-/* Категории */
 .h-cats{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px 16px 12px;margin:0 -16px}
 .h-cats::-webkit-scrollbar{display:none}
-.h-cat{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--hint);font:700 12.5px Manrope;white-space:nowrap;cursor:pointer;transition:.15s}
+.h-cat{padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--hint);font:700 12.5px Manrope;white-space:nowrap;cursor:pointer;outline:none;transition:.12s;display:inline-flex;align-items:center;gap:5px}
 .h-cat.on{background:rgba(143,211,255,.18);border-color:var(--ice);color:var(--ice)}
+.h-cat.g-tab.on{background:linear-gradient(135deg,rgba(255,93,115,.28),rgba(179,92,255,.24));border-color:rgba(255,140,165,.6);color:#fff}
 .h-cat:active{transform:scale(.95)}
 
-/* Секции каруселей */
+.g-grid-rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,1fr);gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 10px;margin:0 -16px;cursor:grab}
+.g-grid-rail:active{cursor:grabbing}
+.g-grid-rail::-webkit-scrollbar{display:none}
+.g-card{position:relative;overflow:hidden;min-width:154px;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(135deg,var(--gc1,rgba(255,255,255,.1)),var(--gc2,rgba(255,255,255,.04)));display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;transition:transform .12s,border-color .15s;box-shadow:0 10px 20px -14px #000}
+.g-card::after{content:"";position:absolute;right:-10px;bottom:-14px;width:44px;height:44px;border-radius:50%;background:var(--gac,rgba(255,255,255,.16));filter:blur(14px);opacity:.45;pointer-events:none}
+.g-card:active{transform:scale(.95)}
+.g-card.on{border-color:var(--gac,var(--ice));box-shadow:0 0 18px -6px var(--gac,var(--ice))}
+.g-ico{width:34px;height:34px;border-radius:11px;background:rgba(11,10,18,.42);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.g-name{font:800 13px/1.2 Manrope;color:#fff;white-space:nowrap}
+
+.g-active-bar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,var(--gc1,rgba(143,211,255,.2)),var(--gc2,rgba(79,70,229,.14)));margin-bottom:12px}
+.g-active-l{display:flex;align-items:center;gap:10px;min-width:0}
+.g-active-l b{display:block;font:800 15px Unbounded,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-active-l small{display:block;font-size:11.5px;color:rgba(255,255,255,.75);margin-top:1px}
+.g-active-acts{display:flex;gap:6px;flex-shrink:0}
+.g-act-btn{height:32px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(11,10,18,.45);color:#fff;font:700 12px Manrope;cursor:pointer}
+.g-act-btn:active{transform:scale(.94)}
+.b-type-pills{display:none;gap:7px;margin-bottom:12px}
+.b-type-pill{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--hint);font:700 12px Manrope;cursor:pointer}
+.b-type-pill.on{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
+
 .h-sec{margin-top:20px}
 .h-sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .h-sec-head h2{font:800 15.5px Unbounded,sans-serif;letter-spacing:-.2px}
@@ -101,12 +113,12 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .h-rail{display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 16px 10px;margin:0 -16px;cursor:grab}
 .h-rail:active{cursor:grabbing}
 .h-rail::-webkit-scrollbar{display:none}
-.mcard{width:120px;flex-shrink:0;scroll-snap-align:start;cursor:pointer;transition:transform .14s;user-select:none}
+.mcard{width:120px;flex-shrink:0;scroll-snap-align:start;cursor:pointer;transition:transform .12s;user-select:none}
 .mcard:active{transform:scale(.95)}
-.mcard-img-wrap{position:relative;width:100%;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--plum);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 26px -10px rgba(0,0,0,.9)}
+.mcard-img-wrap{position:relative;width:100%;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--plum);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 22px -10px rgba(0,0,0,.88)}
 .mcard-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
-.mcard-rat{position:absolute;top:7px;left:7px;padding:2px 6px;border-radius:7px;font:800 10.5px Manrope;background:rgba(11,10,18,.82);backdrop-filter:blur(6px);color:var(--amber);border:1px solid rgba(255,179,71,.35)}
-.mcard-tag{position:absolute;bottom:7px;right:7px;padding:2px 6px;border-radius:7px;font:700 10px Manrope;background:rgba(11,10,18,.84);backdrop-filter:blur(6px);color:var(--ice);border:1px solid rgba(143,211,255,.28)}
+.mcard-rat{position:absolute;top:7px;left:7px;padding:2px 6px;border-radius:7px;font:800 10.5px Manrope;background:rgba(11,10,18,.86);color:var(--amber);border:1px solid rgba(255,179,71,.35)}
+.mcard-tag{position:absolute;bottom:7px;right:7px;padding:2px 6px;border-radius:7px;font:700 10px Manrope;background:rgba(11,10,18,.86);color:var(--ice);border:1px solid rgba(143,211,255,.28)}
 .mcard-rank{position:absolute;top:7px;right:7px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font:800 11px Unbounded,sans-serif;background:rgba(11,10,18,.88);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .mcard-rank.r1{background:linear-gradient(135deg,#ffd700,#ff9800);color:#1a1000;border:0}
 .mcard-rank.r2{background:linear-gradient(135deg,#e2e8f0,#94a3b8);color:#0f172a;border:0}
@@ -114,8 +126,7 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .mcard-t{font:700 12.5px/1.25 Manrope;color:var(--text);margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mcard-y{font-size:11px;color:var(--hint);margin-top:2px}
 
-/* Сетка для жанров/фильтров */
-.h-browse-bar{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px;gap:8px}
+.h-browse-bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px;gap:8px}
 .h-browse-title{font:800 15px Unbounded,sans-serif}
 .h-sort{display:flex;gap:6px}
 .h-sort button{padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--hint);font:700 11.5px Manrope;cursor:pointer}
@@ -131,13 +142,11 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .h-err p{font-size:12.5px;color:var(--hint);line-height:1.45;margin-bottom:14px}
 .h-err button{padding:10px 18px;border-radius:12px;border:0;background:linear-gradient(100deg,var(--coral),#b35cff);color:#fff;font:800 13px Manrope;cursor:pointer}
 
-/* Нижняя плавающая панель на Главной */
-#homeDock{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;max-width:648px;margin:0 auto;display:none;gap:6px;padding:7px;border-radius:22px;background:rgba(20,16,36,.84);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 44px -10px rgba(0,0,0,.9)}
+#homeDock{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;max-width:648px;margin:0 auto;display:none;gap:6px;padding:7px;border-radius:22px;background:rgba(20,16,36,.9);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 44px -10px rgba(0,0,0,.9)}
 #homeDock button,#homeDock a{flex:1;padding:8px 4px;border-radius:15px;border:0;background:transparent;color:var(--hint);font:700 11px Manrope;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;cursor:pointer}
 #homeDock button i,#homeDock a i{font-style:normal;font-size:17px}
 #homeDock button.on{background:rgba(255,255,255,.1);color:#fff}
 
-/* ================= КАРТОЧКА ФИЛЬМА/СЕРИАЛА ================= */
 .stage{perspective:900px;padding:calc(64px + env(safe-area-inset-top)) 0 10px;display:flex;justify-content:center}
 .card3d{position:relative;width:min(64vw,300px);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s ease-out;touch-action:pan-y}
 .card3d img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block;box-shadow:0 2px 0 rgba(255,255,255,.25) inset,0 40px 70px -20px rgba(0,0,0,.9);background:var(--plum)}
@@ -145,29 +154,27 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .glare{position:absolute;inset:0;border-radius:20px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.4),transparent 55%);mix-blend-mode:soft-light;transform:translateZ(2px)}
 .rings{position:absolute;left:50%;bottom:-26px;transform:translate(-50%,0) translateZ(60px);display:flex;gap:10px}
 .ring{--p:0;--c:var(--amber);width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.12) 0);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.6);position:relative}
-.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:rgba(14,12,24,.92);backdrop-filter:blur(8px)}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:rgba(14,12,24,.94)}
 .ring b{position:relative;font:800 15px Unbounded,sans-serif;line-height:1}
 .ring small{position:relative;display:block;font-size:8px;color:var(--hint);text-align:center;margin-top:2px}
 .ring span{position:relative;text-align:center}
 
 .content{padding:46px 18px 0;max-width:640px;margin:0 auto}
 h1{font:800 26px/1.15 Unbounded,sans-serif;text-align:center;letter-spacing:-.5px}
-
 .orig{text-align:center;color:#fff;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-top:10px;opacity:.9;text-shadow:0 2px 10px rgba(255,255,255,.3)}
 .tag{text-align:center;font-size:14px;font-style:italic;font-weight:600;margin-top:12px;line-height:1.5;padding:0 10px;background:linear-gradient(90deg,#ffb347 0%,#ff5d73 50%,#8fd3ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:16px 0}
-.chip{padding:6px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:12.5px;font-weight:600;backdrop-filter:blur(10px)}
+.chip{padding:6px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:12.5px;font-weight:600}
 .chip.hot{background:rgba(255,93,115,.16);border-color:rgba(255,93,115,.5);color:#ffb3bd}
-.resume{display:none;width:100%;margin-bottom:14px;padding:15px;border:none;border-radius:18px;font:800 15px Manrope;color:#1b1000;background:linear-gradient(100deg,var(--amber),#ff8c5a);box-shadow:0 14px 30px -10px rgba(255,150,70,.7);align-items:center;justify-content:center;gap:10px}
+.resume{display:none;width:100%;margin-bottom:14px;padding:15px;border:none;border-radius:18px;font:800 15px Manrope;color:#1b1000;background:linear-gradient(100deg,var(--amber),#ff8c5a);box-shadow:0 14px 30px -10px rgba(255,150,70,.7);align-items:center;justify-content:center;gap:10px;cursor:pointer}
 .resume:active,.cta:active,.dock button:active{transform:scale(.97)}
 .nobase{display:none;padding:14px 16px;border-radius:var(--r);border:1px solid rgba(255,93,115,.5);background:rgba(255,93,115,.1);margin-bottom:14px;font-size:14px;line-height:1.45}
 .nobase span{color:var(--hint);font-size:13px}
 .dock{display:flex;gap:10px;margin-bottom:18px}
-.dock button{flex:1;padding:12px 6px;border-radius:18px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);color:var(--text);font:600 13px Manrope;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.2s}
+.dock button{flex:1;padding:12px 6px;border-radius:18px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:600 13px Manrope;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.12s;cursor:pointer}
 .dock button i{font-style:normal;font-size:20px}
 .dock button.on{background:rgba(255,179,71,.16);border-color:var(--amber);color:var(--amber);box-shadow:0 0 22px -4px rgba(255,179,71,.6)}
-.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:18px;backdrop-filter:blur(16px)}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:18px}
 .row{display:flex;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}
 .row>div:first-child{width:104px;flex-shrink:0;color:var(--hint)}
@@ -175,20 +182,18 @@ h1{font:800 26px/1.15 Unbounded,sans-serif;text-align:center;letter-spacing:-.5p
 h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 .desc{font-size:15px;line-height:1.6;color:#ddd8ee}
 .desc.collapsed{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.more{color:var(--ice);font-weight:700;font-size:14px;margin-top:6px;display:inline-block}
-
+.more{color:var(--ice);font-weight:700;font-size:14px;margin-top:6px;display:inline-block;cursor:pointer}
 .hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 18px 18px;margin:0 -18px;perspective:800px;cursor:grab}
 .hs:active{cursor:grabbing}
 .hs::-webkit-scrollbar{display:none}
-
 .hs img.bd{height:150px;border-radius:14px;scroll-snap-align:center;transform:rotateY(-6deg);box-shadow:0 14px 26px -8px #000;cursor:pointer;transition:transform .2s;user-select:none;-webkit-user-drag:none}
-.sim{width:112px;flex-shrink:0;scroll-snap-align:start;transform:rotateY(-8deg);transform-origin:left;transition:transform .25s;user-select:none;cursor:pointer}
+.sim{width:112px;flex-shrink:0;scroll-snap-align:start;transform:rotateY(-8deg);transform-origin:left;transition:transform .2s;user-select:none;cursor:pointer}
 .sim:active{transform:rotateY(0) scale(.96)}
 .sim img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;box-shadow:0 14px 26px -8px #000;background:var(--plum);user-select:none;-webkit-user-drag:none}
 .sim p{font-size:12px;font-weight:700;margin-top:7px;line-height:1.25}
 .sim small{color:var(--hint);font-size:11px}
 .seasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
-.season{padding:14px 8px;border-radius:16px;text-align:center;background:linear-gradient(160deg,rgba(143,211,255,.18),rgba(255,255,255,.04));border:1px solid var(--line);cursor:pointer;transition:transform .2s,background .2s}
+.season{padding:14px 8px;border-radius:16px;text-align:center;background:linear-gradient(160deg,rgba(143,211,255,.18),rgba(255,255,255,.04));border:1px solid var(--line);cursor:pointer;transition:transform .15s}
 .season:active{transform:scale(.95)}
 .season b{display:block;font:800 15px Unbounded,sans-serif;color:var(--ice)}
 .season small{color:var(--hint);font-size:12px}
@@ -202,37 +207,39 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 .cta:disabled{opacity:.55;animation:none}
 @keyframes pulse{50%{box-shadow:0 16px 46px -6px rgba(179,92,255,.85),0 1px 0 rgba(255,255,255,.4) inset}}
 
-#lb{position:fixed;inset:0;z-index:200;background:rgba(5,4,10,.96);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(5,4,10,.96);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s}
 #lb.open{opacity:1;pointer-events:auto}
-#lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:14px;box-shadow:0 30px 70px -10px #000;transform:scale(.94);transition:transform .25s,opacity .2s}
+#lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:14px;box-shadow:0 30px 70px -10px #000;transform:scale(.94);transition:transform .22s,opacity .18s}
 #lb.open img{transform:scale(1)}
 #lb img.swap{opacity:0}
-.lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font-size:17px}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font-size:20px;backdrop-filter:blur(8px)}
+.lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font-size:17px;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer}
 .lb-nav.l{left:10px}.lb-nav.r{right:10px}
-.lb-nav:active{background:rgba(255,255,255,.25)}
 .lb-count{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;color:var(--hint);font-weight:600}
 
-#sheetBack{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .28s}
-#sheetBack.open{opacity:1;pointer-events:auto}
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:160;max-width:640px;margin:0 auto;height:72vh;display:flex;flex-direction:column;background:rgba(22,18,40,.94);backdrop-filter:blur(26px) saturate(1.4);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.8);transform:translateY(105%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
-#sheet.open{transform:translateY(0)}
+#sheetBack,#genresBack{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.58);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s}
+#sheetBack.open,#genresBack.open{opacity:1;pointer-events:auto}
+#sheet,#genresSheet{position:fixed;left:0;right:0;bottom:0;z-index:160;max-width:640px;margin:0 auto;height:74vh;display:flex;flex-direction:column;background:rgba(22,18,40,.96);backdrop-filter:blur(26px) saturate(1.4);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.85);transform:translateY(105%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+#genresSheet{z-index:165;height:auto;max-height:78vh}
+#sheet.open,#genresSheet.open{transform:translateY(0)}
 .grab{width:42px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:10px auto 0}
-.sheet-head{display:flex;align-items:center;gap:10px;padding:12px 16px 12px}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:12px 16px}
 .sheet-head h4{flex:1;text-align:center;font:800 15px Unbounded,sans-serif}
-.sheet-head button{height:36px;min-width:36px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:700 13px Manrope}
+.sheet-head button{height:36px;min-width:36px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:700 13px Manrope;cursor:pointer}
 .sheet-head button:active{transform:scale(.95)}
 #sheetBackBtn.hide{visibility:hidden}
-#sheetBody{flex:1;overflow-y:auto;padding:6px 16px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+#sheetBody,#genresSheetBody{flex:1;overflow-y:auto;padding:6px 16px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.g-sheet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.g-sheet-grid .g-card{min-width:0;padding:12px 13px}
+.g-reset-btn{width:100%;margin-bottom:12px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,93,115,.4);background:rgba(255,93,115,.12);color:#ffb3bd;font:700 13px Manrope;cursor:pointer;display:none;align-items:center;justify-content:center;gap:6px}
 .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
-.ep{padding:15px 0;border-radius:16px;text-align:center;font:800 16px Unbounded,sans-serif;background:var(--glass);border:1px solid var(--line);color:var(--text);cursor:pointer;transition:transform .15s,background .15s}
+.ep{padding:15px 0;border-radius:16px;text-align:center;font:800 16px Unbounded,sans-serif;background:var(--glass);border:1px solid var(--line);color:var(--text);cursor:pointer;transition:transform .12s,background .12s}
 .ep:active{transform:scale(.92);background:linear-gradient(100deg,var(--coral),#b35cff);border-color:transparent}
 .ep.cur{background:rgba(255,179,71,.16);border-color:var(--amber);color:var(--amber);box-shadow:0 0 18px -4px rgba(255,179,71,.6)}
 .empty{grid-column:1/-1;text-align:center;color:var(--hint);padding:30px 10px;font-size:14px}
 .hint-cur{font-size:12px;color:var(--hint);text-align:center;margin-bottom:12px}
 
-/* 🔍 ОКНО ПОИСКА */
-#searchModal{position:fixed;inset:0;z-index:180;background:rgba(11,10,18,.95);backdrop-filter:blur(22px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .22s}
+#searchModal{position:fixed;inset:0;z-index:180;background:rgba(11,10,18,.96);backdrop-filter:blur(20px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .18s}
 #searchModal.open{opacity:1;pointer-events:auto}
 .s-head{padding:calc(12px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line);max-width:640px;width:100%;margin:0 auto}
 .s-bar{display:flex;align-items:center;gap:8px}
@@ -249,8 +256,8 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 .s-tab{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--hint);font:700 12px Manrope;white-space:nowrap;cursor:pointer}
 .s-tab.on{background:rgba(143,211,255,.18);border-color:var(--ice);color:var(--ice)}
 .s-body{flex:1;overflow-y:auto;padding:10px 14px calc(24px + env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto;-webkit-overflow-scrolling:touch}
-.s-status{text-align:center;color:var(--hint);padding:34px 16px;font-size:14px;line-height:1.5}
-.s-item{display:flex;gap:12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:8px;cursor:pointer;transition:transform .12s,background .15s}
+.s-status{text-align:center;color:var(--hint);padding:26px 16px;font-size:13.5px;line-height:1.5}
+.s-item{display:flex;gap:12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:8px;cursor:pointer;transition:transform .1s,background .12s}
 .s-item:active{transform:scale(.98);background:rgba(255,255,255,.09)}
 .s-poster{width:50px;height:72px;border-radius:10px;object-fit:cover;background:var(--plum);flex-shrink:0}
 .s-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
@@ -271,13 +278,12 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 .s-eps{color:var(--ice);font-weight:700;white-space:nowrap;flex-shrink:0}
 .s-req{color:#fda4af;font-weight:700;white-space:nowrap;flex-shrink:0}
 
-@media(prefers-reduced-motion:reduce){.cta{animation:none}.card3d{transition:none}#sheet,#lb,#lb img,#searchModal{transition:none}}
+@media(prefers-reduced-motion:reduce){.cta{animation:none}.card3d{transition:none}#sheet,#genresSheet,#lb,#lb img,#searchModal{transition:none}}
 </style>
 </head>
 <body>
 <div id="ambient"></div>
 
-<!-- Кнопки навигации на карточке -->
 <div class="top-left" id="topLeft">
   <button class="back-fab" id="backFab" onclick="goBack()" style="display:none">← <span id="backFabText">Назад</span></button>
   <button class="home-fab" id="homeFab" onclick="goHomeFromCard()" aria-label="Главная">🏠</button>
@@ -285,15 +291,11 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 </div>
 <button class="close" id="closeBtn" onclick="closeApp()" aria-label="Закрыть">✕</button>
 
-<!-- ================= ГЛАВНОЕ МЕНЮ WEB ================= -->
 <div id="homeView">
   <div class="h-top">
     <div class="h-brand">
-      <div class="h-logo">LX</div>
-      <div class="h-brand-txt">
-        <b>L.X Log</b>
-        <small id="homeStats">Загружаем каталог…</small>
-      </div>
+      <div class="h-logo" id="botLogo"><img id="botLogoImg" alt="Bot"><span id="botLogoFallback">LX</span></div>
+      <div class="h-brand-txt"><b>L.X Log</b><small id="homeStats">Загружаем каталог…</small></div>
     </div>
     <div class="h-top-acts">
       <button class="h-icon-btn rnd" onclick="openRandom()">🎲 <span>Повезёт</span></button>
@@ -302,9 +304,7 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   </div>
 
   <div class="h-search" onclick="openSearch()">
-    <span>🔍</span>
-    <span>Поиск фильмов и сериалов…</span>
-    <span>Поиск</span>
+    <span>🔍</span><span>Поиск фильмов и сериалов…</span><span>Поиск</span>
   </div>
 
   <div id="heroSection" class="hero-wrap" style="display:none">
@@ -313,22 +313,10 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   </div>
 
   <div class="bento">
-    <div class="bcard b1" onclick="switchHomeCat('all')">
-      <div class="bcard-i">🔥</div>
-      <div><b>Новинки</b><small>Свежие релизы</small></div>
-    </div>
-    <div class="bcard b2" onclick="switchHomeCat('top')">
-      <div class="bcard-i">🏆</div>
-      <div><b>Топ рейтинга</b><small>Лучшее в базе</small></div>
-    </div>
-    <div class="bcard b3" onclick="openMyWatchlistView()">
-      <div class="bcard-i">📌</div>
-      <div><b>Буду смотреть</b><small id="watchCountHint">Мой список</small></div>
-    </div>
-    <div class="bcard b4" onclick="openRandom()">
-      <div class="bcard-i">🎲</div>
-      <div><b>Случайный</b><small>Выбор за секунду</small></div>
-    </div>
+    <div class="bcard b1" onclick="switchHomeCat('all')"><div class="bcard-i">🔥</div><div><b>Новинки</b><small>Свежие релизы</small></div></div>
+    <div class="bcard b2" onclick="switchHomeCat('top')"><div class="bcard-i">🏆</div><div><b>Топ рейтинга</b><small>Лучшее в базе</small></div></div>
+    <div class="bcard b3" onclick="openMyWatchlistView()"><div class="bcard-i">📌</div><div><b>Буду смотреть</b><small id="watchCountHint">Мой список</small></div></div>
+    <div class="bcard b4" onclick="openRandom()"><div class="bcard-i">🎲</div><div><b>Случайный</b><small>Выбор за секунду</small></div></div>
   </div>
 
   <div class="h-cats" id="homeCats">
@@ -337,6 +325,7 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
     <button class="h-cat" data-mode="series">📺 Сериалы</button>
     <button class="h-cat" data-mode="movie">🍿 Фильмы</button>
     <button class="h-cat" data-mode="top">🏆 Топ</button>
+    <button class="h-cat g-tab" id="catGenresBtn" onclick="openGenresSheet()">🎭 Жанры ▾</button>
   </div>
 
   <div id="homeFeed">
@@ -346,6 +335,21 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   </div>
 
   <div id="homeBrowse" style="display:none">
+    <div class="g-active-bar" id="genreActiveBar">
+      <div class="g-active-l">
+        <div class="g-ico" id="genreActiveIco">🎭</div>
+        <div><b id="genreActiveName">Жанр</b><small id="genreActiveCount">Подборка</small></div>
+      </div>
+      <div class="g-active-acts">
+        <button class="g-act-btn" onclick="openGenresSheet()">Другой</button>
+        <button class="g-act-btn" onclick="switchHomeCat('home')" aria-label="Сбросить">✕</button>
+      </div>
+    </div>
+    <div class="b-type-pills" id="browseTypePills">
+      <button class="b-type-pill on" data-tp="all">🎬 Все</button>
+      <button class="b-type-pill" data-tp="series">📺 Сериалы</button>
+      <button class="b-type-pill" data-tp="movie">🍿 Фильмы</button>
+    </div>
     <div class="h-browse-bar">
       <div class="h-browse-title" id="browseTitle">Каталог</div>
       <div class="h-sort" id="browseSortBox">
@@ -358,7 +362,6 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   </div>
 </div>
 
-<!-- Нижняя панель навигации Главной -->
 <div id="homeDock">
   <button class="on" id="dockHomeBtn" onclick="switchHomeCat('home')"><i>✨</i>Главная</button>
   <button onclick="openSearch()"><i>🔍</i>Поиск</button>
@@ -366,35 +369,38 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   <a href="https://t.me/+aCTnAkw8yTU3MTUy" target="_blank"><i>💬</i>Чат</a>
 </div>
 
-<!-- Скелетон карточки -->
+<div id="genresBack" onclick="closeGenresSheet()"></div>
+<div id="genresSheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <button style="visibility:hidden">·</button>
+    <h4>🎭 Все жанры</h4>
+    <button onclick="closeGenresSheet()" aria-label="Закрыть">✕</button>
+  </div>
+  <div id="genresSheetBody">
+    <button class="g-reset-btn" id="genreResetBtn" onclick="closeGenresSheet();switchHomeCat('all')">✕ Сбросить фильтр жанра</button>
+    <div class="g-sheet-grid" id="genresSheetGrid"></div>
+  </div>
+</div>
+
 <div id="skeleton"><div class="skel" style="aspect-ratio:2/3;max-width:260px;margin:0 auto 24px"></div><div class="skel" style="height:30px;width:70%;margin:0 auto 12px"></div><div class="skel" style="height:18px"></div></div>
 
-<!-- Карточка фильма/сериала -->
 <div id="app">
   <div class="stage">
-    <div class="card3d" id="card">
-      <img id="poster" alt="Постер" draggable="false">
-      <div class="glare"></div>
-      <div class="rings" id="rings"></div>
-    </div>
+    <div class="card3d" id="card"><img id="poster" alt="Постер" draggable="false"><div class="glare"></div><div class="rings" id="rings"></div></div>
   </div>
-
   <div class="content">
     <h1 id="title"></h1>
     <div class="orig" id="originalTitle"></div>
     <div class="tag" id="tagline"></div>
     <div class="chips" id="chips"></div>
-
     <button class="resume" id="continue-btn" onclick="continueWatching()">▶ <span id="continue-text">Продолжить просмотр</span></button>
-
     <div class="nobase" id="not-in-base">❌ <b>Этого нет в нашей базе.</b><br><span>Нажмите «Оставить заявку» внизу, и мы постараемся добавить.</span></div>
-
     <div class="dock" id="action-row">
       <button onclick="shareLink()"><i>📤</i>Поделиться</button>
       <button id="watchlist-btn" onclick="toggleWatchlist()"><i>📌</i><span>В список</span></button>
       <button id="notify-btn" onclick="toggleNotify()"><i>🔔</i><span>Уведомления</span></button>
     </div>
-
     <div class="panel">
       <div class="row"><div>Страна</div><div id="country">—</div></div>
       <div class="row"><div>Жанры</div><div id="genres">—</div></div>
@@ -402,23 +408,18 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
       <div class="row" id="cast-row"><div>В ролях</div><div id="cast"></div></div>
       <div class="row" id="companies-row"><div>Студии</div><div id="companies"></div></div>
     </div>
-
     <div id="providers-container" style="display:none"><h3>Где смотреть</h3><div class="prov" id="providers"></div></div>
-
     <h3>О сюжете</h3>
     <div class="desc collapsed" id="description"></div>
     <span class="more" id="readMoreBtn" onclick="toggleReadMore()">Читать далее</span>
-
     <div id="backdrops-section" style="display:none"><h3>Кадры</h3><div class="hs" id="backdrops"></div></div>
     <div id="seasons-section" style="display:none"><h3>Сезоны</h3><div class="seasons" id="seasons"></div></div>
     <div id="trailer-section" style="display:none"><h3>Трейлер</h3><div class="video"><iframe id="trailer-iframe" allowfullscreen></iframe></div></div>
     <div id="similar-section" style="display:none"><h3>Похожие</h3><div class="hs" id="similar"></div></div>
   </div>
-
   <div class="bar"><button type="button" class="cta" id="main-action-btn" onclick="openInBot()">▶ Смотреть в боте</button></div>
 </div>
 
-<!-- Лайтбокс кадров -->
 <div id="lb">
   <button class="lb-x" onclick="closeLightbox()" aria-label="Закрыть">✕</button>
   <button class="lb-nav l" onclick="lbStep(-1,event)" aria-label="Назад">‹</button>
@@ -427,7 +428,6 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<!-- Шторка серий -->
 <div id="sheetBack" onclick="closeSheet()"></div>
 <div id="sheet" role="dialog" aria-modal="true">
   <div class="grab"></div>
@@ -439,7 +439,6 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   <div id="sheetBody"></div>
 </div>
 
-<!-- 🔍 МОДАЛЬНОЕ ОКНО ПОИСКА -->
 <div id="searchModal" role="dialog" aria-modal="true">
   <div class="s-head">
     <div class="s-bar">
@@ -457,9 +456,7 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
       <button class="s-tab" data-f="movie">🍿 Фильмы</button>
     </div>
   </div>
-  <div class="s-body" id="searchResults">
-    <div class="s-status">Введите название фильма или сериала.</div>
-  </div>
+  <div class="s-body" id="searchResults"><div class="s-status">Введите название фильма или сериала.</div></div>
 </div>
 
 <script>
@@ -468,53 +465,114 @@ try { tg.setHeaderColor('#0b0a12'); tg.setBackgroundColor('#0b0a12'); } catch(e)
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
-let rowIndex = q.get('rowIndex');
-let type = q.get('type') || 'movie';
+let rowIndex = q.get('rowIndex'), type = q.get('type') || 'movie';
 const API_URL = "https://script.google.com/macros/s/AKfycbxc6Hy2urGp13ORiX6csfao6qz3LZR1B_YmRwSHj9PBKaPc2gxQ6JDfcHEkZqucu_Mg/exec";
 const botUsername = q.get('bot') || "katxlog_bot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
 const TMDB_KEY = "ca153f9966020e101edec817d9a01699";
 const ISO_RU = {US:"США",GB:"Великобритания",RU:"Россия",FR:"Франция",DE:"Германия",IT:"Италия",ES:"Испания",CA:"Канада",AU:"Австралия",JP:"Япония",KR:"Южная Корея",CN:"Китай",IN:"Индия",BR:"Бразилия",MX:"Мексика",TR:"Турция",UA:"Украина",BY:"Беларусь",KZ:"Казахстан",PL:"Польша",SE:"Швеция",NO:"Норвегия",DK:"Дания",FI:"Финдия",NL:"Нидерланды",BE:"Бельгия",CH:"Швейцария",AT:"Австрия",IE:"Ирландия",NZ:"Новая Зеландия"};
-const GENRE_ICON = {"Драма":"💔","Боевик":"💥","Комедия":"😂","Фантастика":"🚀","Триллер":"🔪","Детектив":"🕵️","Криминал":"🕶","Фэнтези":"🧙","Ужасы":"👻","Приключения":"🧭","Мелодрама":"❤️","Мультфильм":"🎨","Аниме":"⛩","Семейный":"👨‍👩‍👧","Документальный":"🎥","Военный":"🎖","История":"🏛"};
+const GENRE_META = {
+  "Драма":          { i:"💔", c1:"rgba(255,93,115,.26)",  c2:"rgba(160,40,90,.12)",   a:"#ff5d73" },
+  "Боевик":         { i:"💥", c1:"rgba(255,140,66,.28)",  c2:"rgba(220,50,50,.12)",   a:"#ff8c42" },
+  "Комедия":        { i:"😂", c1:"rgba(255,193,71,.26)",  c2:"rgba(240,120,30,.12)",  a:"#ffc147" },
+  "Фантастика":     { i:"🚀", c1:"rgba(56,189,248,.26)",  c2:"rgba(99,102,241,.14)",  a:"#38bdf8" },
+  "Триллер":        { i:"🔪", c1:"rgba(244,63,94,.24)",   c2:"rgba(88,28,135,.16)",   a:"#fb7185" },
+  "Детектив":       { i:"🕵️", c1:"rgba(129,140,248,.26)", c2:"rgba(49,46,129,.18)",   a:"#818cf8" },
+  "Криминал":       { i:"🕶", c1:"rgba(251,146,60,.24)",  c2:"rgba(68,64,60,.22)",    a:"#fb923c" },
+  "Фэнтези":        { i:"🧙", c1:"rgba(192,132,252,.26)", c2:"rgba(109,40,217,.16)",  a:"#c084fc" },
+  "Ужасы":          { i:"👻", c1:"rgba(220,38,38,.26)",   c2:"rgba(24,24,27,.35)",    a:"#f87171" },
+  "Приключения":    { i:"🧭", c1:"rgba(52,211,153,.24)",  c2:"rgba(13,148,136,.12)",  a:"#34d399" },
+  "Мелодрама":      { i:"❤️", c1:"rgba(244,114,182,.26)", c2:"rgba(190,24,93,.14)",   a:"#f472b6" },
+  "Мультфильм":     { i:"🎨", c1:"rgba(250,204,21,.24)",  c2:"rgba(236,72,153,.14)",  a:"#facc15" },
+  "Аниме":          { i:"⛩", c1:"rgba(232,121,249,.26)", c2:"rgba(56,189,248,.14)",  a:"#e879f9" },
+  "Семейный":       { i:"👨‍👩‍👧", c1:"rgba(74,222,128,.24)",  c2:"rgba(56,189,248,.12)",  a:"#4ade80" },
+  "Документальный": { i:"🎥", c1:"rgba(148,163,184,.24)", c2:"rgba(51,65,85,.18)",    a:"#94a3b8" },
+  "Военный":        { i:"🎖", c1:"rgba(163,230,53,.20)",  c2:"rgba(63,98,18,.18)",    a:"#a3e635" },
+  "История":        { i:"🏛", c1:"rgba(217,119,6,.24)",   c2:"rgba(120,53,15,.16)",   a:"#f59e0b" },
+  "Биография":      { i:"📜", c1:"rgba(253,186,116,.24)", c2:"rgba(154,52,18,.14)",   a:"#fdba74" },
+  "Спорт":          { i:"🏆", c1:"rgba(45,212,191,.24)",  c2:"rgba(15,118,110,.14)",  a:"#2dd4bf" },
+  "Музыка":         { i:"🎵", c1:"rgba(167,139,250,.26)", c2:"rgba(236,72,153,.14)",  a:"#a78bfa" },
+  "Вестерн":        { i:"🤠", c1:"rgba(234,179,8,.24)",   c2:"rgba(113,63,18,.18)",   a:"#eab308" }
+};
+const gStyle = g => GENRE_META[g] || { i:"🎬", c1:"rgba(143,211,255,.20)", c2:"rgba(99,102,241,.12)", a:"#8fd3ff" };
 
 let isInWatchlist = false, isMuted = false, currentTmdb = null, progressData = null;
-let episodesList = [], seasonsData = [], frames = [], frameIdx = 0, sheetOpen = false, sheetView = 'seasons', lbOpen = false, searchOpen = false;
-let tableTMDB = "", tableKP = "";
+let episodesList = [], seasonsData = [], frames = [], frameIdx = 0;
+let sheetOpen = false, sheetView = 'seasons', genresSheetOpen = false, lbOpen = false, searchOpen = false;
+let tableTMDB = "", tableKP = "", baseChipsHtml = "";
 let searchFilter = 'all', lastSearchItems = [], searchTimer = null, searchSeq = 0;
 let navStack = [], currentCard = null, loadSeq = 0;
 let homeData = null, homeActive = false, heroItems = [], heroTimer = null;
-let browseState = { tab: 'all', genre: '', sort: 'new', offset: 0, items: [], hasMore: false, seq: 0 };
+let CATALOG = [], CATALOG_MAP = new Map(), CATALOG_VER = "", catalogInFlight = null;
+const CARD_CACHE = new Map();
+let browseState = { mode: 'home', tab: 'all', genre: '', typeFilter: 'all', sort: 'new', items: [], shown: 30, seq: 0 };
 
-const hap = (k,v) => { try { tg.HapticFeedback?.[k](v); } catch(e){} };
+const hap = (k, v) => { try { tg.HapticFeedback?.[k](v); } catch(e){} };
+const expandPoster = p => !p ? '' : (String(p).startsWith('~t') ? 'https://image.tmdb.org/t/p/w500' + String(p).slice(2) : String(p));
+const thumbUrl = (u, w) => !u ? 'https://via.placeholder.com/200x300?text=No+Poster' : String(u).replace('/t/p/w500/', `/t/p/${w}/`);
+
+function applyBotAvatar(url) {
+  if (!url) return;
+  const img = $('botLogoImg'), fb = $('botLogoFallback');
+  img.onload = () => { img.style.display = 'block'; fb.style.display = 'none'; };
+  img.onerror = () => { img.style.display = 'none'; fb.style.display = 'grid'; };
+  img.src = url;
+  try { localStorage.setItem('lx_bot_avatar', url); } catch (e) {}
+}
+
+function setCatalogData(rawItems, ver, skipSave) {
+  if (!Array.isArray(rawItems) || !rawItems.length) return;
+  CATALOG = rawItems.map(it => ({
+    r: it.r, tp: it.tp === 'm' || it.tp === 'movie' ? 'movie' : 'series',
+    t: it.t, y: it.y || '', c: it.c || '', g: it.g || '',
+    p: expandPoster(it.p), rt: it.rt || '', rk: it.rk || '', s: it.s || ''
+  }));
+  CATALOG_MAP = new Map();
+  for (const it of CATALOG) CATALOG_MAP.set(it.tp + '_' + it.r, it);
+  CATALOG_VER = ver || String(Date.now());
+  if (!skipSave) {
+    try { localStorage.setItem('lx_cat_v2', JSON.stringify({ ver: CATALOG_VER, ts: Date.now(), items: rawItems })); } catch (e) {}
+  }
+}
+
+function loadLocalCatalogFromStorage() {
+  try {
+    const raw = localStorage.getItem('lx_cat_v2');
+    if (!raw) return false;
+    const p = JSON.parse(raw);
+    if (p && Array.isArray(p.items) && p.items.length) { setCatalogData(p.items, p.ver, true); return true; }
+  } catch (e) {}
+  return false;
+}
+
+async function ensureCatalogLoaded() {
+  if (CATALOG.length) return true;
+  if (catalogInFlight) return catalogInFlight;
+  catalogInFlight = fetch(`${API_URL}?action=catalog&_t=${Date.now()}`)
+    .then(r => r.json())
+    .then(d => { if (d && d.ok && Array.isArray(d.items)) { setCatalogData(d.items, d.version, false); return true; } return false; })
+    .catch(() => false)
+    .finally(() => { catalogInFlight = null; });
+  return catalogInFlight;
+}
 
 function initDragScroll() {
-    document.querySelectorAll('.hs, .h-rail, .g-rail').forEach(slider => {
-        if (slider.dataset.dragInit) return;
-        slider.dataset.dragInit = '1';
-        let isDown = false, startX, scrollLeft, isDragging = false;
-        slider.addEventListener('mousedown', (e) => {
-            isDown = true; isDragging = false;
-            slider.style.cursor = 'grabbing';
-            startX = e.pageX - slider.offsetLeft;
-            scrollLeft = slider.scrollLeft;
-        });
-        slider.addEventListener('mouseleave', () => { isDown = false; slider.style.cursor = 'grab'; });
-        slider.addEventListener('mouseup', () => { isDown = false; slider.style.cursor = 'grab'; });
-        slider.addEventListener('mousemove', (e) => {
-            if (!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - slider.offsetLeft;
-            const walk = (x - startX) * 2;
-            if (Math.abs(walk) > 5) isDragging = true;
-            slider.scrollLeft = scrollLeft - walk;
-        });
-        slider.addEventListener('click', (e) => {
-            if (isDragging) { e.preventDefault(); e.stopPropagation(); }
-        }, true);
-        slider.addEventListener('wheel', (evt) => {
-            if (evt.deltaY !== 0) { evt.preventDefault(); slider.scrollLeft += evt.deltaY; }
-        });
+  document.querySelectorAll('.hs, .h-rail, .g-grid-rail').forEach(slider => {
+    if (slider.dataset.dragInit) return;
+    slider.dataset.dragInit = '1';
+    let isDown = false, startX, scrollLeft, isDragging = false;
+    slider.addEventListener('mousedown', e => { isDown = true; isDragging = false; slider.style.cursor = 'grabbing'; startX = e.pageX - slider.offsetLeft; scrollLeft = slider.scrollLeft; });
+    slider.addEventListener('mouseleave', () => { isDown = false; slider.style.cursor = 'grab'; });
+    slider.addEventListener('mouseup', () => { isDown = false; slider.style.cursor = 'grab'; });
+    slider.addEventListener('mousemove', e => {
+      if (!isDown) return; e.preventDefault();
+      const walk = (e.pageX - slider.offsetLeft - startX) * 2;
+      if (Math.abs(walk) > 5) isDragging = true;
+      slider.scrollLeft = scrollLeft - walk;
     });
+    slider.addEventListener('click', e => { if (isDragging) { e.preventDefault(); e.stopPropagation(); } }, true);
+    slider.addEventListener('wheel', e => { if (e.deltaY !== 0) { e.preventDefault(); slider.scrollLeft += e.deltaY; } });
+  });
 }
 
 const card = $('card'); let touching = false, t0 = performance.now();
@@ -530,7 +588,7 @@ function tilt(x, y) {
 ['pointermove','pointerdown'].forEach(e => card.addEventListener(e, ev => { touching = true; tilt(ev.clientX, ev.clientY); }));
 ['pointerup','pointerleave','pointercancel'].forEach(e => card.addEventListener(e, () => { touching = false; }));
 (function idle(t) {
-  if (!touching) {
+  if (!touching && $('app').style.display === 'block') {
     const s = (t - t0) / 1000;
     card.style.setProperty('--ry', (Math.sin(s * .9) * 9) + 'deg');
     card.style.setProperty('--rx', (Math.cos(s * .7) * 5) + 'deg');
@@ -558,8 +616,8 @@ function ringHtml(label, val, color) {
   const n = parseFloat(String(val).replace(',', '.')); if (!n) return '';
   return `<div class="ring" style="--p:${Math.min(100, n * 10)};--c:${color}"><span><b>${n.toFixed(1)}</b><small>${label}</small></span></div>`;
 }
-function setRings(tm, kp) { $('rings').innerHTML = ringHtml('TMDB', tm, 'var(--amber)') + ringHtml('КП', kp, 'var(--coral)'); }
-function chip(t, cls = '') { return `<span class="chip ${cls}">${esc(t)}</span>`; }
+const setRings = (tm, kp) => { $('rings').innerHTML = ringHtml('TMDB', tm, 'var(--amber)') + ringHtml('КП', kp, 'var(--coral)'); };
+const chip = (t, cls = '') => `<span class="chip ${cls}">${esc(t)}</span>`;
 function setTrailer(url) {
   const m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&]{11})/);
   if (m) { $('trailer-iframe').src = 'https://www.youtube.com/embed/' + m[1]; $('trailer-section').style.display = 'block'; }
@@ -571,8 +629,8 @@ function setDesc(t, empty) {
   else { d.textContent = empty || ''; d.style.display = empty ? 'block' : 'none'; b.style.display = 'none'; }
 }
 function toggleReadMore() {
-  const d = $('description'), b = $('readMoreBtn'), c = d.classList.toggle('collapsed');
-  b.textContent = c ? 'Читать далее' : 'Скрыть';
+  const c = $('description').classList.toggle('collapsed');
+  $('readMoreBtn').textContent = c ? 'Читать далее' : 'Скрыть';
 }
 function showCardChrome(on) {
   $('topLeft').style.display = on ? 'flex' : 'none';
@@ -580,50 +638,70 @@ function showCardChrome(on) {
   $('homeDock').style.display = on ? 'none' : 'flex';
 }
 function show() {
-  homeActive = false;
-  $('homeView').style.display = 'none';
-  $('skeleton').style.display = 'none';
-  $('app').style.display = 'block';
-  showCardChrome(true);
+  homeActive = false; $('homeView').style.display = 'none'; $('skeleton').style.display = 'none';
+  $('app').style.display = 'block'; showCardChrome(true);
 }
 
-// ============================================================
-// 🏠 ГЛАВНАЯ СТРАНИЦА WEB
-// ============================================================
+// ================= ГЛАВНАЯ И ЖАНРЫ =================
 function cardTileHtml(it, rank) {
   const rat = Math.max(parseFloat(it.rk || 0) || 0, parseFloat(it.rt || 0) || 0);
   const rankBadge = rank ? `<div class="mcard-rank ${rank <= 3 ? 'r' + rank : ''}">${rank}</div>` : '';
   const ratBadge = rat > 0 ? `<div class="mcard-rat">★ ${rat.toFixed(1)}</div>` : '';
   const tagBadge = it.s ? `<div class="mcard-tag">${esc(it.s)}</div>` : (it.tp === 'movie' ? `<div class="mcard-tag">🍿</div>` : '');
-  const poster = it.p || 'https://via.placeholder.com/200x300?text=No+Poster';
-  return `
-    <div class="mcard" data-r="${it.r}" data-tp="${it.tp}">
-      <div class="mcard-img-wrap">
-        <img src="${esc(poster)}" alt="" loading="lazy" draggable="false">
-        ${ratBadge}${rankBadge}${tagBadge}
-      </div>
-      <div class="mcard-t">${esc(it.t)}</div>
-      <div class="mcard-y">${esc(it.y || (it.tp === 'movie' ? 'Фильм' : 'Сериал'))}</div>
-    </div>`;
+  const poster = thumbUrl(it.p, 'w342');
+  return `<div class="mcard" data-r="${it.r}" data-tp="${it.tp}"><div class="mcard-img-wrap"><img src="${esc(poster)}" alt="" loading="lazy" decoding="async" draggable="false">${ratBadge}${rankBadge}${tagBadge}</div><div class="mcard-t">${esc(it.t)}</div><div class="mcard-y">${esc(it.y || (it.tp === 'movie' ? 'Фильм' : 'Сериал'))}</div></div>`;
 }
-
 function railHtml(id, title, items, browseTab, numbered) {
   if (!items || !items.length) return '';
   const btn = browseTab ? `<button class="h-sec-all" onclick="switchHomeCat('${browseTab}')">Все ›</button>` : '';
-  return `
-    <div class="h-sec">
-      <div class="h-sec-head"><h2>${title}</h2>${btn}</div>
-      <div class="h-rail" id="${id}">${items.map((it, idx) => cardTileHtml(it, numbered ? idx + 1 : 0)).join('')}</div>
-    </div>`;
+  return `<div class="h-sec"><div class="h-sec-head"><h2>${title}</h2>${btn}</div><div class="h-rail" id="${id}">${items.map((it, idx) => cardTileHtml(it, numbered ? idx + 1 : 0)).join('')}</div></div>`;
 }
-
+function genreCardHtml(g, active) {
+  const st = gStyle(g);
+  return `<div class="g-card${active ? ' on' : ''}" data-g="${esc(g)}" style="--gc1:${st.c1};--gc2:${st.c2};--gac:${st.a}"><div class="g-ico">${st.i}</div><div class="g-name">${esc(g)}</div></div>`;
+}
 function genresRailHtml(genres) {
   if (!genres || !genres.length) return '';
-  return `
-    <div class="h-sec">
-      <div class="h-sec-head"><h2>🎭 Жанры</h2></div>
-      <div class="g-rail">${genres.map(g => `<button class="g-pill" onclick="switchHomeCat('genre','${esc(g)}')"><span>${GENRE_ICON[g] || '🎬'}</span>${esc(g)}</button>`).join('')}</div>
-    </div>`;
+  return `<div class="h-sec"><div class="h-sec-head"><h2>🎭 Жанры</h2><button class="h-sec-all" onclick="openGenresSheet()">Все ›</button></div><div class="g-grid-rail" id="homeGenreRail">${genres.slice(0, 16).map(g => genreCardHtml(g, false)).join('')}</div></div>`;
+}
+
+function getAllGenresList() {
+  if (CATALOG.length) {
+    const cnt = {};
+    for (const it of CATALOG) {
+      String(it.g || '').split(',').forEach(x => {
+        const cl = x.trim(); if (!cl || cl === '-' || cl === 'Нет' || cl.length < 3) return;
+        const cap = cl.charAt(0).toUpperCase() + cl.slice(1).toLowerCase();
+        cnt[cap] = (cnt[cap] || 0) + 1;
+      });
+    }
+    return Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+  }
+  return (homeData && homeData.genres) || [];
+}
+
+function openGenresSheet() {
+  hap('impactOccurred', 'light');
+  const genres = getAllGenresList();
+  $('genreResetBtn').style.display = browseState.genre ? 'flex' : 'none';
+  $('genresSheetGrid').innerHTML = genres.length
+    ? genres.map(g => genreCardHtml(g, browseState.genre === g)).join('')
+    : '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:24px">Загружаю жанры…</div>';
+  $('genresSheetGrid').onclick = ev => {
+    const gc = ev.target.closest('.g-card'); if (!gc) return;
+    closeGenresSheet();
+    switchHomeCat('genre', gc.dataset.g);
+  };
+  genresSheetOpen = true;
+  $('genresBack').classList.add('open');
+  $('genresSheet').classList.add('open');
+  syncBackButton();
+}
+function closeGenresSheet() {
+  genresSheetOpen = false;
+  $('genresBack').classList.remove('open');
+  $('genresSheet').classList.remove('open');
+  syncBackButton();
 }
 
 function renderHero(hero) {
@@ -633,55 +711,22 @@ function renderHero(hero) {
   sec.style.display = 'block';
   track.innerHTML = heroItems.map((it, idx) => {
     const poster = it.p || 'https://via.placeholder.com/200x300?text=No+Poster';
-    const tpTxt = it.tp === 'movie' ? '🍿 Фильм' : '📺 Сериал';
-    const meta = [tpTxt, it.y, it.g].filter(Boolean).join(' • ');
-    return `
-      <div class="hero-slide" data-r="${it.r}" data-tp="${it.tp}" data-idx="${idx}">
-        <div class="hero-bg" style="background-image:url('${esc(poster)}')"></div>
-        <div class="hero-grad"></div>
-        <div class="hero-body">
-          <div class="hero-info">
-            <div class="hero-badges">
-              <span class="hb hot">✨ В фокусе</span>
-              ${it.rk ? `<span class="hb kp">КП ${esc(it.rk)}</span>` : ''}
-              ${it.rt ? `<span class="hb tm">IMDb ${esc(it.rt)}</span>` : ''}
-            </div>
-            <div class="hero-title">${esc(it.t)}</div>
-            <div class="hero-meta">${esc(meta)}</div>
-            ${it.d ? `<div class="hero-desc">${esc(it.d)}…</div>` : ''}
-            <div class="hero-btns">
-              <span class="hero-cta">▶ Подробнее</span>
-              ${it.s ? `<span class="hero-sub">📺 ${esc(it.s)}</span>` : ''}
-            </div>
-          </div>
-          <img class="hero-poster" src="${esc(poster)}" alt="" draggable="false">
-        </div>
-      </div>`;
+    const meta = [it.tp === 'movie' ? '🍿 Фильм' : '📺 Сериал', it.y, it.g].filter(Boolean).join(' • ');
+    return `<div class="hero-slide" data-r="${it.r}" data-tp="${it.tp}" data-idx="${idx}"><div class="hero-bg" style="background-image:url('${esc(poster)}')"></div><div class="hero-grad"></div><div class="hero-body"><div class="hero-info"><div class="hero-badges"><span class="hb hot">✨ В фокусе</span>${it.rk ? `<span class="hb kp">КП ${esc(it.rk)}</span>` : ''}${it.rt ? `<span class="hb tm">IMDb ${esc(it.rt)}</span>` : ''}</div><div class="hero-title">${esc(it.t)}</div><div class="hero-meta">${esc(meta)}</div>${it.d ? `<div class="hero-desc">${esc(it.d)}…</div>` : ''}<div class="hero-btns"><span class="hero-cta">▶ Подробнее</span>${it.s ? `<span class="hero-sub">📺 ${esc(it.s)}</span>` : ''}</div></div><img class="hero-poster" src="${esc(poster)}" alt="" draggable="false"></div></div>`;
   }).join('');
   dots.innerHTML = heroItems.map((_, i) => `<div class="hero-dot${i === 0 ? ' on' : ''}" data-i="${i}"></div>`).join('');
-
-  const updateDot = () => {
-    const w = track.clientWidth || 1;
-    const idx = Math.round(track.scrollLeft / w);
+  track.onscroll = () => {
+    const idx = Math.round(track.scrollLeft / (track.clientWidth || 1));
     dots.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('on', i === idx));
-    if (heroItems[idx] && heroItems[idx].p) $('ambient').style.backgroundImage = `url("${heroItems[idx].p}")`;
+    if (heroItems[idx]?.p) $('ambient').style.backgroundImage = `url("${heroItems[idx].p}")`;
   };
-  track.onscroll = updateDot;
-  dots.onclick = ev => {
-    const d = ev.target.closest('.hero-dot'); if (!d) return;
-    track.scrollTo({ left: (+d.dataset.i) * track.clientWidth, behavior: 'smooth' });
-  };
-  track.onclick = ev => {
-    const sl = ev.target.closest('.hero-slide'); if (!sl) return;
-    openFromHome(+sl.dataset.r, sl.dataset.tp);
-  };
-
-  if (heroItems[0] && heroItems[0].p) $('ambient').style.backgroundImage = `url("${heroItems[0].p}")`;
+  dots.onclick = ev => { const d = ev.target.closest('.hero-dot'); if (d) track.scrollTo({ left: (+d.dataset.i) * track.clientWidth, behavior: 'smooth' }); };
+  track.onclick = ev => { const sl = ev.target.closest('.hero-slide'); if (sl) openFromHome(+sl.dataset.r, sl.dataset.tp); };
+  if (heroItems[0]?.p) $('ambient').style.backgroundImage = `url("${heroItems[0].p}")`;
   clearInterval(heroTimer);
   heroTimer = setInterval(() => {
-    if (!homeActive || searchOpen || currentCard) return;
-    const w = track.clientWidth || 1;
-    const next = (Math.round(track.scrollLeft / w) + 1) % heroItems.length;
+    if (!homeActive || browseState.mode !== 'home' || searchOpen || currentCard) return;
+    const w = track.clientWidth || 1, next = (Math.round(track.scrollLeft / w) + 1) % heroItems.length;
     track.scrollTo({ left: next * w, behavior: 'smooth' });
   }, 6000);
 }
@@ -689,17 +734,7 @@ function renderHero(hero) {
 function renderHomeView(d) {
   if (d.stats) $('homeStats').textContent = `📺 ${d.stats.series} сериалов • 🍿 ${d.stats.movies} фильмов`;
   $('watchCountHint').textContent = (d.watch && d.watch.length) ? `Сохранено: ${d.watch.length}` : 'Мой список';
-  renderHero(d.hero);
-
-  const catsEl = $('homeCats');
-  const baseCats = `
-    <button class="h-cat on" data-mode="home">✨ Главная</button>
-    <button class="h-cat" data-mode="all">🎬 Все</button>
-    <button class="h-cat" data-mode="series">📺 Сериалы</button>
-    <button class="h-cat" data-mode="movie">🍿 Фильмы</button>
-    <button class="h-cat" data-mode="top">🏆 Топ</button>`;
-  const genreCats = (d.genres || []).map(g => `<button class="h-cat" data-mode="genre" data-g="${esc(g)}">${esc(g)}</button>`).join('');
-  catsEl.innerHTML = baseCats + genreCats;
+  if (browseState.mode === 'home') renderHero(d.hero);
 
   $('homeFeed').innerHTML =
     railHtml('railCont', '▶ Продолжить просмотр', d.cont, '', false) +
@@ -711,8 +746,10 @@ function renderHomeView(d) {
     railHtml('railTopM', '⭐ Топ фильмов', d.topMovies, 'top', true);
 
   $('homeFeed').onclick = ev => {
-    const mc = ev.target.closest('.mcard'); if (!mc) return;
-    openFromHome(+mc.dataset.r, mc.dataset.tp);
+    const gc = ev.target.closest('.g-card');
+    if (gc) { switchHomeCat('genre', gc.dataset.g); return; }
+    const mc = ev.target.closest('.mcard');
+    if (mc) openFromHome(+mc.dataset.r, mc.dataset.tp);
   };
   initDragScroll();
 }
@@ -720,249 +757,255 @@ function renderHomeView(d) {
 function openMyWatchlistView() {
   if (!homeData) return;
   hap('selectionChanged');
-  $('heroSection').style.display = 'none';
-  $('homeFeed').style.display = 'none';
-  $('homeBrowse').style.display = 'block';
-  $('browseSortBox').style.display = 'none';
-  $('browseMore').style.display = 'none';
+  browseState.mode = 'watch'; browseState.genre = '';
+  $('heroSection').style.display = 'none'; $('homeFeed').style.display = 'none'; $('homeBrowse').style.display = 'block';
+  $('genreActiveBar').style.display = 'none'; $('browseTypePills').style.display = 'none';
+  $('browseSortBox').style.display = 'none'; $('browseMore').style.display = 'none';
   $('browseTitle').textContent = '📌 Буду смотреть';
   $('homeCats').querySelectorAll('.h-cat').forEach(b => b.classList.remove('on'));
+  $('catGenresBtn').textContent = '🎭 Жанры ▾';
   const list = homeData.watch || [];
-  $('browseGrid').innerHTML = list.length
-    ? list.map(it => cardTileHtml(it, 0)).join('')
-    : '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:34px 10px">Список пока пуст.<br><small>Откройте любой фильм и нажмите 📌 В список</small></div>';
+  $('browseGrid').innerHTML = list.length ? list.map(it => cardTileHtml(it, 0)).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:34px 10px">Список пока пуст.<br><small>Откройте любой фильм и нажмите 📌 В список</small></div>';
 }
 
 function switchHomeCat(mode, genreName) {
   hap('selectionChanged');
-  $('browseSortBox').style.display = 'flex';
-  const btns = $('homeCats').querySelectorAll('.h-cat');
-  btns.forEach(b => {
-    const match = mode === 'genre'
-      ? (b.dataset.mode === 'genre' && b.dataset.g === genreName)
-      : (b.dataset.mode === mode);
-    b.classList.toggle('on', match);
-    if (match) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  });
+  browseState.mode = mode;
+  browseState.genre = mode === 'genre' ? genreName : '';
+  if (mode === 'genre') browseState.typeFilter = 'all';
+
+  $('homeCats').querySelectorAll('.h-cat').forEach(b => b.classList.toggle('on', b.dataset.mode === mode || (mode === 'genre' && b.id === 'catGenresBtn')));
+  $('catGenresBtn').textContent = (mode === 'genre' && genreName) ? `${gStyle(genreName).i} ${genreName} ▾` : '🎭 Жанры ▾';
   $('dockHomeBtn').classList.toggle('on', mode === 'home');
 
   if (mode === 'home') {
-    $('homeBrowse').style.display = 'none';
-    $('homeFeed').style.display = 'block';
+    $('homeBrowse').style.display = 'none'; $('homeFeed').style.display = 'block';
     $('heroSection').style.display = heroItems.length ? 'block' : 'none';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
 
-  $('heroSection').style.display = 'none';
-  $('homeFeed').style.display = 'none';
-  $('homeBrowse').style.display = 'block';
+  $('heroSection').style.display = 'none'; $('homeFeed').style.display = 'none'; $('homeBrowse').style.display = 'block';
+  $('browseSortBox').style.display = 'flex';
 
-  const titles = { all: '🎬 Весь каталог', series: '📺 Все сериалы', movie: '🍿 Все фильмы', top: '🏆 Лучшее по рейтингу', genre: (GENRE_ICON[genreName] || '🎭') + ' ' + genreName };
-  $('browseTitle').textContent = titles[mode] || 'Каталог';
+  if (mode === 'genre') {
+    const st = gStyle(genreName), bar = $('genreActiveBar');
+    bar.style.display = 'flex';
+    bar.style.setProperty('--gc1', st.c1); bar.style.setProperty('--gc2', st.c2);
+    $('genreActiveIco').textContent = st.i;
+    $('genreActiveName').textContent = genreName;
+    $('browseTypePills').style.display = 'flex';
+    $('browseTypePills').querySelectorAll('.b-type-pill').forEach(p => p.classList.toggle('on', p.dataset.tp === browseState.typeFilter));
+    $('browseTitle').textContent = 'Подборка';
+  } else {
+    $('genreActiveBar').style.display = 'none';
+    $('browseTypePills').style.display = 'none';
+    const titles = { all:'🎬 Весь каталог', series:'📺 Все сериалы', movie:'🍿 Все фильмы', top:'🏆 Лучшее по рейтингу' };
+    $('browseTitle').textContent = titles[mode] || 'Каталог';
+  }
 
   browseState.tab = mode === 'genre' ? 'all' : mode;
-  browseState.genre = mode === 'genre' ? genreName : '';
   browseState.sort = mode === 'top' ? 'top' : 'new';
-  browseState.offset = 0;
-  browseState.items = [];
+  browseState.shown = 30;
   document.querySelectorAll('.h-sort button').forEach(b => b.classList.toggle('on', b.dataset.s === browseState.sort));
-  fetchBrowse(false);
+  renderBrowseFast();
 }
 
-async function fetchBrowse(append) {
+async function renderBrowseFast() {
   const seq = ++browseState.seq;
-  if (!append) {
+  if (!CATALOG.length) {
     $('browseGrid').innerHTML = '<div class="skel" style="aspect-ratio:2/3"></div><div class="skel" style="aspect-ratio:2/3"></div><div class="skel" style="aspect-ratio:2/3"></div>';
     $('browseMore').style.display = 'none';
-  } else {
-    $('browseMore').textContent = 'Загружаю…';
+    await ensureCatalogLoaded();
+    if (seq !== browseState.seq) return;
   }
-  try {
-    const url = `${API_URL}?action=browse&tab=${encodeURIComponent(browseState.tab)}&genre=${encodeURIComponent(browseState.genre)}&sort=${encodeURIComponent(browseState.sort)}&offset=${browseState.offset}&limit=24&_t=${Date.now()}`;
-    const d = await (await fetch(url)).json();
-    if (seq !== browseState.seq || !d || !d.ok) return;
-    browseState.items = append ? browseState.items.concat(d.items) : d.items;
-    browseState.hasMore = !!d.hasMore;
-    $('browseGrid').innerHTML = browseState.items.length
-      ? browseState.items.map(it => cardTileHtml(it, 0)).join('')
-      : '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:30px">Ничего не найдено</div>';
-    $('browseMore').style.display = browseState.hasMore ? 'block' : 'none';
-    $('browseMore').textContent = `Показать ещё (${browseState.items.length} из ${d.total})`;
-  } catch (e) {
-    if (!append) $('browseGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#ffb3bd;padding:24px">Ошибка загрузки</div>';
-  }
+
+  const gTarget = browseState.genre.toLowerCase();
+  const tpTarget = browseState.mode === 'genre' ? browseState.typeFilter : browseState.tab;
+  const list = CATALOG.filter(it => {
+    if (tpTarget === 'movie' && it.tp !== 'movie') return false;
+    if (tpTarget === 'series' && it.tp !== 'series') return false;
+    if (browseState.tab === 'top' && !it.rt && !it.rk) return false;
+    if (gTarget) {
+      const arr = String(it.g || '').toLowerCase().split(',').map(x => x.trim());
+      if (!arr.includes(gTarget)) return false;
+    }
+    return true;
+  });
+
+  const rNum = x => Math.max(parseFloat(x.rk || 0) || 0, parseFloat(x.rt || 0) || 0);
+  list.sort((browseState.sort === 'top' || browseState.tab === 'top')
+    ? ((a, b) => (rNum(b) - rNum(a)) || (parseInt(b.y || 0, 10) - parseInt(a.y || 0, 10)))
+    : ((a, b) => (parseInt(b.y || 0, 10) - parseInt(a.y || 0, 10)) || (b.r - a.r)));
+
+  browseState.items = list;
+  if (browseState.mode === 'genre') $('genreActiveCount').textContent = `Найдено: ${list.length}`;
+  paintBrowseGrid();
 }
 
-function loadMoreBrowse() {
-  browseState.offset += 24;
-  fetchBrowse(true);
+function paintBrowseGrid() {
+  const list = browseState.items, slice = list.slice(0, browseState.shown);
+  $('browseGrid').innerHTML = slice.length ? slice.map(it => cardTileHtml(it, 0)).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:30px">Ничего не найдено</div>';
+  const more = $('browseMore');
+  if (slice.length < list.length) {
+    more.style.display = 'block';
+    more.textContent = `Показать ещё (${slice.length} из ${list.length})`;
+  } else {
+    more.style.display = 'none';
+  }
 }
+function loadMoreBrowse() { hap('selectionChanged'); browseState.shown += 30; paintBrowseGrid(); }
 
 $('homeCats').onclick = ev => {
-  const b = ev.target.closest('.h-cat'); if (!b) return;
-  switchHomeCat(b.dataset.mode, b.dataset.g || '');
+  const b = ev.target.closest('.h-cat'); if (!b || b.id === 'catGenresBtn') return;
+  switchHomeCat(b.dataset.mode);
+};
+$('browseTypePills').onclick = ev => {
+  const b = ev.target.closest('.b-type-pill'); if (!b) return;
+  hap('selectionChanged');
+  browseState.typeFilter = b.dataset.tp; browseState.shown = 30;
+  $('browseTypePills').querySelectorAll('.b-type-pill').forEach(p => p.classList.toggle('on', p === b));
+  renderBrowseFast();
 };
 document.querySelector('.h-sort').onclick = ev => {
   const b = ev.target.closest('button'); if (!b) return;
-  hap('selectionChanged');
-  browseState.sort = b.dataset.s;
-  browseState.offset = 0;
+  hap('selectionChanged'); browseState.sort = b.dataset.s; browseState.shown = 30;
   document.querySelectorAll('.h-sort button').forEach(x => x.classList.toggle('on', x === b));
-  fetchBrowse(false);
+  renderBrowseFast();
 };
-$('browseGrid').onclick = ev => {
-  const mc = ev.target.closest('.mcard'); if (!mc) return;
-  openFromHome(+mc.dataset.r, mc.dataset.tp);
-};
+$('browseGrid').onclick = ev => { const mc = ev.target.closest('.mcard'); if (mc) openFromHome(+mc.dataset.r, mc.dataset.tp); };
 
 async function openHome(keepScroll, forceReload) {
-  homeActive = true;
-  currentCard = null;
-  $('trailer-iframe').src = '';
-  $('app').style.display = 'none';
-  $('skeleton').style.display = 'none';
-  showCardChrome(false);
-  $('homeView').style.display = 'block';
+  homeActive = true; currentCard = null; $('trailer-iframe').src = '';
+  $('app').style.display = 'none'; $('skeleton').style.display = 'none';
+  showCardChrome(false); $('homeView').style.display = 'block';
   if (!keepScroll) window.scrollTo(0, 0);
   updateNavButtons();
 
+  try { const av = localStorage.getItem('lx_bot_avatar'); if (av) applyBotAvatar(av); } catch (e) {}
+  if (!CATALOG.length) loadLocalCatalogFromStorage();
+
   if (homeData && !forceReload) {
-    if (heroItems[0] && heroItems[0].p) $('ambient').style.backgroundImage = `url("${heroItems[0].p}")`;
+    if (heroItems[0]?.p) $('ambient').style.backgroundImage = `url("${heroItems[0].p}")`;
     return;
   }
-  $('homeFeed').innerHTML = '<div class="skel" style="height:260px;border-radius:26px;margin-bottom:16px"></div><div class="h-skel-row"><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div></div>';
+
+  let hasCachedHome = false;
+  if (!forceReload) {
+    try {
+      const rawH = localStorage.getItem('lx_home_v2_' + userId);
+      if (rawH) {
+        const parsedH = JSON.parse(rawH);
+        if (parsedH && parsedH.ok) { homeData = parsedH; renderHomeView(parsedH); hasCachedHome = true; }
+      }
+    } catch (e) {}
+  }
+
+  if (!hasCachedHome) {
+    $('homeFeed').innerHTML = '<div class="skel" style="height:260px;border-radius:26px;margin-bottom:16px"></div><div class="h-skel-row"><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div></div>';
+  }
+
   try {
-    const d = await (await fetch(`${API_URL}?action=home&userId=${encodeURIComponent(userId)}&_t=${Date.now()}`)).json();
-    if (d && d.ok) {
-      homeData = d;
+    const needCat = CATALOG.length ? 0 : 1;
+    const d = await (await fetch(`${API_URL}?action=home&userId=${encodeURIComponent(userId)}&withCat=${needCat}&_t=${Date.now()}`)).json();
+    if (!d || !d.ok) throw new Error(d?.error || 'Неизвестный ответ сервера');
+
+    if (d.botAvatar) applyBotAvatar(d.botAvatar);
+    else if (!localStorage.getItem('lx_bot_avatar')) {
+      fetch(`${API_URL}?action=bot_avatar`).then(r => r.json()).then(a => { if (a?.ok && a.avatar) applyBotAvatar(a.avatar); }).catch(()=>{});
+    }
+
+    if (Array.isArray(d.catalog)) {
+      setCatalogData(d.catalog, d.catVersion, false);
+      delete d.catalog;
+    } else if (d.catVersion && d.catVersion !== CATALOG_VER) {
+      fetch(`${API_URL}?action=catalog&_t=${Date.now()}`).then(r => r.json()).then(c => { if (c?.ok) setCatalogData(c.items, c.version, false); }).catch(()=>{});
+    }
+
+    homeData = d;
+    try { localStorage.setItem('lx_home_v2_' + userId, JSON.stringify(d)); } catch (e) {}
+    if (homeActive) {
       renderHomeView(d);
-    } else {
-      const errMsg = (d && d.error) ? d.error : 'Неизвестный ответ сервера';
-      const hint = errMsg.includes('Не найдено в каталоге')
-        ? 'На сервере Google Apps Script ещё старая версия — вставьте блок action==="home" до раздела 5 и перевыпустите Новую версию.'
-        : 'Попробуйте обновить страницу.';
-      $('homeStats').textContent = 'Ошибка загрузки';
-      $('homeFeed').innerHTML = `<div class="h-err"><b>Не удалось загрузить каталог (${esc(errMsg)})</b><p>${esc(hint)}</p><button onclick="openHome(false,true)">🔄 Повторить</button></div>`;
+      if (browseState.mode !== 'home' && browseState.mode !== 'watch') renderBrowseFast();
     }
   } catch (e) {
-    $('homeStats').textContent = 'Нет связи с сервером';
-    $('homeFeed').innerHTML = `<div class="h-err"><b>Ошибка соединения с базой</b><p>${esc(e.message || 'Проверьте доступ «Все» в развёртывании GAS')}</p><button onclick="openHome(false,true)">🔄 Повторить</button></div>`;
+    if (!hasCachedHome) {
+      $('homeStats').textContent = 'Нет связи с сервером';
+      $('homeFeed').innerHTML = `<div class="h-err"><b>Не удалось загрузить каталог</b><p>${esc(e.message || 'Проверьте развёртывание GAS')}</p><button onclick="openHome(false,true)">🔄 Повторить</button></div>`;
+    }
   }
 }
 
 function openFromHome(rIdx, tp) {
   hap('impactOccurred', 'medium');
-  navStack.push({ kind: 'home' });
-  updateNavButtons();
+  navStack.push({ kind: 'home' }); updateNavButtons();
   openLocalCard(rIdx, tp);
 }
-
-function goHomeFromCard() {
-  hap('selectionChanged');
-  navStack = [];
-  openHome(false, false);
-}
+function goHomeFromCard() { hap('selectionChanged'); navStack = []; openHome(false, false); }
 
 async function openRandom() {
   hap('impactOccurred', 'medium');
+  if (CATALOG.length) {
+    const pick = CATALOG[Math.floor(Math.random() * CATALOG.length)];
+    navStack.push({ kind: 'home' }); updateNavButtons();
+    openLocalCard(pick.r, pick.tp);
+    return;
+  }
   try {
     const d = await (await fetch(`${API_URL}?action=random&_t=${Date.now()}`)).json();
-    if (d && d.ok) {
-      navStack.push({ kind: 'home' });
-      updateNavButtons();
-      openLocalCard(d.rowIndex, d.type);
-    }
+    if (d && d.ok) { navStack.push({ kind: 'home' }); updateNavButtons(); openLocalCard(d.rowIndex, d.type); }
   } catch (e) { tg.showAlert("Ошибка случайного выбора"); }
 }
 
-// ============================================================
-// НАВИГАЦИЯ НАЗАД
-// ============================================================
+// ================= НАВИГАЦИЯ НАЗАД =================
 function syncBackButton() {
-  const needBack = sheetOpen || lbOpen || (searchOpen && (!!currentCard || homeActive)) || navStack.length > 0;
+  const needBack = sheetOpen || genresSheetOpen || lbOpen || (searchOpen && (!!currentCard || homeActive)) || navStack.length > 0;
   try { needBack ? tg.BackButton.show() : tg.BackButton.hide(); } catch(e){}
-  document.body.classList.toggle('locked', sheetOpen || lbOpen || searchOpen);
+  document.body.classList.toggle('locked', sheetOpen || genresSheetOpen || lbOpen || searchOpen);
 }
-
 function updateNavButtons() {
   const bf = $('backFab'), bt = $('backFabText'), st = $('searchFabText'), hf = $('homeFab');
   if (navStack.length > 0) {
     const top = navStack[navStack.length - 1];
     bt.textContent = top.kind === 'search' ? 'К поиску' : top.kind === 'home' ? 'На главную' : 'Назад';
-    bf.style.display = 'flex';
-    hf.style.display = top.kind === 'home' ? 'none' : 'flex';
-    st.style.display = 'none';
+    bf.style.display = 'flex'; hf.style.display = top.kind === 'home' ? 'none' : 'flex'; st.style.display = 'none';
   } else {
-    bf.style.display = 'none';
-    hf.style.display = 'flex';
-    st.style.display = 'inline';
+    bf.style.display = 'none'; hf.style.display = 'flex'; st.style.display = 'inline';
   }
   syncBackButton();
 }
-
 function goBack() {
   if (lbOpen) { closeLightbox(); return; }
-  if (sheetOpen) {
-    if (sheetView === 'episodes' && seasonsData.length > 1) showSeasonList();
-    else closeSheet();
-    return;
-  }
-  if (searchOpen) {
-    if (currentCard || homeActive) closeSearch();
-    return;
-  }
+  if (genresSheetOpen) { closeGenresSheet(); return; }
+  if (sheetOpen) { if (sheetView === 'episodes' && seasonsData.length > 1) showSeasonList(); else closeSheet(); return; }
+  if (searchOpen) { if (currentCard || homeActive) closeSearch(); return; }
   if (!navStack.length) return;
   hap('selectionChanged');
-  const prev = navStack.pop();
-  updateNavButtons();
-  if (prev.kind === 'home') {
-    openHome(true, false);
-  } else if (prev.kind === 'search') {
-    openSearch(true);
-  } else if (prev.kind === 'local') {
-    openLocalCard(prev.rowIndex, prev.type);
-  } else if (prev.kind === 'tmdb') {
-    loadTmdbCard(prev.id, prev.tmdbKind, prev.title, prev.year);
-  }
+  const prev = navStack.pop(); updateNavButtons();
+  if (prev.kind === 'home') openHome(true, false);
+  else if (prev.kind === 'search') openSearch(true);
+  else if (prev.kind === 'local') openLocalCard(prev.rowIndex, prev.type);
+  else if (prev.kind === 'tmdb') loadTmdbCard(prev.id, prev.tmdbKind, prev.title, prev.year);
 }
-
 try { tg.BackButton.onClick(() => goBack()); } catch(e){}
 
-// ============================================================
-// ЛАЙТБОКС И ШТОРКА СЕРИЙ
-// ============================================================
-function bigUrl(u) { return String(u).replace('/w780/', '/w1280/'); }
+// ================= ЛАЙТБОКС И ШТОРКА СЕРИЙ =================
+const bigUrl = u => String(u).replace('/w780/', '/w1280/');
 function openLightbox(i) {
   if (!frames.length) return;
-  hap('impactOccurred', 'light');
-  frameIdx = i; lbOpen = true;
-  lbRender(false);
-  $('lb').classList.add('open');
-  syncBackButton();
+  hap('impactOccurred', 'light'); frameIdx = i; lbOpen = true; lbRender(false);
+  $('lb').classList.add('open'); syncBackButton();
 }
 function lbRender(anim) {
-  const img = $('lbImg');
-  const apply = () => {
-    img.src = bigUrl(frames[frameIdx]);
-    $('lbCount').textContent = `${frameIdx + 1} / ${frames.length}`;
-    img.classList.remove('swap');
-  };
-  if (anim) { img.classList.add('swap'); setTimeout(apply, 120); } else apply();
+  const img = $('lbImg'), apply = () => { img.src = bigUrl(frames[frameIdx]); $('lbCount').textContent = `${frameIdx + 1} / ${frames.length}`; img.classList.remove('swap'); };
+  if (anim) { img.classList.add('swap'); setTimeout(apply, 110); } else apply();
   [frameIdx + 1, frameIdx - 1].forEach(j => { if (frames[j]) new Image().src = bigUrl(frames[j]); });
 }
 function lbStep(d, ev) {
-  if (ev) ev.stopPropagation();
-  if (frames.length < 2) return;
-  hap('selectionChanged');
-  frameIdx = (frameIdx + d + frames.length) % frames.length;
-  lbRender(true);
+  if (ev) ev.stopPropagation(); if (frames.length < 2) return;
+  hap('selectionChanged'); frameIdx = (frameIdx + d + frames.length) % frames.length; lbRender(true);
 }
-function closeLightbox() {
-  lbOpen = false;
-  $('lb').classList.remove('open');
-  syncBackButton();
-}
+function closeLightbox() { lbOpen = false; $('lb').classList.remove('open'); syncBackButton(); }
 (function(){
   const lb = $('lb'); let sx = 0, sy = 0;
   lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
@@ -974,383 +1017,377 @@ function closeLightbox() {
   lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
 })();
 
-function epsInSeason(n) { return episodesList.filter(e => Number(e.season) === Number(n)); }
+const epsInSeason = n => episodesList.filter(e => Number(e.season) === Number(n));
 function buildSeasons(tmdbSeasons) {
   let list = (tmdbSeasons || []).map(s => ({ num: s.num, episodes: s.episodes }));
-  if (!list.length && episodesList.length) {
-    const nums = [...new Set(episodesList.map(e => Number(e.season)))].sort((a, b) => a - b);
-    list = nums.map(n => ({ num: n, episodes: epsInSeason(n).length }));
-  }
+  if (!list.length && episodesList.length) list = [...new Set(episodesList.map(e => Number(e.season)))].sort((a, b) => a - b).map(n => ({ num: n, episodes: epsInSeason(n).length }));
   return list;
 }
 function renderSeasonCards(target) {
   target.innerHTML = seasonsData.map(s => {
-    const have = epsInSeason(s.num).length;
-    const dim = episodesList.length && !have ? ' dim' : '';
+    const have = epsInSeason(s.num).length, dim = episodesList.length && !have ? ' dim' : '';
     return `<div class="season${dim}" data-s="${s.num}"><b>Сезон ${s.num}</b><small>${s.episodes || have} сер.${have ? '' : (episodesList.length ? ' · нет в боте' : '')}</small></div>`;
   }).join('');
 }
-function openSheet() {
-  sheetOpen = true;
-  $('sheetBack').classList.add('open');
-  $('sheet').classList.add('open');
-  syncBackButton();
-}
-function closeSheet() {
-  sheetOpen = false;
-  $('sheetBack').classList.remove('open');
-  $('sheet').classList.remove('open');
-  syncBackButton();
-}
+function openSheet() { sheetOpen = true; $('sheetBack').classList.add('open'); $('sheet').classList.add('open'); syncBackButton(); }
+function closeSheet() { sheetOpen = false; $('sheetBack').classList.remove('open'); $('sheet').classList.remove('open'); syncBackButton(); }
 function showSeasonList() {
-  hap('selectionChanged');
-  sheetView = 'seasons';
-  $('sheetTitle').textContent = 'Выберите сезон';
-  $('sheetBackBtn').classList.add('hide');
+  hap('selectionChanged'); sheetView = 'seasons'; $('sheetTitle').textContent = 'Выберите сезон'; $('sheetBackBtn').classList.add('hide');
   $('sheetBody').innerHTML = '<div class="seasons" id="sheetSeasons"></div>';
   renderSeasonCards($('sheetSeasons'));
   $('sheetSeasons').onclick = ev => { const el = ev.target.closest('.season'); if (el) openSeason(+el.dataset.s); };
   $('sheetBody').scrollTop = 0;
 }
 function openSeason(n) {
-  hap('impactOccurred', 'medium');
-  sheetView = 'episodes';
-  const eps = epsInSeason(n);
-  $('sheetTitle').textContent = `Сезон ${n}`;
-  $('sheetBackBtn').classList.toggle('hide', seasonsData.length < 2);
+  hap('impactOccurred', 'medium'); sheetView = 'episodes'; const eps = epsInSeason(n);
+  $('sheetTitle').textContent = `Сезон ${n}`; $('sheetBackBtn').classList.toggle('hide', seasonsData.length < 2);
   const curIdx = progressData ? Number(progressData.absoluteIdx) : -1;
   let html = '';
-  if (!eps.length) {
-    html = '<div class="eps"><div class="empty">В этом сезоне пока нет серий в боте</div></div>';
-  } else {
-    const hasCur = eps.some(e => Number(e.absoluteIdx) === curIdx);
-    if (hasCur) html += '<div class="hint-cur">🟠 Вы остановились на выделенной серии</div>';
+  if (!eps.length) html = '<div class="eps"><div class="empty">В этом сезоне пока нет серий в боте</div></div>';
+  else {
+    if (eps.some(e => Number(e.absoluteIdx) === curIdx)) html += '<div class="hint-cur">🟠 Вы остановились на выделенной серии</div>';
     html += '<div class="eps">' + eps.map(e => `<div class="ep${Number(e.absoluteIdx) === curIdx ? ' cur' : ''}" data-i="${e.absoluteIdx}">${e.ep}</div>`).join('') + '</div>';
   }
-  $('sheetBody').innerHTML = html;
-  $('sheetBody').scrollTop = 0;
+  $('sheetBody').innerHTML = html; $('sheetBody').scrollTop = 0;
   $('sheetBody').onclick = ev => { const el = ev.target.closest('.ep'); if (el) playEpisode(+el.dataset.i); };
   if (!sheetOpen) openSheet();
 }
-function openSeasonFromPage(n) {
-  if (!episodesList.length) { hap('notificationOccurred', 'warning'); }
-  openSeason(n);
-}
-function playEpisode(absoluteIdx) {
-  hap('impactOccurred', 'heavy');
-  closeSheet();
-  setTimeout(() => goBot(`play_ep_${rowIndex}_${absoluteIdx}_1080p`), 300);
-}
+function openSeasonFromPage(n) { if (!episodesList.length) hap('notificationOccurred', 'warning'); openSeason(n); }
+function playEpisode(absoluteIdx) { hap('impactOccurred', 'heavy'); closeSheet(); goBot(`play_ep_${rowIndex}_${absoluteIdx}_1080p`); }
 
-// ============================================================
-// 🔍 ПОИСК
-// ============================================================
-let catalogError = "";
-
-function normCompact(s) {
-  return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9]/g, '');
-}
+// ================= МГНОВЕННЫЙ ПОИСК =================
+const normCompact = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9]/g, '');
+const normWords = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 function titleVariantsCompact(s) {
-  const raw = String(s || '');
-  const noBr = raw.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ');
-  const parts = [raw, noBr].concat(raw.split(/[\/|]+/)).concat(noBr.split(/[\/|]+/));
-  return [...new Set(parts.map(normCompact).filter(Boolean))];
+  const raw = String(s || ''), noBr = raw.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ');
+  return [...new Set([raw, noBr].concat(raw.split(/[\/|]+/)).concat(noBr.split(/[\/|]+/)).map(normCompact).filter(Boolean))];
 }
 function isLocalDup(localHits, title, orig, year) {
-  const tNorms = [normCompact(title), normCompact(orig)].filter(Boolean);
-  const ty = parseInt(year, 10);
+  const tNorms = [normCompact(title), normCompact(orig)].filter(Boolean), ty = parseInt(year, 10);
   return localHits.find(x => {
-    const vars = titleVariantsCompact(x.title);
+    const vars = titleVariantsCompact(x.t || x.title);
     if (!tNorms.some(n => vars.includes(n))) return false;
-    const xy = parseInt(x.year, 10);
+    const xy = parseInt(x.y || x.year, 10);
     return !xy || !ty || Math.abs(xy - ty) <= 1;
   }) || null;
 }
 
+function searchCatalogLocal(qRaw) {
+  const ym = qRaw.match(/\b(19|20)\d{2}\b/), tY = ym ? parseInt(ym[0], 10) : null;
+  const cleanQ = normWords(ym ? qRaw.replace(ym[0], ' ') : qRaw), words = cleanQ.split(' ').filter(Boolean);
+  if (!words.length) return [];
+  const res = [];
+  for (const it of CATALOG) {
+    if (tY && it.y) { const ys = String(it.y).match(/\d{4}/g); if (ys && ys.length && (tY < +ys[0] - 1 || tY > +ys[ys.length - 1] + 1)) continue; }
+    const noBr = it.t.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ');
+    const parts = [it.t, noBr].concat(it.t.split(/[\/|]+/)).concat(noBr.split(/[\/|]+/));
+    let best = 0;
+    for (const p of parts) {
+      const nt = normWords(p); if (!nt) continue;
+      const ntw = nt.split(' ').filter(Boolean);
+      if (nt === cleanQ) { best = 5; break; }
+      if (nt.startsWith(cleanQ + ' ')) { best = Math.max(best, 4); continue; }
+      if (words.every(w => ntw.includes(w))) { best = Math.max(best, 3); continue; }
+      if (words.every(w => ntw.some(tw => tw.startsWith(w)))) { best = Math.max(best, 2); continue; }
+      if (cleanQ.length >= 4 && words.every(w => nt.includes(w))) best = Math.max(best, 1);
+    }
+    if (best > 0) res.push({ it, sc: best });
+  }
+  res.sort((a, b) => (b.sc - a.sc) || (a.it.t.length - b.it.t.length) || ((parseInt(b.it.y, 10) || 0) - (parseInt(a.it.y, 10) || 0)));
+  return res.slice(0, 25).map(x => ({
+    inBase: true, rowIndex: x.it.r, tp: x.it.tp, title: x.it.t, origTitle: '',
+    year: x.it.y, country: x.it.c, poster: x.it.p, rk: x.it.rk, rt: x.it.rt, sInfo: x.it.s
+  }));
+}
+
 function openSearch(keepState) {
   if (!keepState) hap('impactOccurred', 'light');
-  searchOpen = true;
-  $('searchModal').classList.add('open');
-  syncBackButton();
-  if (!keepState) setTimeout(() => $('searchInput').focus(), 120);
+  searchOpen = true; $('searchModal').classList.add('open'); syncBackButton();
+  if (!keepState) $('searchInput').focus();
+  if (!CATALOG.length) ensureCatalogLoaded();
 }
-
-function closeSearch() {
-  if (!currentCard && !homeActive) { closeApp(); return; }
-  searchOpen = false;
-  $('searchModal').classList.remove('open');
-  syncBackButton();
-}
-
-function clearSearchInput() {
-  $('searchInput').value = '';
-  $('searchClear').style.display = 'none';
-  lastSearchItems = [];
-  catalogError = "";
-  $('searchResults').innerHTML = '<div class="s-status">Введите название фильма или сериала.</div>';
-  $('searchInput').focus();
-}
+function closeSearch() { if (!currentCard && !homeActive) { closeApp(); return; } searchOpen = false; $('searchModal').classList.remove('open'); syncBackButton(); }
+function clearSearchInput() { $('searchInput').value = ''; $('searchClear').style.display = 'none'; lastSearchItems = []; $('searchResults').innerHTML = '<div class="s-status">Введите название фильма или сериала.</div>'; $('searchInput').focus(); }
 
 $('searchTabs').onclick = ev => {
-  const btn = ev.target.closest('.s-tab');
-  if (!btn) return;
-  hap('selectionChanged');
-  searchFilter = btn.dataset.f;
+  const btn = ev.target.closest('.s-tab'); if (!btn) return;
+  hap('selectionChanged'); searchFilter = btn.dataset.f;
   document.querySelectorAll('.s-tab').forEach(b => b.classList.toggle('on', b === btn));
   renderSearchResults(lastSearchItems, $('searchInput').value.trim());
 };
-
 $('searchInput').addEventListener('input', () => {
-  const val = $('searchInput').value;
-  $('searchClear').style.display = val ? 'block' : 'none';
+  const val = $('searchInput').value; $('searchClear').style.display = val ? 'block' : 'none';
   clearTimeout(searchTimer);
   const qStr = val.trim();
-  if (qStr.length < 2) {
-    lastSearchItems = [];
-    catalogError = "";
-    $('searchResults').innerHTML = '<div class="s-status">Введите минимум 2 символа…</div>';
-    return;
-  }
-  searchTimer = setTimeout(() => runUnifiedSearch(qStr), 320);
+  if (qStr.length < 2) { lastSearchItems = []; $('searchResults').innerHTML = '<div class="s-status">Введите минимум 2 символа…</div>'; return; }
+  searchTimer = setTimeout(() => runUnifiedSearch(qStr), 120);
 });
 
 async function runUnifiedSearch(queryStr) {
-  const seq = ++searchSeq;
-  catalogError = "";
-  $('searchResults').innerHTML = '<div class="s-status">🔍 Ищу…</div>';
+  const seq = ++searchSeq, cleanForTmdb = queryStr.replace(/\b(19|20)\d{2}\b/, '').trim() || queryStr;
+  let localHits = [];
+  if (CATALOG.length) {
+    localHits = searchCatalogLocal(queryStr);
+    lastSearchItems = localHits;
+    renderSearchResults(localHits, queryStr, true);
+  } else {
+    $('searchResults').innerHTML = '<div class="s-status">🔍 Ищу…</div>';
+  }
 
-  const cleanForTmdb = queryStr.replace(/\b(19|20)\d{2}\b/, '').trim() || queryStr;
+  const localPromise = CATALOG.length ? Promise.resolve(localHits) : fetch(`${API_URL}?action=search&q=${encodeURIComponent(queryStr)}&_t=${Date.now()}`).then(r => r.json()).then(d => (d?.ok && Array.isArray(d.items)) ? d.items.map(it => ({ inBase: true, rowIndex: it.r, tp: it.tp, title: it.t, origTitle: '', year: it.y || '', country: it.c || '', poster: it.p || '', rk: it.rk || '', rt: it.rt || '', sInfo: it.s || '' })) : []).catch(() => []);
+  const tmdbPromise = fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_KEY}&language=ru-RU&query=${encodeURIComponent(cleanForTmdb)}`).then(r => r.json()).catch(() => ({ results: [] }));
 
-  const mapLocalItem = it => ({
-    inBase: true,
-    rowIndex: it.r,
-    tp: it.tp,
-    title: it.t,
-    origTitle: '',
-    year: it.y || '',
-    country: it.c || '',
-    poster: it.p || '',
-    rk: it.rk || '',
-    rt: it.rt || '',
-    sInfo: it.s || ''
-  });
-
-  const localPromise = fetch(`${API_URL}?action=search&q=${encodeURIComponent(queryStr)}&_t=${Date.now()}`)
-    .then(r => r.json())
-    .then(d => {
-      if (d && d.ok && Array.isArray(d.items)) return d.items.map(mapLocalItem);
-      catalogError = (d && d.error) ? d.error : "Ошибка ответа сервера";
-      return [];
-    })
-    .catch(err => {
-      catalogError = err.message || "Ошибка сети";
-      return [];
-    });
-
-  const tmdbPromise = fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_KEY}&language=ru-RU&query=${encodeURIComponent(cleanForTmdb)}`)
-    .then(r => r.json())
-    .catch(() => ({ results: [] }));
-
-  let [localHits, tmdbRes] = await Promise.all([localPromise, tmdbPromise]);
+  const [loc, tmdbRes] = await Promise.all([localPromise, tmdbPromise]);
   if (seq !== searchSeq) return;
+  localHits = loc;
 
-  const ym = queryStr.match(/\b(19|20)\d{2}\b/);
-  const filterY = ym ? ym[0] : '';
-
-  const tmdbRaw = [];
-  const needAltCheck = [];
+  const ym = queryStr.match(/\b(19|20)\d{2}\b/), filterY = ym ? ym[0] : '';
+  const tmdbHits = [], seenTmdb = new Set(), allCatalog = CATALOG.length ? CATALOG : localHits;
   for (const r of (tmdbRes.results || [])) {
     if (r.media_type !== 'movie' && r.media_type !== 'tv') continue;
-    const t = r.title || r.name || '';
-    const orig = r.original_title || r.original_name || '';
-    const y = (r.release_date || r.first_air_date || '').substring(0, 4);
+    const t = r.title || r.name || '', orig = r.original_title || r.original_name || '', y = (r.release_date || r.first_air_date || '').substring(0, 4);
     if (filterY && y && Math.abs(parseInt(y, 10) - parseInt(filterY, 10)) > 1) continue;
-
-    const dup = isLocalDup(localHits, t, orig, y);
+    const dup = isLocalDup(allCatalog, t, orig, y);
     if (dup) {
-      if (!dup.origTitle && orig && orig !== dup.title) dup.origTitle = orig;
+      const hit = localHits.find(x => x.rowIndex === dup.r && x.tp === dup.tp);
+      if (hit && !hit.origTitle && orig && orig !== hit.title) hit.origTitle = orig;
+      else if (!hit && dup.r) localHits.push({ inBase: true, rowIndex: dup.r, tp: dup.tp, title: dup.t, origTitle: orig !== dup.t ? orig : '', year: dup.y, country: dup.c, poster: dup.p, rk: dup.rk, rt: dup.rt, sInfo: dup.s });
       continue;
     }
-    const kind = r.media_type === 'movie' ? 'm' : 't';
-    tmdbRaw.push({ r, t, orig, y, kind });
-    if (needAltCheck.length < 10) needAltCheck.push({ id: r.id, kind, title: t, orig, year: y });
-  }
-
-  if (needAltCheck.length && !catalogError) {
-    try {
-      const mRes = await fetch(`${API_URL}?action=match_tmdb&items=${encodeURIComponent(JSON.stringify(needAltCheck))}&_t=${Date.now()}`).then(r => r.json());
-      if (seq !== searchSeq) return;
-      if (mRes && mRes.ok && Array.isArray(mRes.items)) {
-        for (const it of mRes.items) {
-          if (!localHits.some(x => x.tp === it.tp && x.rowIndex === it.r)) {
-            localHits.push(mapLocalItem(it));
-          }
-        }
-      }
-    } catch (e) {}
-  }
-
-  const tmdbHits = [];
-  const seenTmdb = new Set();
-  for (const { r, t, orig, y, kind } of tmdbRaw) {
-    const dup = isLocalDup(localHits, t, orig, y);
-    if (dup) {
-      if (!dup.origTitle && orig && orig !== dup.title) dup.origTitle = orig;
-      continue;
-    }
-    const k = normCompact(t) + '_' + y;
-    if (seenTmdb.has(k)) continue;
-    seenTmdb.add(k);
-
+    const k = normCompact(t) + '_' + y; if (seenTmdb.has(k)) continue; seenTmdb.add(k);
     tmdbHits.push({
-      inBase: false,
-      tmdbId: r.id,
-      kind,
-      tp: kind === 'm' ? 'movie' : 'series',
-      title: t,
-      origTitle: orig !== t ? orig : '',
-      year: y,
-      country: (r.origin_country || []).map(c => ISO_RU[c] || c).join(', '),
-      poster: r.poster_path ? `https://image.tmdb.org/t/p/w200${r.poster_path}` : '',
-      rk: '',
-      rt: r.vote_average ? r.vote_average.toFixed(1) : '',
-      sInfo: ''
+      inBase: false, tmdbId: r.id, kind: r.media_type === 'movie' ? 'm' : 't', tp: r.media_type === 'movie' ? 'movie' : 'series',
+      title: t, origTitle: orig !== t ? orig : '', year: y, country: (r.origin_country || []).map(c => ISO_RU[c] || c).join(', '),
+      poster: r.poster_path ? `https://image.tmdb.org/t/p/w185${r.poster_path}` : '', rk: '', rt: r.vote_average ? r.vote_average.toFixed(1) : '', sInfo: ''
     });
     if (tmdbHits.length >= 15) break;
   }
 
-  const rankTitle = t => {
-    const nt = String(t || '').toLowerCase().replace(/ё/g,'е').replace(/й/g,'и').replace(/[^a-zа-я0-9\s]/g,' ').replace(/\s+/g,' ').trim();
-    const nq = cleanForTmdb.toLowerCase().replace(/ё/g,'е').replace(/й/g,'и').replace(/[^a-zа-я0-9\s]/g,' ').replace(/\s+/g,' ').trim();
-    if (nt === nq) return 4;
-    if (nt.startsWith(nq + ' ')) return 3;
-    if (nt.split(' ').includes(nq)) return 2;
-    return nt.includes(nq) ? 1 : 0;
-  };
-  localHits.sort((a, b) => (rankTitle(b.title) - rankTitle(a.title)) || (a.title.length - b.title.length));
-  tmdbHits.sort((a, b) => (rankTitle(b.title) - rankTitle(a.title)) || (a.title.length - b.title.length));
-
   lastSearchItems = localHits.concat(tmdbHits);
-  renderSearchResults(lastSearchItems, queryStr);
+  renderSearchResults(lastSearchItems, queryStr, false);
 }
 
-function renderSearchResults(items, queryStr) {
+function renderSearchResults(items, queryStr, stillLoadingTmdb) {
   let list = items || [];
   if (searchFilter === 'base') list = list.filter(x => x.inBase);
   else if (searchFilter === 'series') list = list.filter(x => x.tp === 'series');
   else if (searchFilter === 'movie') list = list.filter(x => x.tp === 'movie');
 
-  const warnHtml = catalogError
-    ? `<div class="s-status" style="padding:10px;color:#ffb3bd">⚠️ Ошибка базы: <b>${esc(catalogError)}</b></div>`
-    : '';
-
   if (!list.length) {
-    $('searchResults').innerHTML = warnHtml + `<div class="s-status">По запросу «<b>${esc(queryStr)}</b>» ничего не найдено 😔</div>`;
+    $('searchResults').innerHTML = stillLoadingTmdb ? '<div class="s-status">🔍 Ищу в TMDB…</div>' : `<div class="s-status">По запросу «<b>${esc(queryStr)}</b>» ничего не найдено 😔</div>`;
     return;
   }
 
-  $('searchResults').innerHTML = warnHtml + list.map((it, idx) => {
-    const badges =
-      (it.rk ? `<span class="s-badge kp">КП ${esc(it.rk)}</span>` : '') +
-      (it.rt ? `<span class="s-badge tm">IMDb ${esc(it.rt)}</span>` : '');
-    const typeLabel = it.tp === 'movie'
-      ? `<span class="s-type-m">Фильм</span>`
-      : `<span class="s-type-s">Сериал</span>`;
-    const subParts = [];
-    if (it.origTitle) subParts.push(esc(it.origTitle));
-    subParts.push(it.inBase ? '<span class="inb">✅ В базе</span>' : '<span class="outb">🌐 Нет в базе</span>');
-    const rightBot = it.inBase
-      ? (it.sInfo ? `<span class="s-eps">${esc(it.sInfo)}</span>` : `<span class="s-eps">▶ Смотреть</span>`)
-      : `<span class="s-req">📩 Заявка</span>`;
-
-    return `
-      <div class="s-item" data-idx="${idx}">
-        <img class="s-poster" src="${esc(it.poster || 'https://via.placeholder.com/100x150?text=No+Poster')}" alt="" loading="lazy">
-        <div class="s-info">
-          <div>
-            <div class="s-top">
-              <div class="s-title">${esc(it.title)} ${it.year ? `<small>(${esc(it.year)})</small>` : ''}</div>
-              <div class="s-badges">${badges}</div>
-            </div>
-            <div class="s-sub">${subParts.join(' · ')}</div>
-          </div>
-          <div class="s-bot">
-            <div class="s-meta">${typeLabel}${it.country ? ' &nbsp;|&nbsp; ' + esc(it.country) : ''}</div>
-            ${rightBot}
-          </div>
-        </div>
-      </div>`;
-  }).join('');
+  $('searchResults').innerHTML = list.map((it, idx) => {
+    const badges = (it.rk ? `<span class="s-badge kp">КП ${esc(it.rk)}</span>` : '') + (it.rt ? `<span class="s-badge tm">IMDb ${esc(it.rt)}</span>` : '');
+    const typeLabel = it.tp === 'movie' ? `<span class="s-type-m">Фильм</span>` : `<span class="s-type-s">Сериал</span>`;
+    const sub = [it.origTitle ? esc(it.origTitle) : '', it.inBase ? '<span class="inb">✅ В базе</span>' : '<span class="outb">🌐 Нет в базе</span>'].filter(Boolean).join(' · ');
+    const right = it.inBase ? (it.sInfo ? `<span class="s-eps">${esc(it.sInfo)}</span>` : `<span class="s-eps">▶ Смотреть</span>`) : `<span class="s-req">📩 Заявка</span>`;
+    return `<div class="s-item" data-idx="${idx}"><img class="s-poster" src="${esc(thumbUrl(it.poster, 'w185'))}" alt="" loading="lazy" decoding="async"><div class="s-info"><div><div class="s-top"><div class="s-title">${esc(it.title)} ${it.year ? `<small>(${esc(it.year)})</small>` : ''}</div><div class="s-badges">${badges}</div></div><div class="s-sub">${sub}</div></div><div class="s-bot"><div class="s-meta">${typeLabel}${it.country ? ' &nbsp;|&nbsp; ' + esc(it.country) : ''}</div>${right}</div></div></div>`;
+  }).join('') + (stillLoadingTmdb ? '<div class="s-status" style="padding:12px">Ищу ещё в TMDB…</div>' : '');
 
   $('searchResults').onclick = ev => {
-    const el = ev.target.closest('.s-item');
-    if (!el) return;
-    const item = list[+el.dataset.idx];
-    if (!item) return;
+    const el = ev.target.closest('.s-item'); if (!el) return;
+    const item = list[+el.dataset.idx]; if (!item) return;
     hap('impactOccurred', 'medium');
-
-    navStack.push({ kind: 'search' });
-    updateNavButtons();
-    searchOpen = false;
-    $('searchModal').classList.remove('open');
-
-    if (item.inBase) {
-      openLocalCard(item.rowIndex, item.tp);
-    } else {
-      loadTmdbCard(item.tmdbId, item.kind, item.title, item.year || '');
-    }
+    navStack.push({ kind: 'search' }); updateNavButtons();
+    searchOpen = false; $('searchModal').classList.remove('open');
+    if (item.inBase) openLocalCard(item.rowIndex, item.tp);
+    else loadTmdbCard(item.tmdbId, item.kind, item.title, item.year || '');
   };
 }
 
-// ============================================================
-// ЗАГРУЗКА КАРТОЧКИ ИЗ TMDB / БАЗЫ
-// ============================================================
+// ================= КАРТОЧКА (ПАРАЛЛЕЛЬНАЯ ЗАГРУЗКА + 0мс ИЗ КЭША) =================
 function resetCardUI() {
-  closeSheet(); closeLightbox();
-  window.scrollTo(0, 0);
-  episodesList = []; seasonsData = []; frames = []; progressData = null;
-  currentTmdb = null; tableTMDB = ""; tableKP = "";
-  $('title').textContent = 'Загрузка…';
-  $('originalTitle').textContent = '';
-  $('tagline').textContent = '';
-  setPoster('');
-  $('rings').innerHTML = '';
-  $('chips').innerHTML = chip('⏳ Загрузка…');
-  setDesc('', 'Загрузка…');
-  $('country').textContent = '—';
-  $('genres').textContent = '—';
+  closeSheet(); closeGenresSheet(); closeLightbox(); window.scrollTo(0, 0);
+  episodesList = []; seasonsData = []; frames = []; progressData = null; currentTmdb = null; tableTMDB = ""; tableKP = ""; baseChipsHtml = "";
+  $('title').textContent = 'Загрузка…'; $('originalTitle').textContent = ''; $('tagline').textContent = '';
+  setPoster(''); $('rings').innerHTML = ''; $('chips').innerHTML = chip('⏳ Загрузка…');
+  setDesc('', 'Загрузка…'); $('country').textContent = '—'; $('genres').textContent = '—';
   ['director-row','cast-row','companies-row'].forEach(i => $(i).style.display = 'none');
   ['trailer-section','backdrops-section','seasons-section','similar-section','providers-container'].forEach(i => $(i).style.display = 'none');
-  $('continue-btn').style.display = 'none';
-  $('trailer-iframe').src = '';
-  $('action-row').style.display = 'flex';
-  $('not-in-base').style.display = 'none';
-  const bb = $('main-action-btn');
-  bb.disabled = false;
-  bb.innerHTML = '▶ Смотреть в боте';
-  bb.onclick = openInBot;
+  $('continue-btn').style.display = 'none'; $('trailer-iframe').src = '';
+  $('action-row').style.display = 'flex'; $('not-in-base').style.display = 'none';
+  const bb = $('main-action-btn'); bb.disabled = false; bb.innerHTML = '▶ Смотреть в боте'; bb.onclick = openInBot;
 }
 
 function openLocalCard(rIdx, tp) {
-  rowIndex = String(rIdx);
-  type = tp || 'movie';
-  currentCard = { kind: 'local', rowIndex, type };
+  rowIndex = String(rIdx); type = tp || 'movie'; currentCard = { kind: 'local', rowIndex, type };
   resetCardUI();
+  const pre = CATALOG_MAP.get(type + '_' + rowIndex);
+  if (pre) {
+    document.title = pre.t; setPoster(pre.p); $('title').textContent = pre.t;
+    tableTMDB = pre.rt; tableKP = pre.rk; setRings(pre.rt, pre.rk);
+    baseChipsHtml = chip(type === 'movie' ? '🍿 Фильм' : '📺 Сериал') + (pre.y ? chip('📅 ' + pre.y) : '');
+    $('chips').innerHTML = baseChipsHtml;
+    $('country').textContent = pre.c || '—'; $('genres').textContent = pre.g || '—';
+    show();
+  }
   updateNavButtons();
   loadBasic();
 }
 
+function applyBasicData(data) {
+  document.title = data.title;
+  setPoster(data.poster || 'https://via.placeholder.com/500x750?text=No+Poster');
+  $('title').textContent = data.title;
+  tableTMDB = data.ratingTMDB; tableKP = data.ratingKP; setRings(tableTMDB, tableKP);
+  baseChipsHtml = chip(type === 'movie' ? '🍿 Фильм' : '📺 Сериал') + (data.year ? chip('📅 ' + data.year) : '');
+  $('chips').innerHTML = baseChipsHtml;
+  $('country').innerHTML = data.country || "—"; $('genres').textContent = data.genres || "—";
+  setDesc(data.description); setTrailer(data.trailer);
+  episodesList = data.episodesData || []; isInWatchlist = !!data.inWatchlist; isMuted = !!data.isMuted;
+  updateWatchlistUI(); updateNotifyUI();
+  if (data.progress && type === 'series') {
+    progressData = data.progress;
+    $('continue-text').textContent = `Продолжить (Сезон ${progressData.season}, Серия ${progressData.episode})`;
+    $('continue-btn').style.display = 'flex';
+  }
+  $('action-row').style.display = 'flex'; $('not-in-base').style.display = 'none'; $('main-action-btn').onclick = openInBot;
+  show();
+}
+
+function applyExtendedData(d) {
+  if (!d || !d.ok) return;
+  setRings(d.ratingTMDB || tableTMDB, d.ratingKP || tableKP);
+  if (d.originalTitle) $('originalTitle').textContent = d.originalTitle;
+  if (d.tagline) $('tagline').textContent = `«${d.tagline}»`;
+  let c = '';
+  if (d.status) c += chip('🚦 ' + (d.status === "Ended" ? "Завершён" : d.status === "Returning Series" ? "Идёт показ" : d.status));
+  if (d.runtime > 0) { const h = Math.floor(d.runtime / 60), m = d.runtime % 60; c += chip('⏱ ' + (h > 0 ? `${h} ч ${m} мин` : `${m} мин`)); }
+  else if (type === 'series') c += chip('⏱ ~45 мин');
+  if (d.ageRating) c += chip(d.ageRating, 'hot');
+  if (d.ratingMpaa) c += chip(d.ratingMpaa, 'hot');
+  const budgetVal = d.budgetKP || d.budget || 0;
+  if (budgetVal > 0) c += chip('💰 $' + (budgetVal / 1000000).toFixed(1) + ' млн');
+  if (d.feesWorld > 0) c += chip('💵 $' + (d.feesWorld / 1000000).toFixed(1) + ' млн');
+  if (d.premiereWorld) c += chip('🗓 ' + new Date(d.premiereWorld).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'}));
+  $('chips').innerHTML = (baseChipsHtml || $('chips').innerHTML) + c;
+
+  const fill = (id, rowId, v) => { if (v) { $(id).textContent = v; $(rowId).style.display = 'flex'; } else $(rowId).style.display = 'none'; };
+  fill('director', 'director-row', d.director); fill('cast', 'cast-row', d.cast); fill('companies', 'companies-row', (d.companies || []).join(', '));
+  if (d.watchProviders?.length) { $('providers-container').style.display = 'block'; $('providers').innerHTML = d.watchProviders.map(p => `<img src="${esc(p.logo)}" title="${esc(p.name)}" alt="${esc(p.name)}">`).join(''); }
+  if (d.backdrops?.length) {
+    frames = d.backdrops; $('backdrops-section').style.display = 'block';
+    $('backdrops').innerHTML = frames.map((b, i) => `<img class="bd" data-i="${i}" src="${esc(b)}" alt="Кадр ${i + 1}" loading="lazy" draggable="false">`).join('');
+    $('backdrops').onclick = ev => { const el = ev.target.closest('.bd'); if (el) openLightbox(+el.dataset.i); };
+  }
+  if (type === 'series') {
+    seasonsData = buildSeasons(d.seasons);
+    if (seasonsData.length) {
+      $('seasons-section').style.display = 'block'; renderSeasonCards($('seasons'));
+      $('seasons').onclick = ev => { const el = ev.target.closest('.season'); if (el) openSeasonFromPage(+el.dataset.s); };
+    }
+  }
+  if (d.similar?.length) {
+    $('similar-section').style.display = 'block';
+    $('similar').innerHTML = d.similar.map((m, i) => `<div class="sim" data-i="${i}"><img src="${esc(m.poster)}" alt="" loading="lazy" draggable="false"><p>${esc(m.title)}</p><small>${esc(m.year)}</small></div>`).join('');
+    $('similar').onclick = ev => { const el = ev.target.closest('.sim'); if (el) { const m = d.similar[+el.dataset.i]; openSimilar(m.id, m.kind, m.rowIndex || 0, m.title, m.year || ''); } };
+  }
+  initDragScroll();
+}
+
+async function loadBasic() {
+  if (!rowIndex) { openHome(false, false); return; }
+  const seq = ++loadSeq, cacheKey = type + '_' + rowIndex;
+  currentCard = { kind: 'local', rowIndex: String(rowIndex), type };
+  homeActive = false; $('homeView').style.display = 'none';
+  if ($('app').style.display !== 'block') $('skeleton').style.display = 'block';
+  showCardChrome(true); updateNavButtons();
+
+  const cached = CARD_CACHE.get(cacheKey);
+  if (cached && cached.basic) {
+    applyBasicData(cached.basic);
+    if (cached.tmdb) applyExtendedData(cached.tmdb);
+    return;
+  }
+
+  const basicP = fetch(`${API_URL}?action=basic&rowIndex=${rowIndex}&type=${type}&userId=${userId}&_t=${Date.now()}`).then(r => r.json());
+  const tmdbP = fetch(`${API_URL}?action=tmdb&rowIndex=${rowIndex}&type=${type}&_t=${Date.now()}`).then(r => r.json()).catch(() => null);
+
+  try {
+    const data = await basicP;
+    if (seq !== loadSeq) return;
+    if (!data.ok) throw new Error(data.error || "Unknown error");
+    applyBasicData(data);
+    const ext = await tmdbP;
+    if (seq !== loadSeq) return;
+    if (ext && ext.ok) applyExtendedData(ext);
+    CARD_CACHE.set(cacheKey, { basic: data, tmdb: ext });
+  } catch (e) {
+    if (seq !== loadSeq) return;
+    show(); tg.showAlert("Ошибка загрузки: " + e.message);
+  }
+}
+
+function updateWatchlistUI() { const b = $('watchlist-btn'); b.classList.toggle('on', isInWatchlist); b.innerHTML = isInWatchlist ? '<i>✅</i><span>В списке</span>' : '<i>📌</i><span>В список</span>'; }
+function updateNotifyUI() { const b = $('notify-btn'); b.classList.toggle('on', !isMuted); b.innerHTML = isMuted ? '<i>🔕</i><span>Выключены</span>' : '<i>🔔</i><span>Включены</span>'; }
+
+function syncHomeWatchlistLocal(added) {
+  if (!homeData) return;
+  homeData.watch = homeData.watch || [];
+  const rNum = Number(rowIndex);
+  homeData.watch = homeData.watch.filter(x => !(Number(x.r) === rNum && x.tp === type));
+  if (added) {
+    const item = CATALOG_MAP.get(type + '_' + rowIndex);
+    if (item) homeData.watch.unshift(item);
+    else homeData.watch.unshift({ r: rNum, tp: type, t: $('title').textContent, y: '', p: $('poster').src || '', rt: tableTMDB, rk: tableKP, s: '' });
+  }
+  try { localStorage.setItem('lx_home_v2_' + userId, JSON.stringify(homeData)); } catch (e) {}
+  $('watchCountHint').textContent = homeData.watch.length ? `Сохранено: ${homeData.watch.length}` : 'Мой список';
+  if (homeActive) renderHomeView(homeData);
+}
+
+function toggleWatchlist() {
+  if (!userId || userId === "0") { tg.showAlert("❌ Не удалось определить ваш Telegram ID."); return; }
+  const prev = isInWatchlist, next = !prev;
+  isInWatchlist = next; updateWatchlistUI(); hap('impactOccurred', 'light');
+  const ck = type + '_' + rowIndex; if (CARD_CACHE.has(ck)) CARD_CACHE.get(ck).basic.inWatchlist = next;
+  syncHomeWatchlistLocal(next);
+  fetch(`${API_URL}?action=set_watch&userId=${encodeURIComponent(userId)}&rowIndex=${encodeURIComponent(rowIndex)}&type=${encodeURIComponent(type)}&state=${next ? 1 : 0}&_t=${Date.now()}`, { keepalive: true })
+    .then(r => r.json()).then(d => { if (!d.ok) throw new Error(d.error); hap('notificationOccurred', 'success'); })
+    .catch(e => { isInWatchlist = prev; updateWatchlistUI(); syncHomeWatchlistLocal(prev); tg.showAlert("❌ " + e.message); });
+}
+function toggleNotify() {
+  if (!userId || userId === "0") { tg.showAlert("❌ Не удалось определить ваш Telegram ID."); return; }
+  const prev = isMuted, next = !prev;
+  isMuted = next; updateNotifyUI(); hap('impactOccurred', 'light');
+  const ck = type + '_' + rowIndex; if (CARD_CACHE.has(ck)) CARD_CACHE.get(ck).basic.isMuted = next;
+  fetch(`${API_URL}?action=toggle_notify&userId=${encodeURIComponent(userId)}&rowIndex=${encodeURIComponent(rowIndex)}&type=${encodeURIComponent(type)}&state=${next ? 1 : 0}&_t=${Date.now()}`, { keepalive: true })
+    .then(r => r.json()).then(d => { if (!d.ok) throw new Error(d.error); hap('notificationOccurred', 'success'); })
+    .catch(e => { isMuted = prev; updateNotifyUI(); tg.showAlert("❌ " + e.message); });
+}
+
+function shareLink() {
+  hap('impactOccurred', 'light');
+  const link = `https://t.me/${botUsername}?start=${type === 'movie' ? `open_movie_${rowIndex}` : `open_${rowIndex}`}`;
+  tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Смотри: " + $('title').textContent)}`);
+}
+function goBot(param) {
+  const url = `https://t.me/${botUsername}` + (param ? `?start=${param}` : '');
+  try { tg.openTelegramLink(url); } catch (e) { window.open(url, '_blank'); }
+  setTimeout(() => { try { tg.close(); } catch(e){} }, 120);
+}
+const openInBot = () => goBot(rowIndex ? (type === 'movie' ? `play_movie_${rowIndex}` : `play_${rowIndex}`) : '');
+const continueWatching = () => { if (progressData) { hap('impactOccurred', 'light'); goBot(`play_ep_${rowIndex}_${progressData.absoluteIdx}_1080p`); } };
+
+function openSimilar(id, kind, localRow, title, year) {
+  hap('selectionChanged'); if (currentCard) navStack.push(currentCard); updateNavButtons();
+  if (localRow && localRow > 0) openLocalCard(localRow, kind === 'm' ? 'movie' : 'series');
+  else loadTmdbCard(id, kind, title, year);
+}
+function showRequestButton() { const b = $('main-action-btn'); b.disabled = false; b.innerHTML = '📩 Оставить заявку'; b.onclick = requestMovie; }
+
 async function fetchTmdbDirect(id, kind) {
-  const k = kind === 'm' ? 'movie' : 'tv';
-  const base = `https://api.themoviedb.org/3/${k}/${id}?api_key=${TMDB_KEY}`;
+  const k = kind === 'm' ? 'movie' : 'tv', base = `https://api.themoviedb.org/3/${k}/${id}?api_key=${TMDB_KEY}`;
   const t = await (await fetch(base + "&language=ru-RU&append_to_response=videos,credits&include_video_language=ru,en,null")).json();
-  if (!t || !t.id) throw new Error(t && t.status_message ? t.status_message : "TMDB: нет данных");
+  if (!t || !t.id) throw new Error(t?.status_message || "TMDB: нет данных");
   let description = t.overview || "";
   if (!description) { try { description = (await (await fetch(base + "&language=en-US")).json()).overview || ""; } catch(e){} }
   let iso = (t.production_countries || []).map(c => c.iso_3166_1);
   if (!iso.length) iso = t.origin_country || [];
-  const vid = ((t.videos && t.videos.results) || []).find(v => v.site === "YouTube" && (v.type === "Trailer" || v.type === "Teaser"));
-  const crew = (t.credits && t.credits.crew) || [];
+  const vid = (t.videos?.results || []).find(v => v.site === "YouTube" && (v.type === "Trailer" || v.type === "Teaser"));
+  const crew = t.credits?.crew || [];
   return {
     ok: true, title: t.title || t.name || "", originalTitle: t.original_title || t.original_name || "", tagline: t.tagline || "",
     year: (t.release_date || t.first_air_date || "").substring(0, 4),
@@ -1360,237 +1397,55 @@ async function fetchTmdbDirect(id, kind) {
     genres: (t.genres || []).map(g => g.name).join(", "), description,
     trailer: vid ? "https://www.youtube.com/watch?v=" + vid.key : "",
     ratingTMDB: t.vote_average ? String(Math.round(t.vote_average * 10) / 10) : "", ratingKP: "",
-    cast: ((t.credits && t.credits.cast) || []).slice(0, 10).map(c => c.name).join(", "),
-    director: k === 'movie' ? ((crew.find(c => c.job === "Director") || {}).name || "") : (t.created_by || []).map(c => c.name).join(", ")
+    cast: (t.credits?.cast || []).slice(0, 10).map(c => c.name).join(", "),
+    director: k === 'movie' ? (crew.find(c => c.job === "Director")?.name || "") : (t.created_by || []).map(c => c.name).join(", ")
   };
 }
-
-async function loadBasic() {
-  if (!rowIndex) {
-    openHome(false, false);
-    return;
-  }
-  const seq = ++loadSeq;
-  currentCard = { kind: 'local', rowIndex: String(rowIndex), type };
-  homeActive = false;
-  $('homeView').style.display = 'none';
-  if ($('app').style.display !== 'block') $('skeleton').style.display = 'block';
-  showCardChrome(true);
-  updateNavButtons();
-  try {
-    const data = await (await fetch(`${API_URL}?action=basic&rowIndex=${rowIndex}&type=${type}&userId=${userId}&_t=${Date.now()}`)).json();
-    if (seq !== loadSeq) return;
-    if (!data.ok) throw new Error(data.error || "Unknown error");
-
-    document.title = data.title;
-    setPoster(data.poster || 'https://via.placeholder.com/500x750?text=No+Poster');
-    $('title').textContent = data.title;
-
-    tableTMDB = data.ratingTMDB;
-    tableKP = data.ratingKP;
-    setRings(tableTMDB, tableKP);
-
-    $('chips').innerHTML = chip(type === 'movie' ? '🍿 Фильм' : '📺 Сериал') + (data.year ? chip('📅 ' + data.year) : '');
-
-    $('country').innerHTML = data.country || "—";
-    $('genres').textContent = data.genres || "—";
-    setDesc(data.description);
-    setTrailer(data.trailer);
-    episodesList = data.episodesData || [];
-    isInWatchlist = !!data.inWatchlist; isMuted = !!data.isMuted;
-    updateWatchlistUI(); updateNotifyUI();
-    if (data.progress && type === 'series') {
-      progressData = data.progress;
-      $('continue-text').textContent = `Продолжить (Сезон ${progressData.season}, Серия ${progressData.episode})`;
-      $('continue-btn').style.display = 'flex';
-    }
-    $('action-row').style.display = 'flex'; $('not-in-base').style.display = 'none';
-    $('main-action-btn').onclick = openInBot;
-    show();
-
-    loadExtended(seq);
-  } catch (e) {
-    if (seq !== loadSeq) return;
-    console.error(e); show(); tg.showAlert("Ошибка загрузки: " + e.message);
-  }
-}
-
-async function loadExtended(seq) {
-  try {
-    const d = await (await fetch(`${API_URL}?action=tmdb&rowIndex=${rowIndex}&type=${type}&_t=${Date.now()}`)).json();
-    if (seq !== loadSeq || !d.ok) return;
-
-    let finalTMDB = d.ratingTMDB || tableTMDB;
-    let finalKP = d.ratingKP || tableKP;
-    setRings(finalTMDB, finalKP);
-
-    if (d.originalTitle) $('originalTitle').textContent = d.originalTitle;
-    if (d.tagline) $('tagline').textContent = `«${d.tagline}»`;
-
-    let c = '';
-    if (d.status) c += chip('🚦 ' + (d.status === "Ended" ? "Завершён" : d.status === "Returning Series" ? "Идёт показ" : d.status));
-
-    if (d.runtime > 0) {
-        const h = Math.floor(d.runtime / 60), m = d.runtime % 60;
-        c += chip('⏱ ' + (h > 0 ? `${h} ч ${m} мин` : `${m} мин`));
-    } else if (type === 'series') {
-        c += chip('⏱ ~45 мин');
-    }
-
-    if (d.ageRating) c += chip(d.ageRating, 'hot');
-    if (d.ratingMpaa) c += chip(d.ratingMpaa, 'hot');
-    let budgetVal = d.budgetKP || d.budget || 0;
-    if (budgetVal > 0) c += chip('💰 $' + (budgetVal / 1000000).toFixed(1) + ' млн');
-    if (d.feesWorld > 0) c += chip('💵 $' + (d.feesWorld / 1000000).toFixed(1) + ' млн');
-
-    if (d.premiereWorld) c += chip('🗓 ' + new Date(d.premiereWorld).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'}));
-
-    $('chips').insertAdjacentHTML('beforeend', c);
-
-    const fill = (id, rowId, v) => { if (v) { $(id).textContent = v; $(rowId).style.display = 'flex'; } else { $(rowId).style.display = 'none'; } };
-    fill('director', 'director-row', d.director);
-    fill('cast', 'cast-row', d.cast);
-    fill('companies', 'companies-row', (d.companies || []).join(', '));
-
-    if (d.watchProviders && d.watchProviders.length) {
-      $('providers-container').style.display = 'block';
-      $('providers').innerHTML = d.watchProviders.map(p => `<img src="${esc(p.logo)}" title="${esc(p.name)}" alt="${esc(p.name)}">`).join('');
-    }
-
-    if (d.backdrops && d.backdrops.length) {
-      frames = d.backdrops;
-      $('backdrops-section').style.display = 'block';
-      $('backdrops').innerHTML = frames.map((b, i) => `<img class="bd" data-i="${i}" src="${esc(b)}" alt="Кадр ${i + 1}" loading="lazy" draggable="false">`).join('');
-      $('backdrops').onclick = ev => { const el = ev.target.closest('.bd'); if (el) openLightbox(+el.dataset.i); };
-    }
-
-    if (type === 'series') {
-      seasonsData = buildSeasons(d.seasons);
-      if (seasonsData.length) {
-        $('seasons-section').style.display = 'block';
-        renderSeasonCards($('seasons'));
-        $('seasons').onclick = ev => { const el = ev.target.closest('.season'); if (el) openSeasonFromPage(+el.dataset.s); };
-      }
-    }
-
-    if (d.similar && d.similar.length) {
-      $('similar-section').style.display = 'block';
-      $('similar').innerHTML = d.similar.map((m, i) => `<div class="sim" data-i="${i}"><img src="${esc(m.poster)}" alt="" draggable="false"><p>${esc(m.title)}</p><small>${esc(m.year)}</small></div>`).join('');
-      $('similar').onclick = ev => {
-        const el = ev.target.closest('.sim'); if (!el) return;
-        const m = d.similar[+el.dataset.i];
-        openSimilar(m.id, m.kind, m.rowIndex || 0, m.title, m.year || '');
-      };
-    }
-    initDragScroll();
-  } catch (e) { console.error("loadExtended:", e); }
-}
-
-function updateWatchlistUI() {
-  const b = $('watchlist-btn'); b.classList.toggle('on', isInWatchlist);
-  b.innerHTML = isInWatchlist ? '<i>✅</i><span>В списке</span>' : '<i>📌</i><span>В список</span>';
-}
-function updateNotifyUI() {
-  const b = $('notify-btn'); b.classList.toggle('on', !isMuted);
-  b.innerHTML = isMuted ? '<i>🔕</i><span>Выключены</span>' : '<i>🔔</i><span>Включены</span>';
-}
-async function toggle(action, btnId, state, apply) {
-  const btn = $(btnId);
-  if (!userId || userId === "0") { tg.showAlert("❌ Не удалось определить ваш Telegram ID."); return; }
-  btn.disabled = true; btn.style.opacity = '.5'; hap('impactOccurred', 'light');
-  try {
-    const data = JSON.parse(await (await fetch(`${API_URL}?action=${action}&userId=${encodeURIComponent(userId)}&rowIndex=${encodeURIComponent(rowIndex)}&type=${encodeURIComponent(type)}&state=${state}&_t=${Date.now()}`)).text());
-    if (!data.ok) throw new Error(data.error || "Ошибка");
-    apply(data); homeData = null; hap('notificationOccurred', 'success');
-  } catch (e) { tg.showAlert("❌ Ошибка: " + e.message); }
-  finally { btn.disabled = false; btn.style.opacity = '1'; }
-}
-const toggleWatchlist = () => toggle('set_watch', 'watchlist-btn', isInWatchlist ? 0 : 1, d => { isInWatchlist = !!d.inWatchlist; updateWatchlistUI(); });
-const toggleNotify = () => toggle('toggle_notify', 'notify-btn', isMuted ? 0 : 1, d => { isMuted = !!d.muted; updateNotifyUI(); });
-
-function shareLink() {
-  try {
-    hap('impactOccurred', 'light');
-    const sp = type === 'movie' ? `open_movie_${rowIndex}` : `open_${rowIndex}`;
-    const link = `https://t.me/${botUsername}?start=${sp}`;
-    tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Смотри: " + $('title').textContent)}`);
-  } catch (e) { tg.showAlert("Ошибка: " + e.message); }
-}
-function goBot(param) {
-  tg.openTelegramLink(`https://t.me/${botUsername}` + (param ? `?start=${param}` : ''));
-  setTimeout(() => { try { tg.close(); } catch(e){} }, 400);
-}
-function openInBot() { try { goBot(rowIndex ? (type === 'movie' ? `play_movie_${rowIndex}` : `play_${rowIndex}`) : ''); } catch (e) { tg.showAlert("Ошибка: " + e.message); } }
-function continueWatching() {
-  if (!progressData) return; hap('impactOccurred', 'light');
-  goBot(`play_ep_${rowIndex}_${progressData.absoluteIdx}_1080p`);
-}
-
-function openSimilar(id, kind, localRow, title, year) {
-  hap('selectionChanged');
-  if (currentCard) navStack.push(currentCard);
-  updateNavButtons();
-  if (localRow && localRow > 0) {
-    openLocalCard(localRow, kind === 'm' ? 'movie' : 'series');
-  } else {
-    loadTmdbCard(id, kind, title, year);
-  }
-}
-function showRequestButton() { const b = $('main-action-btn'); b.disabled = false; b.innerHTML = '📩 Оставить заявку'; b.onclick = requestMovie; }
 
 async function loadTmdbCard(id, kind, title, year) {
   const seq = ++loadSeq;
   currentCard = { kind: 'tmdb', id, tmdbKind: kind, title, year };
-  resetCardUI();
-  show();
-  updateNavButtons();
+  resetCardUI(); show(); updateNavButtons();
   currentTmdb = { id, kind, title, year, countryRaw: "" };
-  $('title').textContent = title;
-  setDesc('', 'Загрузка описания…');
+  $('title').textContent = title; setDesc('', 'Загрузка описания…');
   $('action-row').style.display = 'none'; $('not-in-base').style.display = 'block';
   const bb = $('main-action-btn'); bb.innerHTML = '⏳ Загрузка…'; bb.disabled = true;
+
+  if (CATALOG.length) {
+    const dup = isLocalDup(CATALOG, title, '', year);
+    if (dup) { openLocalCard(dup.r, dup.tp); return; }
+  }
+
   try {
-    let data = null;
-    try { data = await fetchTmdbDirect(id, kind); } catch (e1) { console.warn("TMDB direct:", e1); }
+    const tmdbDirectP = fetchTmdbDirect(id, kind).catch(() => null);
+    const chkP = CATALOG.length ? Promise.resolve(null) : fetch(`${API_URL}?action=check_local&kind=${encodeURIComponent(kind)}&title=${encodeURIComponent(title)}&year=${encodeURIComponent(year || '')}&_t=${Date.now()}`).then(r => r.json()).catch(() => null);
+
+    let [data, chk] = await Promise.all([tmdbDirectP, chkP]);
     if (seq !== loadSeq) return;
+    if (chk && chk.ok && chk.inBase) { openLocalCard(chk.rowIndex, chk.type); return; }
 
-    try {
-      const chkTitle = (data && data.title) || title;
-      const chkOrig = (data && data.originalTitle) || '';
-      const chkYear = (data && data.year) || year || '';
-      const chk = await fetch(`${API_URL}?action=check_local&kind=${encodeURIComponent(kind)}&title=${encodeURIComponent(chkTitle)}&original=${encodeURIComponent(chkOrig)}&year=${encodeURIComponent(chkYear)}&_t=${Date.now()}`).then(r => r.json());
-      if (seq !== loadSeq) return;
-      if (chk && chk.ok && chk.inBase) {
-        openLocalCard(chk.rowIndex, chk.type);
-        return;
-      }
-    } catch (eChk) { console.warn("check_local:", eChk); }
-
+    if (data && CATALOG.length) {
+      const dup2 = isLocalDup(CATALOG, data.title, data.originalTitle, data.year);
+      if (dup2) { openLocalCard(dup2.r, dup2.tp); return; }
+    }
     if (!data) {
-      data = JSON.parse(await (await fetch(`${API_URL}?action=tmdb_by_id&id=${encodeURIComponent(id)}&kind=${kind}&_t=${Date.now()}`)).text());
+      data = await fetch(`${API_URL}?action=tmdb_by_id&id=${encodeURIComponent(id)}&kind=${kind}&_t=${Date.now()}`).then(r => r.json());
       if (seq !== loadSeq) return;
     }
-    if (data && data.ok && data.inBase) {
-      openLocalCard(data.rowIndex, data.type);
-      return;
-    }
-    if (!data || !data.ok) throw new Error((data && data.error) || "Нет данных");
+    if (data && data.ok && data.inBase) { openLocalCard(data.rowIndex, data.type); return; }
+    if (!data || !data.ok) throw new Error(data?.error || "Нет данных");
+
     currentTmdb.title = data.title || title; currentTmdb.year = data.year || year; currentTmdb.countryRaw = data.countryRaw || "";
-    document.title = currentTmdb.title;
-    setPoster(data.poster);
-    $('title').textContent = currentTmdb.title;
-    $('originalTitle').textContent = data.originalTitle || '';
-    $('tagline').textContent = data.tagline ? `«${data.tagline}»` : '';
+    document.title = currentTmdb.title; setPoster(data.poster); $('title').textContent = currentTmdb.title;
+    $('originalTitle').textContent = data.originalTitle || ''; $('tagline').textContent = data.tagline ? `«${data.tagline}»` : '';
     setRings(data.ratingTMDB, data.ratingKP);
     $('chips').innerHTML = chip(kind === 'm' ? '🍿 Фильм' : '📺 Сериал') + (currentTmdb.year ? chip('📅 ' + currentTmdb.year) : '') + chip('Нет в базе', 'hot');
     $('country').innerHTML = data.country || "—"; $('genres').textContent = data.genres || "—";
     if (data.director) { $('director').textContent = data.director; $('director-row').style.display = 'flex'; }
     if (data.cast) { $('cast').textContent = data.cast; $('cast-row').style.display = 'flex'; }
-    setDesc(data.description, 'Описание пока отсутствует.');
-    setTrailer(data.trailer);
+    setDesc(data.description, 'Описание пока отсутствует.'); setTrailer(data.trailer);
   } catch (e) {
     if (seq !== loadSeq) return;
-    console.error("loadTmdbCard:", e);
     $('chips').innerHTML = chip(kind === 'm' ? '🍿 Фильм' : '📺 Сериал') + (year ? chip('📅 ' + year) : '') + chip('Нет в базе', 'hot');
     setDesc('', 'Не удалось загрузить данные (' + e.message + '). Вы всё равно можете оставить заявку.');
   }
@@ -1599,8 +1454,7 @@ async function loadTmdbCard(id, kind, title, year) {
 
 function requestMovie() {
   const c = currentTmdb; if (!c) return;
-  hap('impactOccurred', 'light');
-  $('main-action-btn').innerHTML = '⏳ Подготовка…';
+  hap('impactOccurred', 'light'); $('main-action-btn').innerHTML = '⏳ Подготовка…';
   goBot(`${c.kind === 'm' ? 'rqm' : 'rqt'}_${c.id}`);
 }
 function closeApp() { tg.close(); }
