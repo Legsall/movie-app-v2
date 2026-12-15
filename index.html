@@ -485,8 +485,11 @@ function playEpisode(absoluteIdx) {
 }
 
 // ============================================================
-// 🔍 ПОИСК (БАЗА + TMDB API)
 // ============================================================
+// 🔍 ПОИСК (ТОЛЬКО ПО ВВЕДЁННОМУ ЗАПРОСУ: БАЗА + TMDB API)
+// ============================================================
+let catalogError = "";
+
 function normSearch(s) {
   return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -494,42 +497,11 @@ function normCompact(s) {
   return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9]/g, '');
 }
 
-async function ensureCatalogLoaded() {
-  if (localCatalog) return localCatalog;
-  try {
-    const cached = sessionStorage.getItem('cat_cache_v1');
-    if (cached) {
-      const p = JSON.parse(cached);
-      if (Date.now() - p.ts < 300000 && Array.isArray(p.items)) {
-        localCatalog = p.items;
-        return localCatalog;
-      }
-    }
-  } catch (e) {}
-
-  if (!catalogLoading) {
-    catalogLoading = fetch(`${API_URL}?action=catalog&_t=${Date.now()}`)
-      .then(r => r.json())
-      .then(d => {
-        if (d && d.ok && Array.isArray(d.items)) {
-          localCatalog = d.items;
-          try { sessionStorage.setItem('cat_cache_v1', JSON.stringify({ ts: Date.now(), items: localCatalog })); } catch (e) {}
-        } else {
-          localCatalog = [];
-        }
-        return localCatalog;
-      })
-      .catch(() => { localCatalog = []; return localCatalog; });
-  }
-  return catalogLoading;
-}
-
 function openSearch() {
   hap('impactOccurred', 'light');
   searchOpen = true;
   $('searchModal').classList.add('open');
   syncBackButton();
-  ensureCatalogLoaded();
   setTimeout(() => $('searchInput').focus(), 120);
 }
 
@@ -543,6 +515,7 @@ function clearSearchInput() {
   $('searchInput').value = '';
   $('searchClear').style.display = 'none';
   lastSearchItems = [];
+  catalogError = "";
   $('searchResults').innerHTML = '<div class="s-status">Введите название фильма или сериала.<br><small>Ищет сразу по вашей базе и в TMDB</small></div>';
   $('searchInput').focus();
 }
@@ -563,146 +536,100 @@ $('searchInput').addEventListener('input', () => {
   const qStr = val.trim();
   if (qStr.length < 2) {
     lastSearchItems = [];
+    catalogError = "";
     $('searchResults').innerHTML = '<div class="s-status">Введите минимум 2 символа…</div>';
     return;
   }
-  searchTimer = setTimeout(() => runUnifiedSearch(qStr), 280);
+  searchTimer = setTimeout(() => runUnifiedSearch(qStr), 320);
 });
-
-function matchLocalCatalog(catalog, queryStr) {
-  const ym = queryStr.match(/\b(19|20)\d{2}\b/);
-  const targetYear = ym ? parseInt(ym[0], 10) : null;
-  const cleanQ = normSearch(ym ? queryStr.replace(ym[0], ' ') : queryStr);
-  const words = cleanQ.split(/\s+/).filter(w => w.length > 0);
-  if (!words.length) return [];
-
-  const matched = [];
-  for (const item of catalog) {
-    if (targetYear && item.y) {
-      const ys = String(item.y).match(/\d{4}/g);
-      if (ys && ys.length) {
-        const y0 = parseInt(ys[0], 10), y1 = parseInt(ys[ys.length - 1], 10);
-        if (targetYear < y0 - 1 || targetYear > y1 + 1) continue;
-      }
-    }
-    const nt = normSearch(item.t);
-    let ok = true;
-    for (const w of words) {
-      if (!nt.includes(w)) { ok = false; break; }
-    }
-    if (!ok) continue;
-
-    // Приоритет: точное совпадение / начинается с запроса
-    const score = (nt === cleanQ ? 3 : nt.startsWith(cleanQ) ? 2 : 1);
-    matched.push({
-      inBase: true,
-      rowIndex: item.r,
-      tp: item.tp,
-      title: item.t,
-      origTitle: '',
-      year: (String(item.y || '').match(/\d{4}/) || [''])[0] || item.y,
-      country: item.c || '',
-      poster: item.p || '',
-      rk: item.rk || '',
-      rt: item.rt || '',
-      sInfo: item.s || '',
-      score: score
-    });
-  }
-  matched.sort((a, b) => b.score - a.score || (parseInt(b.year || 0, 10) - parseInt(a.year || 0, 10)));
-  return matched.slice(0, 25);
-}
-
-function findInLocalCatalog(title, origTitle, year) {
-  if (!localCatalog || !localCatalog.length) return null;
-  const names = [normCompact(title), normCompact(origTitle)].filter(Boolean);
-  const y = parseInt(year, 10);
-  for (const item of localCatalog) {
-    const lt = normCompact(item.t);
-    if (!names.includes(lt)) continue;
-    const ys = String(item.y || '').match(/\d{4}/g);
-    if (!y || !ys || (y >= parseInt(ys[0], 10) - 1 && y <= parseInt(ys[ys.length - 1], 10) + 1)) {
-      return item;
-    }
-  }
-  return null;
-}
 
 async function runUnifiedSearch(queryStr) {
   const seq = ++searchSeq;
+  catalogError = "";
   $('searchResults').innerHTML = '<div class="s-status">🔍 Ищу…</div>';
 
-  const catalog = await ensureCatalogLoaded();
+  const cleanForTmdb = queryStr.replace(/\b(19|20)\d{2}\b/, '').trim() || queryStr;
+
+  const localPromise = fetch(`${API_URL}?action=search&q=${encodeURIComponent(queryStr)}&_t=${Date.now()}`)
+    .then(r => r.json())
+    .then(d => {
+      if (d && d.ok && Array.isArray(d.items)) {
+        return d.items.map(it => ({
+          inBase: true,
+          rowIndex: it.r,
+          tp: it.tp,
+          title: it.t,
+          origTitle: '',
+          year: it.y || '',
+          country: it.c || '',
+          poster: it.p || '',
+          rk: it.rk || '',
+          rt: it.rt || '',
+          sInfo: it.s || ''
+        }));
+      }
+      catalogError = (d && d.error) ? d.error : "Ошибка ответа сервера";
+      return [];
+    })
+    .catch(err => {
+      catalogError = err.message || "Ошибка сети";
+      return [];
+    });
+
+  const tmdbPromise = fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_KEY}&language=ru-RU&query=${encodeURIComponent(cleanForTmdb)}`)
+    .then(r => r.json())
+    .catch(() => ({ results: [] }));
+
+  const [localHits, tmdbRes] = await Promise.all([localPromise, tmdbPromise]);
   if (seq !== searchSeq) return;
 
-  const localHits = matchLocalCatalog(catalog, queryStr);
-  // Показываем локальные результаты сразу, пока подгружается TMDB
-  if (localHits.length) {
-    lastSearchItems = localHits;
-    renderSearchResults(lastSearchItems, queryStr);
+  const existingKeys = new Set(localHits.map(x => normCompact(x.title) + '_' + (x.year || '')));
+  const ym = queryStr.match(/\b(19|20)\d{2}\b/);
+  const filterY = ym ? ym[0] : '';
+  const tmdbHits = [];
+
+  for (const r of (tmdbRes.results || [])) {
+    if (r.media_type !== 'movie' && r.media_type !== 'tv') continue;
+    const t = r.title || r.name || '';
+    const orig = r.original_title || r.original_name || '';
+    const y = (r.release_date || r.first_air_date || '').substring(0, 4);
+    if (filterY && y && Math.abs(parseInt(y, 10) - parseInt(filterY, 10)) > 1) continue;
+
+    const k1 = normCompact(t) + '_' + y;
+    const k2 = normCompact(orig) + '_' + y;
+    if (existingKeys.has(k1) || (orig && existingKeys.has(k2))) {
+      const ex = localHits.find(x => (normCompact(x.title) + '_' + (x.year || '')) === k1 || (normCompact(x.title) + '_' + (x.year || '')) === k2);
+      if (ex && !ex.origTitle && orig && orig !== ex.title) ex.origTitle = orig;
+      continue;
+    }
+
+    // Проверка без года на случай разницы +-1 год с базой
+    const dupNoYear = localHits.some(x => {
+      const sameTitle = normCompact(x.title) === normCompact(t) || (orig && normCompact(x.title) === normCompact(orig));
+      if (!sameTitle) return false;
+      const xy = parseInt(x.year, 10), ty = parseInt(y, 10);
+      return !xy || !ty || Math.abs(xy - ty) <= 1;
+    });
+    if (dupNoYear) continue;
+
+    existingKeys.add(k1);
+    tmdbHits.push({
+      inBase: false,
+      tmdbId: r.id,
+      kind: r.media_type === 'movie' ? 'm' : 't',
+      tp: r.media_type === 'movie' ? 'movie' : 'series',
+      title: t,
+      origTitle: orig !== t ? orig : '',
+      year: y,
+      country: (r.origin_country || []).map(c => ISO_RU[c] || c).join(', '),
+      poster: r.poster_path ? `https://image.tmdb.org/t/p/w200${r.poster_path}` : '',
+      rk: '',
+      rt: r.vote_average ? r.vote_average.toFixed(1) : '',
+      sInfo: ''
+    });
+    if (tmdbHits.length >= 15) break;
   }
 
-  // Параллельный запрос в TMDB API (для фильмов/сериалов, которых нет в базе)
-  let tmdbHits = [];
-  try {
-    const cleanForTmdb = queryStr.replace(/\b(19|20)\d{2}\b/, '').trim() || queryStr;
-    const tmdbRes = await (await fetch(
-      `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_KEY}&language=ru-RU&query=${encodeURIComponent(cleanForTmdb)}`
-    )).json();
-
-    if (seq !== searchSeq) return;
-
-    const existingKeys = new Set(localHits.map(x => normCompact(x.title) + '_' + (x.year || '')));
-    const ym = queryStr.match(/\b(19|20)\d{2}\b/);
-    const filterY = ym ? ym[0] : '';
-
-    for (const r of (tmdbRes.results || [])) {
-      if (r.media_type !== 'movie' && r.media_type !== 'tv') continue;
-      const t = r.title || r.name || '';
-      const orig = r.original_title || r.original_name || '';
-      const y = (r.release_date || r.first_air_date || '').substring(0, 4);
-      if (filterY && y && Math.abs(parseInt(y, 10) - parseInt(filterY, 10)) > 1) continue;
-
-      // Проверяем, нет ли уже этого тайтла в локальной базе
-      const inLocal = findInLocalCatalog(t, orig, y);
-      if (inLocal) {
-        const key = normCompact(inLocal.t) + '_' + ((String(inLocal.y || '').match(/\d{4}/) || [''])[0] || '');
-        if (!existingKeys.has(key)) {
-          existingKeys.add(key);
-          localHits.push({
-            inBase: true, rowIndex: inLocal.r, tp: inLocal.tp, title: inLocal.t, origTitle: orig !== inLocal.t ? orig : '',
-            year: (String(inLocal.y || '').match(/\d{4}/) || [''])[0] || inLocal.y,
-            country: inLocal.c || '', poster: inLocal.p || '', rk: inLocal.rk || '', rt: inLocal.rt || '', sInfo: inLocal.s || ''
-          });
-        } else {
-          const ex = localHits.find(x => (normCompact(x.title) + '_' + (x.year || '')) === key);
-          if (ex && !ex.origTitle && orig && orig !== ex.title) ex.origTitle = orig;
-        }
-        continue;
-      }
-
-      if (existingKeys.has(normCompact(t) + '_' + y)) continue;
-      existingKeys.add(normCompact(t) + '_' + y);
-
-      tmdbHits.push({
-        inBase: false,
-        tmdbId: r.id,
-        kind: r.media_type === 'movie' ? 'm' : 't',
-        tp: r.media_type === 'movie' ? 'movie' : 'series',
-        title: t,
-        origTitle: orig !== t ? orig : '',
-        year: y,
-        country: (r.origin_country || []).map(c => ISO_RU[c] || c).join(', '),
-        poster: r.poster_path ? `https://image.tmdb.org/t/p/w200${r.poster_path}` : '',
-        rk: '',
-        rt: r.vote_average ? r.vote_average.toFixed(1) : '',
-        sInfo: ''
-      });
-      if (tmdbHits.length >= 15) break;
-    }
-  } catch (e) { console.warn('TMDB search:', e); }
-
-  if (seq !== searchSeq) return;
   lastSearchItems = localHits.concat(tmdbHits);
   renderSearchResults(lastSearchItems, queryStr);
 }
@@ -713,12 +640,16 @@ function renderSearchResults(items, queryStr) {
   else if (searchFilter === 'series') list = list.filter(x => x.tp === 'series');
   else if (searchFilter === 'movie') list = list.filter(x => x.tp === 'movie');
 
+  const warnHtml = catalogError
+    ? `<div class="s-status" style="padding:10px;color:#ffb3bd">⚠️ Ошибка базы: <b>${esc(catalogError)}</b></div>`
+    : '';
+
   if (!list.length) {
-    $('searchResults').innerHTML = `<div class="s-status">По запросу «<b>${esc(queryStr)}</b>» ничего не найдено 😔</div>`;
+    $('searchResults').innerHTML = warnHtml + `<div class="s-status">По запросу «<b>${esc(queryStr)}</b>» ничего не найдено 😔</div>`;
     return;
   }
 
-  $('searchResults').innerHTML = list.map((it, idx) => {
+  $('searchResults').innerHTML = warnHtml + list.map((it, idx) => {
     const badges =
       (it.rk ? `<span class="s-badge kp">КП ${esc(it.rk)}</span>` : '') +
       (it.rt ? `<span class="s-badge tm">IMDb ${esc(it.rt)}</span>` : '');
@@ -733,7 +664,7 @@ function renderSearchResults(items, queryStr) {
       : `<span class="s-req">📩 Заявка</span>`;
 
     return `
-      <div class="s-item" data-idx="${idx}" data-key="${it.inBase ? 'b_' + it.rowIndex + '_' + it.tp : 't_' + it.tmdbId + '_' + it.kind}">
+      <div class="s-item" data-idx="${idx}">
         <img class="s-poster" src="${esc(it.poster || 'https://via.placeholder.com/100x150?text=No+Poster')}" alt="" loading="lazy">
         <div class="s-info">
           <div>
