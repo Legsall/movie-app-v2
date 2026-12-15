@@ -12,7 +12,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--ink);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:120px}
 body.locked{overflow:hidden}
-#ambient{position:fixed;inset:-10%;background:var(--plum) center/cover;filter:blur(70px) saturate(1.6);opacity:.55;transform:scale(1.2);z-index:-2;transition:background-image .6s}
+#ambient{position:fixed;inset:-10%;background:var(--plum) center/cover;filter:blur(75px) saturate(1.7);opacity:.58;transform:scale(1.2);z-index:-2;transition:background-image .6s}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 60% at 50% 0,transparent,var(--ink) 75%),linear-gradient(transparent 40%,var(--ink));z-index:-1}
 .skel{background:linear-gradient(90deg,#1a1530 25%,#2a2447 50%,#1a1530 75%);background-size:200% 100%;animation:sh 1.4s infinite;border-radius:var(--r)}
 @keyframes sh{to{background-position:-200% 0}}
@@ -27,45 +27,66 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .search-fab:active,.back-fab:active,.home-fab:active,.close:active{transform:scale(.95)}
 
 /* ================= ГЛАВНОЕ МЕНЮ (WEB HOME) ================= */
-#homeView{display:none;max-width:680px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 36px}
+#homeView{display:none;max-width:680px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 104px}
 .h-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.h-brand{display:flex;align-items:center;gap:10px}
-.h-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--coral),#b35cff);display:grid;place-items:center;font:800 15px Unbounded,sans-serif;color:#fff;box-shadow:0 8px 20px -6px rgba(255,93,115,.65)}
-.h-brand-txt b{display:block;font:800 16px/1.1 Unbounded,sans-serif;letter-spacing:-.3px}
-.h-brand-txt small{display:block;font-size:11.5px;color:var(--hint);margin-top:2px}
+.h-brand{display:flex;align-items:center;gap:11px}
+.h-logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--coral),#b35cff);display:grid;place-items:center;font:800 15px Unbounded,sans-serif;color:#fff;box-shadow:0 10px 24px -6px rgba(255,93,115,.75),0 1px 0 rgba(255,255,255,.35) inset}
+.h-brand-txt b{display:block;font:800 17px/1.1 Unbounded,sans-serif;letter-spacing:-.4px;background:linear-gradient(90deg,#fff,#d8ceff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.h-brand-txt small{display:block;font-size:11.5px;color:var(--hint);margin-top:3px}
 .h-top-acts{display:flex;gap:8px}
-.h-icon-btn{height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);color:var(--text);font:700 13px Manrope;display:flex;align-items:center;gap:5px;cursor:pointer}
+.h-icon-btn{height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);color:var(--text);font:700 13px Manrope;display:flex;align-items:center;gap:6px;cursor:pointer}
 .h-icon-btn:active{transform:scale(.94)}
-.h-icon-btn.rnd{background:linear-gradient(135deg,rgba(255,179,71,.18),rgba(255,93,115,.16));border-color:rgba(255,179,71,.35);color:var(--amber)}
+.h-icon-btn.rnd{background:linear-gradient(135deg,rgba(255,179,71,.2),rgba(255,93,115,.2));border-color:rgba(255,179,71,.4);color:var(--amber)}
 
-.h-search{width:100%;height:46px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.07);backdrop-filter:blur(14px);padding:0 14px;display:flex;align-items:center;gap:10px;color:var(--hint);font:600 14.5px Manrope;cursor:pointer;margin-bottom:16px;transition:background .15s,border-color .15s}
-.h-search:active{transform:scale(.985);background:rgba(255,255,255,.11);border-color:var(--ice)}
-.h-search span:last-child{margin-left:auto;font-size:11px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--text)}
+.h-search{width:100%;height:48px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);backdrop-filter:blur(16px);padding:0 14px;display:flex;align-items:center;gap:10px;color:var(--hint);font:600 14.5px Manrope;cursor:pointer;margin-bottom:16px;box-shadow:0 12px 30px -18px #000}
+.h-search:active{transform:scale(.985);background:rgba(255,255,255,.12);border-color:var(--ice)}
+.h-search span:last-child{margin-left:auto;font-size:11px;font-weight:800;padding:4px 9px;border-radius:9px;background:rgba(143,211,255,.15);color:var(--ice)}
 
 /* Hero Spotlight */
 .hero-wrap{position:relative;margin-bottom:16px}
-.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;border-radius:24px}
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;border-radius:26px}
 .hero-track::-webkit-scrollbar{display:none}
-.hero-slide{position:relative;flex:0 0 100%;min-height:245px;border-radius:24px;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(255,255,255,.14);background:var(--plum);display:flex;align-items:flex-end;cursor:pointer;box-shadow:0 24px 48px -18px rgba(0,0,0,.85)}
-.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(16px) saturate(1.4) brightness(.55);transform:scale(1.15)}
-.hero-grad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,18,.94) 0%,rgba(11,10,18,.78) 55%,rgba(11,10,18,.45) 100%),linear-gradient(180deg,transparent 30%,rgba(11,10,18,.96) 100%)}
-.hero-body{position:relative;z-index:2;display:flex;align-items:flex-end;gap:14px;padding:16px;width:100%}
+.hero-slide{position:relative;flex:0 0 100%;min-height:282px;border-radius:26px;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(255,255,255,.16);background:var(--plum);display:flex;align-items:flex-end;cursor:pointer;box-shadow:0 28px 54px -20px rgba(0,0,0,.92)}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(18px) saturate(1.5) brightness(.5);transform:scale(1.18)}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(95deg,rgba(11,10,18,.95) 0%,rgba(11,10,18,.78) 54%,rgba(11,10,18,.35) 100%),linear-gradient(180deg,rgba(11,10,18,.15) 0%,rgba(11,10,18,.97) 100%)}
+.hero-body{position:relative;z-index:2;display:flex;align-items:flex-end;gap:14px;padding:18px;width:100%}
 .hero-info{flex:1;min-width:0}
-.hero-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-.hb{padding:3px 8px;border-radius:8px;font:800 10.5px Manrope;backdrop-filter:blur(8px)}
+.hero-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.hb{padding:4px 9px;border-radius:9px;font:800 10.5px Manrope;backdrop-filter:blur(8px)}
 .hb.hot{background:rgba(255,93,115,.22);border:1px solid rgba(255,93,115,.5);color:#ffb3bd}
 .hb.kp{background:#d96226;color:#fff}
 .hb.tm{background:#e5a00d;color:#140e00}
-.hero-title{font:800 19px/1.18 Unbounded,sans-serif;color:#fff;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-title{font:800 20px/1.16 Unbounded,sans-serif;color:#fff;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hero-meta{font-size:12px;color:var(--ice);font-weight:700;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-desc{font-size:12.5px;line-height:1.4;color:#d6d0ea;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:12px}
-.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;background:linear-gradient(100deg,var(--coral),#b35cff);color:#fff;font:800 12.5px Manrope;box-shadow:0 8px 20px -6px rgba(255,93,115,.7)}
-.hero-poster{width:102px;aspect-ratio:2/3;border-radius:14px;object-fit:cover;flex-shrink:0;box-shadow:0 16px 32px rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.2);background:var(--plum)}
+.hero-desc{font-size:12.5px;line-height:1.45;color:#dad4ee;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:13px}
+.hero-btns{display:flex;gap:8px;align-items:center}
+.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:13px;background:linear-gradient(100deg,var(--coral),#b35cff);color:#fff;font:800 12.5px Manrope;box-shadow:0 10px 24px -6px rgba(255,93,115,.75)}
+.hero-sub{display:inline-flex;align-items:center;gap:5px;padding:9px 12px;border-radius:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;font:700 12px Manrope}
+.hero-poster{width:112px;aspect-ratio:2/3;border-radius:16px;object-fit:cover;flex-shrink:0;box-shadow:0 20px 36px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.22);background:var(--plum)}
 .hero-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
-.hero-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.2);transition:width .25s,background .25s;cursor:pointer}
-.hero-dot.on{width:20px;background:var(--amber)}
+.hero-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);transition:width .25s,background .25s;cursor:pointer}
+.hero-dot.on{width:22px;background:var(--amber)}
 
-/* Категории / Жанры */
+/* Bento плитки быстрого доступа */
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.bcard{position:relative;overflow:hidden;padding:13px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:center;gap:11px;transition:transform .14s}
+.bcard:active{transform:scale(.96)}
+.bcard-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex-shrink:0;background:rgba(255,255,255,.12)}
+.bcard b{display:block;font:800 13.5px Manrope;color:#fff}
+.bcard small{display:block;font-size:11px;color:rgba(255,255,255,.72);margin-top:1px}
+.b1{background:linear-gradient(135deg,rgba(255,93,115,.26),rgba(179,92,255,.16))}
+.b2{background:linear-gradient(135deg,rgba(255,179,71,.24),rgba(255,110,64,.14))}
+.b3{background:linear-gradient(135deg,rgba(143,211,255,.22),rgba(79,70,229,.18))}
+.b4{background:linear-gradient(135deg,rgba(52,211,153,.22),rgba(16,185,129,.12))}
+
+/* Жанровые карточки */
+.g-rail{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 8px;margin:0 -16px}
+.g-rail::-webkit-scrollbar{display:none}
+.g-pill{padding:11px 15px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));color:#fff;font:700 13px Manrope;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:7px;transition:transform .12s,border-color .15s}
+.g-pill:active{transform:scale(.95)}
+.g-pill.on{border-color:var(--ice);background:rgba(143,211,255,.2);color:var(--ice)}
+
+/* Категории */
 .h-cats{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px 16px 12px;margin:0 -16px}
 .h-cats::-webkit-scrollbar{display:none}
 .h-cat{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--hint);font:700 12.5px Manrope;white-space:nowrap;cursor:pointer;transition:.15s}
@@ -73,20 +94,20 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .h-cat:active{transform:scale(.95)}
 
 /* Секции каруселей */
-.h-sec{margin-top:18px}
+.h-sec{margin-top:20px}
 .h-sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.h-sec-head h2{font:800 15px Unbounded,sans-serif;letter-spacing:-.2px}
-.h-sec-all{font:700 12.5px Manrope;color:var(--ice);background:none;border:0;cursor:pointer;padding:4px 0}
+.h-sec-head h2{font:800 15.5px Unbounded,sans-serif;letter-spacing:-.2px}
+.h-sec-all{font:700 12.5px Manrope;color:var(--ice);background:rgba(143,211,255,.1);border:1px solid rgba(143,211,255,.22);border-radius:99px;cursor:pointer;padding:4px 10px}
 .h-rail{display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 16px 10px;margin:0 -16px;cursor:grab}
 .h-rail:active{cursor:grabbing}
 .h-rail::-webkit-scrollbar{display:none}
-.mcard{width:118px;flex-shrink:0;scroll-snap-align:start;cursor:pointer;transition:transform .14s;user-select:none}
+.mcard{width:120px;flex-shrink:0;scroll-snap-align:start;cursor:pointer;transition:transform .14s;user-select:none}
 .mcard:active{transform:scale(.95)}
-.mcard-img-wrap{position:relative;width:100%;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--plum);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 24px -10px rgba(0,0,0,.85)}
+.mcard-img-wrap{position:relative;width:100%;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--plum);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 26px -10px rgba(0,0,0,.9)}
 .mcard-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
-.mcard-rat{position:absolute;top:7px;left:7px;padding:2px 6px;border-radius:7px;font:800 10.5px Manrope;background:rgba(11,10,18,.8);backdrop-filter:blur(6px);color:var(--amber);border:1px solid rgba(255,179,71,.35)}
-.mcard-tag{position:absolute;bottom:7px;right:7px;padding:2px 6px;border-radius:7px;font:700 10px Manrope;background:rgba(11,10,18,.82);backdrop-filter:blur(6px);color:var(--ice);border:1px solid rgba(143,211,255,.28)}
-.mcard-rank{position:absolute;top:7px;right:7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px Unbounded,sans-serif;background:rgba(11,10,18,.85);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.mcard-rat{position:absolute;top:7px;left:7px;padding:2px 6px;border-radius:7px;font:800 10.5px Manrope;background:rgba(11,10,18,.82);backdrop-filter:blur(6px);color:var(--amber);border:1px solid rgba(255,179,71,.35)}
+.mcard-tag{position:absolute;bottom:7px;right:7px;padding:2px 6px;border-radius:7px;font:700 10px Manrope;background:rgba(11,10,18,.84);backdrop-filter:blur(6px);color:var(--ice);border:1px solid rgba(143,211,255,.28)}
+.mcard-rank{position:absolute;top:7px;right:7px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font:800 11px Unbounded,sans-serif;background:rgba(11,10,18,.88);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .mcard-rank.r1{background:linear-gradient(135deg,#ffd700,#ff9800);color:#1a1000;border:0}
 .mcard-rank.r2{background:linear-gradient(135deg,#e2e8f0,#94a3b8);color:#0f172a;border:0}
 .mcard-rank.r3{background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff;border:0}
@@ -103,10 +124,18 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .h-grid .mcard{width:100%}
 .h-more{width:100%;margin-top:16px;padding:13px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:700 13.5px Manrope;cursor:pointer}
 .h-more:active{transform:scale(.98)}
-.h-foot{display:flex;gap:10px;margin-top:26px}
-.h-foot a,.h-foot button{flex:1;padding:13px 10px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:700 13px Manrope;text-align:center;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .h-skel-row{display:flex;gap:11px;overflow:hidden;margin-top:14px}
-.h-skel-card{width:118px;aspect-ratio:2/3;flex-shrink:0;border-radius:16px}
+.h-skel-card{width:120px;aspect-ratio:2/3;flex-shrink:0;border-radius:16px}
+.h-err{background:rgba(255,93,115,.1);border:1px solid rgba(255,93,115,.35);border-radius:20px;padding:22px 16px;text-align:center;margin-top:12px}
+.h-err b{display:block;font-size:15px;margin-bottom:6px;color:#ffb3bd}
+.h-err p{font-size:12.5px;color:var(--hint);line-height:1.45;margin-bottom:14px}
+.h-err button{padding:10px 18px;border-radius:12px;border:0;background:linear-gradient(100deg,var(--coral),#b35cff);color:#fff;font:800 13px Manrope;cursor:pointer}
+
+/* Нижняя плавающая панель на Главной */
+#homeDock{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;max-width:648px;margin:0 auto;display:none;gap:6px;padding:7px;border-radius:22px;background:rgba(20,16,36,.84);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 44px -10px rgba(0,0,0,.9)}
+#homeDock button,#homeDock a{flex:1;padding:8px 4px;border-radius:15px;border:0;background:transparent;color:var(--hint);font:700 11px Manrope;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;cursor:pointer}
+#homeDock button i,#homeDock a i{font-style:normal;font-size:17px}
+#homeDock button.on{background:rgba(255,255,255,.1);color:#fff}
 
 /* ================= КАРТОЧКА ФИЛЬМА/СЕРИАЛА ================= */
 .stage{perspective:900px;padding:calc(64px + env(safe-area-inset-top)) 0 10px;display:flex;justify-content:center}
@@ -283,6 +312,25 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
     <div class="hero-dots" id="heroDots"></div>
   </div>
 
+  <div class="bento">
+    <div class="bcard b1" onclick="switchHomeCat('all')">
+      <div class="bcard-i">🔥</div>
+      <div><b>Новинки</b><small>Свежие релизы</small></div>
+    </div>
+    <div class="bcard b2" onclick="switchHomeCat('top')">
+      <div class="bcard-i">🏆</div>
+      <div><b>Топ рейтинга</b><small>Лучшее в базе</small></div>
+    </div>
+    <div class="bcard b3" onclick="openMyWatchlistView()">
+      <div class="bcard-i">📌</div>
+      <div><b>Буду смотреть</b><small id="watchCountHint">Мой список</small></div>
+    </div>
+    <div class="bcard b4" onclick="openRandom()">
+      <div class="bcard-i">🎲</div>
+      <div><b>Случайный</b><small>Выбор за секунду</small></div>
+    </div>
+  </div>
+
   <div class="h-cats" id="homeCats">
     <button class="h-cat on" data-mode="home">✨ Главная</button>
     <button class="h-cat" data-mode="all">🎬 Все</button>
@@ -292,7 +340,7 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   </div>
 
   <div id="homeFeed">
-    <div class="skel" style="height:220px;border-radius:24px;margin-bottom:16px"></div>
+    <div class="skel" style="height:260px;border-radius:26px;margin-bottom:16px"></div>
     <div class="h-skel-row"><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div></div>
     <div class="h-skel-row"><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div></div>
   </div>
@@ -300,7 +348,7 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   <div id="homeBrowse" style="display:none">
     <div class="h-browse-bar">
       <div class="h-browse-title" id="browseTitle">Каталог</div>
-      <div class="h-sort">
+      <div class="h-sort" id="browseSortBox">
         <button class="on" data-s="new">Новые</button>
         <button data-s="top">По рейтингу</button>
       </div>
@@ -308,11 +356,14 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
     <div class="h-grid" id="browseGrid"></div>
     <button class="h-more" id="browseMore" style="display:none" onclick="loadMoreBrowse()">Показать ещё</button>
   </div>
+</div>
 
-  <div class="h-foot">
-    <a href="https://t.me/+aCTnAkw8yTU3MTUy" target="_blank">💬 Чат</a>
-    <button onclick="openSearch()">📩 Заказать в поиске</button>
-  </div>
+<!-- Нижняя панель навигации Главной -->
+<div id="homeDock">
+  <button class="on" id="dockHomeBtn" onclick="switchHomeCat('home')"><i>✨</i>Главная</button>
+  <button onclick="openSearch()"><i>🔍</i>Поиск</button>
+  <button onclick="openRandom()"><i>🎲</i>Случайный</button>
+  <a href="https://t.me/+aCTnAkw8yTU3MTUy" target="_blank"><i>💬</i>Чат</a>
 </div>
 
 <!-- Скелетон карточки -->
@@ -424,6 +475,7 @@ const botUsername = q.get('bot') || "katxlog_bot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
 const TMDB_KEY = "ca153f9966020e101edec817d9a01699";
 const ISO_RU = {US:"США",GB:"Великобритания",RU:"Россия",FR:"Франция",DE:"Германия",IT:"Италия",ES:"Испания",CA:"Канада",AU:"Австралия",JP:"Япония",KR:"Южная Корея",CN:"Китай",IN:"Индия",BR:"Бразилия",MX:"Мексика",TR:"Турция",UA:"Украина",BY:"Беларусь",KZ:"Казахстан",PL:"Польша",SE:"Швеция",NO:"Норвегия",DK:"Дания",FI:"Финдия",NL:"Нидерланды",BE:"Бельгия",CH:"Швейцария",AT:"Австрия",IE:"Ирландия",NZ:"Новая Зеландия"};
+const GENRE_ICON = {"Драма":"💔","Боевик":"💥","Комедия":"😂","Фантастика":"🚀","Триллер":"🔪","Детектив":"🕵️","Криминал":"🕶","Фэнтези":"🧙","Ужасы":"👻","Приключения":"🧭","Мелодрама":"❤️","Мультфильм":"🎨","Аниме":"⛩","Семейный":"👨‍👩‍👧","Документальный":"🎥","Военный":"🎖","История":"🏛"};
 
 let isInWatchlist = false, isMuted = false, currentTmdb = null, progressData = null;
 let episodesList = [], seasonsData = [], frames = [], frameIdx = 0, sheetOpen = false, sheetView = 'seasons', lbOpen = false, searchOpen = false;
@@ -436,7 +488,7 @@ let browseState = { tab: 'all', genre: '', sort: 'new', offset: 0, items: [], ha
 const hap = (k,v) => { try { tg.HapticFeedback?.[k](v); } catch(e){} };
 
 function initDragScroll() {
-    document.querySelectorAll('.hs, .h-rail').forEach(slider => {
+    document.querySelectorAll('.hs, .h-rail, .g-rail').forEach(slider => {
         if (slider.dataset.dragInit) return;
         slider.dataset.dragInit = '1';
         let isDown = false, startX, scrollLeft, isDragging = false;
@@ -525,6 +577,7 @@ function toggleReadMore() {
 function showCardChrome(on) {
   $('topLeft').style.display = on ? 'flex' : 'none';
   $('closeBtn').style.display = on ? 'block' : 'none';
+  $('homeDock').style.display = on ? 'none' : 'flex';
 }
 function show() {
   homeActive = false;
@@ -564,6 +617,15 @@ function railHtml(id, title, items, browseTab, numbered) {
     </div>`;
 }
 
+function genresRailHtml(genres) {
+  if (!genres || !genres.length) return '';
+  return `
+    <div class="h-sec">
+      <div class="h-sec-head"><h2>🎭 Жанры</h2></div>
+      <div class="g-rail">${genres.map(g => `<button class="g-pill" onclick="switchHomeCat('genre','${esc(g)}')"><span>${GENRE_ICON[g] || '🎬'}</span>${esc(g)}</button>`).join('')}</div>
+    </div>`;
+}
+
 function renderHero(hero) {
   const sec = $('heroSection'), track = $('heroTrack'), dots = $('heroDots');
   heroItems = hero || [];
@@ -587,7 +649,10 @@ function renderHero(hero) {
             <div class="hero-title">${esc(it.t)}</div>
             <div class="hero-meta">${esc(meta)}</div>
             ${it.d ? `<div class="hero-desc">${esc(it.d)}…</div>` : ''}
-            <span class="hero-cta">▶ Подробнее</span>
+            <div class="hero-btns">
+              <span class="hero-cta">▶ Подробнее</span>
+              ${it.s ? `<span class="hero-sub">📺 ${esc(it.s)}</span>` : ''}
+            </div>
           </div>
           <img class="hero-poster" src="${esc(poster)}" alt="" draggable="false">
         </div>
@@ -623,9 +688,9 @@ function renderHero(hero) {
 
 function renderHomeView(d) {
   if (d.stats) $('homeStats').textContent = `📺 ${d.stats.series} сериалов • 🍿 ${d.stats.movies} фильмов`;
+  $('watchCountHint').textContent = (d.watch && d.watch.length) ? `Сохранено: ${d.watch.length}` : 'Мой список';
   renderHero(d.hero);
 
-  // Добавляем жанры в верхнюю полосу категорий
   const catsEl = $('homeCats');
   const baseCats = `
     <button class="h-cat on" data-mode="home">✨ Главная</button>
@@ -639,6 +704,7 @@ function renderHomeView(d) {
   $('homeFeed').innerHTML =
     railHtml('railCont', '▶ Продолжить просмотр', d.cont, '', false) +
     railHtml('railWatch', '📌 Буду смотреть', d.watch, '', false) +
+    genresRailHtml(d.genres) +
     railHtml('railNewS', '🆕 Новые сериалы', d.newSeries, 'series', false) +
     railHtml('railNewM', '🍿 Свежие фильмы', d.newMovies, 'movie', false) +
     railHtml('railTopS', '🏆 Топ сериалов', d.topSeries, 'top', true) +
@@ -651,8 +717,25 @@ function renderHomeView(d) {
   initDragScroll();
 }
 
+function openMyWatchlistView() {
+  if (!homeData) return;
+  hap('selectionChanged');
+  $('heroSection').style.display = 'none';
+  $('homeFeed').style.display = 'none';
+  $('homeBrowse').style.display = 'block';
+  $('browseSortBox').style.display = 'none';
+  $('browseMore').style.display = 'none';
+  $('browseTitle').textContent = '📌 Буду смотреть';
+  $('homeCats').querySelectorAll('.h-cat').forEach(b => b.classList.remove('on'));
+  const list = homeData.watch || [];
+  $('browseGrid').innerHTML = list.length
+    ? list.map(it => cardTileHtml(it, 0)).join('')
+    : '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:34px 10px">Список пока пуст.<br><small>Откройте любой фильм и нажмите 📌 В список</small></div>';
+}
+
 function switchHomeCat(mode, genreName) {
   hap('selectionChanged');
+  $('browseSortBox').style.display = 'flex';
   const btns = $('homeCats').querySelectorAll('.h-cat');
   btns.forEach(b => {
     const match = mode === 'genre'
@@ -661,11 +744,13 @@ function switchHomeCat(mode, genreName) {
     b.classList.toggle('on', match);
     if (match) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   });
+  $('dockHomeBtn').classList.toggle('on', mode === 'home');
 
   if (mode === 'home') {
     $('homeBrowse').style.display = 'none';
     $('homeFeed').style.display = 'block';
     $('heroSection').style.display = heroItems.length ? 'block' : 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
 
@@ -673,7 +758,7 @@ function switchHomeCat(mode, genreName) {
   $('homeFeed').style.display = 'none';
   $('homeBrowse').style.display = 'block';
 
-  const titles = { all: '🎬 Весь каталог', series: '📺 Все сериалы', movie: '🍿 Все фильмы', top: '🏆 Лучшее по рейтингу', genre: '🎭 ' + genreName };
+  const titles = { all: '🎬 Весь каталог', series: '📺 Все сериалы', movie: '🍿 Все фильмы', top: '🏆 Лучшее по рейтингу', genre: (GENRE_ICON[genreName] || '🎭') + ' ' + genreName };
   $('browseTitle').textContent = titles[mode] || 'Каталог';
 
   browseState.tab = mode === 'genre' ? 'all' : mode;
@@ -700,7 +785,7 @@ async function fetchBrowse(append) {
     browseState.items = append ? browseState.items.concat(d.items) : d.items;
     browseState.hasMore = !!d.hasMore;
     $('browseGrid').innerHTML = browseState.items.length
-      ? browseState.items.map(it => cardTileHtml(it, browseState.sort === 'top' ? 0 : 0)).join('')
+      ? browseState.items.map(it => cardTileHtml(it, 0)).join('')
       : '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:30px">Ничего не найдено</div>';
     $('browseMore').style.display = browseState.hasMore ? 'block' : 'none';
     $('browseMore').textContent = `Показать ещё (${browseState.items.length} из ${d.total})`;
@@ -731,7 +816,7 @@ $('browseGrid').onclick = ev => {
   openFromHome(+mc.dataset.r, mc.dataset.tp);
 };
 
-async function openHome(keepScroll) {
+async function openHome(keepScroll, forceReload) {
   homeActive = true;
   currentCard = null;
   $('trailer-iframe').src = '';
@@ -742,20 +827,27 @@ async function openHome(keepScroll) {
   if (!keepScroll) window.scrollTo(0, 0);
   updateNavButtons();
 
-  if (homeData) {
+  if (homeData && !forceReload) {
     if (heroItems[0] && heroItems[0].p) $('ambient').style.backgroundImage = `url("${heroItems[0].p}")`;
     return;
   }
+  $('homeFeed').innerHTML = '<div class="skel" style="height:260px;border-radius:26px;margin-bottom:16px"></div><div class="h-skel-row"><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div><div class="skel h-skel-card"></div></div>';
   try {
     const d = await (await fetch(`${API_URL}?action=home&userId=${encodeURIComponent(userId)}&_t=${Date.now()}`)).json();
     if (d && d.ok) {
       homeData = d;
       renderHomeView(d);
     } else {
-      $('homeFeed').innerHTML = '<div class="s-status">Не удалось загрузить каталог</div>';
+      const errMsg = (d && d.error) ? d.error : 'Неизвестный ответ сервера';
+      const hint = errMsg.includes('Не найдено в каталоге')
+        ? 'На сервере Google Apps Script ещё старая версия — вставьте блок action==="home" до раздела 5 и перевыпустите Новую версию.'
+        : 'Попробуйте обновить страницу.';
+      $('homeStats').textContent = 'Ошибка загрузки';
+      $('homeFeed').innerHTML = `<div class="h-err"><b>Не удалось загрузить каталог (${esc(errMsg)})</b><p>${esc(hint)}</p><button onclick="openHome(false,true)">🔄 Повторить</button></div>`;
     }
   } catch (e) {
-    $('homeFeed').innerHTML = '<div class="s-status">Ошибка соединения с базой</div>';
+    $('homeStats').textContent = 'Нет связи с сервером';
+    $('homeFeed').innerHTML = `<div class="h-err"><b>Ошибка соединения с базой</b><p>${esc(e.message || 'Проверьте доступ «Все» в развёртывании GAS')}</p><button onclick="openHome(false,true)">🔄 Повторить</button></div>`;
   }
 }
 
@@ -769,7 +861,7 @@ function openFromHome(rIdx, tp) {
 function goHomeFromCard() {
   hap('selectionChanged');
   navStack = [];
-  openHome(false);
+  openHome(false, false);
 }
 
 async function openRandom() {
@@ -825,7 +917,7 @@ function goBack() {
   const prev = navStack.pop();
   updateNavButtons();
   if (prev.kind === 'home') {
-    openHome(true);
+    openHome(true, false);
   } else if (prev.kind === 'search') {
     openSearch(true);
   } else if (prev.kind === 'local') {
@@ -1275,7 +1367,7 @@ async function fetchTmdbDirect(id, kind) {
 
 async function loadBasic() {
   if (!rowIndex) {
-    openHome(false);
+    openHome(false, false);
     return;
   }
   const seq = ++loadSeq;
