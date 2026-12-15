@@ -18,7 +18,9 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 @keyframes sh{to{background-position:-200% 0}}
 #skeleton{padding:70px 40px 0}
 #app{display:none}
-.close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:50;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,18,.55);backdrop-filter:blur(12px);color:#fff;font-size:16px}
+.close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:50;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,18,.55);backdrop-filter:blur(12px);color:#fff;font-size:16px;cursor:pointer}
+.search-fab{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:50;height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(11,10,18,.55);backdrop-filter:blur(12px);color:#fff;font:700 13px Manrope;display:flex;align-items:center;gap:6px;cursor:pointer}
+.search-fab:active,.close:active{transform:scale(.95)}
 
 .stage{perspective:900px;padding:calc(64px + env(safe-area-inset-top)) 0 10px;display:flex;justify-content:center}
 .card3d{position:relative;width:min(64vw,300px);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s ease-out;touch-action:pan-y}
@@ -59,15 +61,14 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 .desc.collapsed{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .more{color:var(--ice);font-weight:700;font-size:14px;margin-top:6px;display:inline-block}
 
-/* 🚀 КАРУСЕЛЬ С ПОДДЕРЖКОЙ МЫШИ */
-.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 18px 18px;margin:0 -18px;perspective:800px;cursor:grab;}
-.hs:active{cursor:grabbing;}
-.hs::-webkit-scrollbar{display:none;}
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 18px 18px;margin:0 -18px;perspective:800px;cursor:grab}
+.hs:active{cursor:grabbing}
+.hs::-webkit-scrollbar{display:none}
 
-.hs img.bd{height:150px;border-radius:14px;scroll-snap-align:center;transform:rotateY(-6deg);box-shadow:0 14px 26px -8px #000;cursor:pointer;transition:transform .2s;user-select:none;-webkit-user-drag:none;}
-.sim{width:112px;flex-shrink:0;scroll-snap-align:start;transform:rotateY(-8deg);transform-origin:left;transition:transform .25s;user-select:none;cursor:pointer;}
+.hs img.bd{height:150px;border-radius:14px;scroll-snap-align:center;transform:rotateY(-6deg);box-shadow:0 14px 26px -8px #000;cursor:pointer;transition:transform .2s;user-select:none;-webkit-user-drag:none}
+.sim{width:112px;flex-shrink:0;scroll-snap-align:start;transform:rotateY(-8deg);transform-origin:left;transition:transform .25s;user-select:none;cursor:pointer}
 .sim:active{transform:rotateY(0) scale(.96)}
-.sim img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;box-shadow:0 14px 26px -8px #000;background:var(--plum);user-select:none;-webkit-user-drag:none;}
+.sim img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;box-shadow:0 14px 26px -8px #000;background:var(--plum);user-select:none;-webkit-user-drag:none}
 .sim p{font-size:12px;font-weight:700;margin-top:7px;line-height:1.25}
 .sim small{color:var(--hint);font-size:11px}
 .seasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
@@ -81,7 +82,7 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 .video{position:relative;padding-bottom:56.25%;border-radius:var(--r);overflow:hidden;box-shadow:0 20px 40px -14px #000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:30px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--ink) 55%)}
-.cta{width:100%;max-width:640px;margin:0 auto;display:flex;padding:17px;border:none;border-radius:20px;font:800 16px Manrope;color:#fff;align-items:center;justify-content:center;gap:10px;background:linear-gradient(100deg,var(--coral),#b35cff);box-shadow:0 16px 36px -10px rgba(255,93,115,.75),0 1px 0 rgba(255,255,255,.4) inset;animation:pulse 2.8s infinite}
+.cta{width:100%;max-width:640px;margin:0 auto;display:flex;padding:17px;border:none;border-radius:20px;font:800 16px Manrope;color:#fff;align-items:center;justify-content:center;gap:10px;background:linear-gradient(100deg,var(--coral),#b35cff);box-shadow:0 16px 36px -10px rgba(255,93,115,.75),0 1px 0 rgba(255,255,255,.4) inset;animation:pulse 2.8s infinite;cursor:pointer}
 .cta:disabled{opacity:.55;animation:none}
 @keyframes pulse{50%{box-shadow:0 16px 46px -6px rgba(179,92,255,.85),0 1px 0 rgba(255,255,255,.4) inset}}
 
@@ -114,11 +115,51 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 .empty{grid-column:1/-1;text-align:center;color:var(--hint);padding:30px 10px;font-size:14px}
 .hint-cur{font-size:12px;color:var(--hint);text-align:center;margin-bottom:12px}
 
-@media(prefers-reduced-motion:reduce){.cta{animation:none}.card3d{transition:none}#sheet,#lb,#lb img{transition:none}}
+/* 🔍 ОКНО ПОИСКА (СТИЛЬ КАК НА СКРИНШОТЕ) */
+#searchModal{position:fixed;inset:0;z-index:180;background:rgba(11,10,18,.95);backdrop-filter:blur(22px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .22s}
+#searchModal.open{opacity:1;pointer-events:auto}
+.s-head{padding:calc(12px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line);max-width:640px;width:100%;margin:0 auto}
+.s-bar{display:flex;align-items:center;gap:8px}
+.s-inp-wrap{flex:1;position:relative;display:flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:16px;padding:0 12px;height:44px}
+.s-inp-wrap:focus-within{border-color:var(--ice);background:rgba(255,255,255,.11)}
+.s-inp-wrap span{font-size:16px;margin-right:8px;opacity:.75}
+#searchInput{flex:1;background:none;border:0;outline:none;color:var(--text);font:600 15px Manrope;min-width:0}
+#searchInput::placeholder{color:var(--hint);font-weight:400}
+#searchClear{display:none;background:rgba(255,255,255,.14);border:0;color:#fff;width:22px;height:22px;border-radius:50%;font-size:11px;cursor:pointer;flex-shrink:0}
+.s-close{height:44px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:700 13px Manrope;cursor:pointer}
+.s-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.s-tabs::-webkit-scrollbar{display:none}
+.s-tab{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--hint);font:700 12px Manrope;white-space:nowrap;cursor:pointer}
+.s-tab.on{background:rgba(143,211,255,.18);border-color:var(--ice);color:var(--ice)}
+.s-body{flex:1;overflow-y:auto;padding:10px 14px calc(24px + env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto;-webkit-overflow-scrolling:touch}
+.s-status{text-align:center;color:var(--hint);padding:34px 16px;font-size:14px;line-height:1.5}
+.s-item{display:flex;gap:12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:8px;cursor:pointer;transition:transform .12s,background .15s}
+.s-item:active{transform:scale(.98);background:rgba(255,255,255,.09)}
+.s-poster{width:50px;height:72px;border-radius:10px;object-fit:cover;background:var(--plum);flex-shrink:0}
+.s-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.s-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.s-title{font:800 14.5px/1.25 Manrope;color:var(--text)}
+.s-title small{color:var(--hint);font-weight:600;font-size:13px}
+.s-badges{display:flex;gap:4px;flex-shrink:0}
+.s-badge{padding:2px 6px;border-radius:6px;font:800 11px Manrope;white-space:nowrap}
+.s-badge.kp{background:#d96226;color:#fff}
+.s-badge.tm{background:#e5a00d;color:#140e00}
+.s-sub{font-size:12px;color:var(--hint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-sub .inb{color:#6ee7b7;font-weight:700}
+.s-sub .outb{color:#fda4af;font-weight:700}
+.s-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px}
+.s-meta{color:var(--hint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-type-s{color:var(--ice);font-weight:800}
+.s-type-m{color:var(--amber);font-weight:800}
+.s-eps{color:var(--ice);font-weight:700;white-space:nowrap;flex-shrink:0}
+.s-req{color:#fda4af;font-weight:700;white-space:nowrap;flex-shrink:0}
+
+@media(prefers-reduced-motion:reduce){.cta{animation:none}.card3d{transition:none}#sheet,#lb,#lb img,#searchModal{transition:none}}
 </style>
 </head>
 <body>
 <div id="ambient"></div>
+<button class="search-fab" onclick="openSearch()" aria-label="Поиск">🔍 <span>Поиск</span></button>
 <button class="close" onclick="closeApp()" aria-label="Закрыть">✕</button>
 
 <div id="skeleton"><div class="skel" style="aspect-ratio:2/3;max-width:260px;margin:0 auto 24px"></div><div class="skel" style="height:30px;width:70%;margin:0 auto 12px"></div><div class="skel" style="height:18px"></div></div>
@@ -190,6 +231,29 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
   <div id="sheetBody"></div>
 </div>
 
+<!-- 🔍 МОДАЛЬНОЕ ОКНО ПОИСКА -->
+<div id="searchModal" role="dialog" aria-modal="true">
+  <div class="s-head">
+    <div class="s-bar">
+      <div class="s-inp-wrap">
+        <span>🔍</span>
+        <input id="searchInput" type="search" placeholder="Фильм или сериал…" autocomplete="off" enterkeyhint="search">
+        <button id="searchClear" onclick="clearSearchInput()" aria-label="Очистить">✕</button>
+      </div>
+      <button class="s-close" onclick="closeSearch()">Закрыть</button>
+    </div>
+    <div class="s-tabs" id="searchTabs">
+      <button class="s-tab on" data-f="all">Все</button>
+      <button class="s-tab" data-f="base">✅ В базе</button>
+      <button class="s-tab" data-f="series">📺 Сериалы</button>
+      <button class="s-tab" data-f="movie">🍿 Фильмы</button>
+    </div>
+  </div>
+  <div class="s-body" id="searchResults">
+    <div class="s-status">Введите название фильма или сериала.<br><small>Ищет сразу по вашей базе и в TMDB</small></div>
+  </div>
+</div>
+
 <script>
 const tg = window.Telegram.WebApp; tg.expand();
 try { tg.setHeaderColor('#0b0a12'); tg.setBackgroundColor('#0b0a12'); } catch(e){}
@@ -201,61 +265,40 @@ const type = q.get('type') || 'movie';
 const API_URL = q.get('api') || "https://script.google.com/macros/s/AKfycbznYiEClrr5hBugCfF4TEGE5upb_uQJaxIbItsQklybzJ3B1ElAaxgC3mQ7dW1VbD28qA/exec";
 const botUsername = q.get('bot') || "katxlog_bot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
+const TMDB_KEY = "ca153f9966020e101edec817d9a01699";
+const ISO_RU = {US:"США",GB:"Великобритания",RU:"Россия",FR:"Франция",DE:"Германия",IT:"Италия",ES:"Испания",CA:"Канада",AU:"Австралия",JP:"Япония",KR:"Южная Корея",CN:"Китай",IN:"Индия",BR:"Бразилия",MX:"Мексика",TR:"Турция",UA:"Украина",BY:"Беларусь",KZ:"Казахстан",PL:"Польша",SE:"Швеция",NO:"Норвегия",DK:"Дания",FI:"Финляндия",NL:"Нидерланды",BE:"Бельгия",CH:"Швейцария",AT:"Австрия",IE:"Ирландия",NZ:"Новая Зеландия"};
+
 let isInWatchlist = false, isMuted = false, currentTmdb = null, progressData = null;
-let episodesList = [], seasonsData = [], frames = [], frameIdx = 0, sheetOpen = false, sheetView = 'seasons', lbOpen = false;
+let episodesList = [], seasonsData = [], frames = [], frameIdx = 0, sheetOpen = false, sheetView = 'seasons', lbOpen = false, searchOpen = false;
 let tableTMDB = "", tableKP = "";
+let localCatalog = null, catalogLoading = null, searchFilter = 'all', lastSearchItems = [], searchTimer = null, searchSeq = 0;
 
 const hap = (k,v) => { try { tg.HapticFeedback?.[k](v); } catch(e){} };
 
-// 🚀 DRAG-TO-SCROLL ДЛЯ ПК (КАРУСЕЛИ)
 function initDragScroll() {
     document.querySelectorAll('.hs').forEach(slider => {
-        let isDown = false;
-        let startX;
-        let scrollLeft;
-        let isDragging = false;
-
+        let isDown = false, startX, scrollLeft, isDragging = false;
         slider.addEventListener('mousedown', (e) => {
-            isDown = true;
-            isDragging = false;
+            isDown = true; isDragging = false;
             slider.style.cursor = 'grabbing';
             startX = e.pageX - slider.offsetLeft;
             scrollLeft = slider.scrollLeft;
         });
-        
-        slider.addEventListener('mouseleave', () => {
-            isDown = false;
-            slider.style.cursor = 'grab';
-        });
-        
-        slider.addEventListener('mouseup', () => {
-            isDown = false;
-            slider.style.cursor = 'grab';
-        });
-        
+        slider.addEventListener('mouseleave', () => { isDown = false; slider.style.cursor = 'grab'; });
+        slider.addEventListener('mouseup', () => { isDown = false; slider.style.cursor = 'grab'; });
         slider.addEventListener('mousemove', (e) => {
             if (!isDown) return;
             e.preventDefault();
             const x = e.pageX - slider.offsetLeft;
-            const walk = (x - startX) * 2; // Скорость прокрутки
+            const walk = (x - startX) * 2;
             if (Math.abs(walk) > 5) isDragging = true;
             slider.scrollLeft = scrollLeft - walk;
         });
-
-        // Чтобы при клике после перетаскивания не открывалась картинка
         slider.addEventListener('click', (e) => {
-            if (isDragging) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
+            if (isDragging) { e.preventDefault(); e.stopPropagation(); }
         }, true);
-        
-        // Поддержка колесика мыши (горизонтальный скролл)
         slider.addEventListener('wheel', (evt) => {
-            if (evt.deltaY !== 0) {
-                evt.preventDefault();
-                slider.scrollLeft += evt.deltaY;
-            }
+            if (evt.deltaY !== 0) { evt.preventDefault(); slider.scrollLeft += evt.deltaY; }
         });
     });
 }
@@ -306,6 +349,7 @@ function chip(t, cls = '') { return `<span class="chip ${cls}">${esc(t)}</span>`
 function setTrailer(url) {
   const m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&]{11})/);
   if (m) { $('trailer-iframe').src = 'https://www.youtube.com/embed/' + m[1]; $('trailer-section').style.display = 'block'; }
+  else { $('trailer-iframe').src = ''; $('trailer-section').style.display = 'none'; }
 }
 function setDesc(t, empty) {
   const d = $('description'), b = $('readMoreBtn');
@@ -319,12 +363,13 @@ function toggleReadMore() {
 function show() { $('skeleton').style.display = 'none'; $('app').style.display = 'block'; }
 
 function syncBackButton() {
-  try { (sheetOpen || lbOpen) ? tg.BackButton.show() : tg.BackButton.hide(); } catch(e){}
-  document.body.classList.toggle('locked', sheetOpen || lbOpen);
+  try { (sheetOpen || lbOpen || searchOpen) ? tg.BackButton.show() : tg.BackButton.hide(); } catch(e){}
+  document.body.classList.toggle('locked', sheetOpen || lbOpen || searchOpen);
 }
 try {
   tg.BackButton.onClick(() => {
     if (lbOpen) closeLightbox();
+    else if (searchOpen) closeSearch();
     else if (sheetOpen) { sheetView === 'episodes' && seasonsData.length > 1 ? showSeasonList() : closeSheet(); }
   });
 } catch(e){}
@@ -439,10 +484,296 @@ function playEpisode(absoluteIdx) {
   setTimeout(() => goBot(`play_ep_${rowIndex}_${absoluteIdx}_1080p`), 300);
 }
 
-// 🚀 ДОБАВЛЕНА ФУНКЦИЯ ЗАГРУЗКИ ИЗ TMDB (БЕЗ НЕЁ КАРТОЧКИ НЕ ОТКРЫВАЛИСЬ)
+// ============================================================
+// 🔍 ПОИСК (БАЗА + TMDB API)
+// ============================================================
+function normSearch(s) {
+  return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function normCompact(s) {
+  return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9]/g, '');
+}
+
+async function ensureCatalogLoaded() {
+  if (localCatalog) return localCatalog;
+  try {
+    const cached = sessionStorage.getItem('cat_cache_v1');
+    if (cached) {
+      const p = JSON.parse(cached);
+      if (Date.now() - p.ts < 300000 && Array.isArray(p.items)) {
+        localCatalog = p.items;
+        return localCatalog;
+      }
+    }
+  } catch (e) {}
+
+  if (!catalogLoading) {
+    catalogLoading = fetch(`${API_URL}?action=catalog&_t=${Date.now()}`)
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.ok && Array.isArray(d.items)) {
+          localCatalog = d.items;
+          try { sessionStorage.setItem('cat_cache_v1', JSON.stringify({ ts: Date.now(), items: localCatalog })); } catch (e) {}
+        } else {
+          localCatalog = [];
+        }
+        return localCatalog;
+      })
+      .catch(() => { localCatalog = []; return localCatalog; });
+  }
+  return catalogLoading;
+}
+
+function openSearch() {
+  hap('impactOccurred', 'light');
+  searchOpen = true;
+  $('searchModal').classList.add('open');
+  syncBackButton();
+  ensureCatalogLoaded();
+  setTimeout(() => $('searchInput').focus(), 120);
+}
+
+function closeSearch() {
+  searchOpen = false;
+  $('searchModal').classList.remove('open');
+  syncBackButton();
+}
+
+function clearSearchInput() {
+  $('searchInput').value = '';
+  $('searchClear').style.display = 'none';
+  lastSearchItems = [];
+  $('searchResults').innerHTML = '<div class="s-status">Введите название фильма или сериала.<br><small>Ищет сразу по вашей базе и в TMDB</small></div>';
+  $('searchInput').focus();
+}
+
+$('searchTabs').onclick = ev => {
+  const btn = ev.target.closest('.s-tab');
+  if (!btn) return;
+  hap('selectionChanged');
+  searchFilter = btn.dataset.f;
+  document.querySelectorAll('.s-tab').forEach(b => b.classList.toggle('on', b === btn));
+  renderSearchResults(lastSearchItems, $('searchInput').value.trim());
+};
+
+$('searchInput').addEventListener('input', () => {
+  const val = $('searchInput').value;
+  $('searchClear').style.display = val ? 'block' : 'none';
+  clearTimeout(searchTimer);
+  const qStr = val.trim();
+  if (qStr.length < 2) {
+    lastSearchItems = [];
+    $('searchResults').innerHTML = '<div class="s-status">Введите минимум 2 символа…</div>';
+    return;
+  }
+  searchTimer = setTimeout(() => runUnifiedSearch(qStr), 280);
+});
+
+function matchLocalCatalog(catalog, queryStr) {
+  const ym = queryStr.match(/\b(19|20)\d{2}\b/);
+  const targetYear = ym ? parseInt(ym[0], 10) : null;
+  const cleanQ = normSearch(ym ? queryStr.replace(ym[0], ' ') : queryStr);
+  const words = cleanQ.split(/\s+/).filter(w => w.length > 0);
+  if (!words.length) return [];
+
+  const matched = [];
+  for (const item of catalog) {
+    if (targetYear && item.y) {
+      const ys = String(item.y).match(/\d{4}/g);
+      if (ys && ys.length) {
+        const y0 = parseInt(ys[0], 10), y1 = parseInt(ys[ys.length - 1], 10);
+        if (targetYear < y0 - 1 || targetYear > y1 + 1) continue;
+      }
+    }
+    const nt = normSearch(item.t);
+    let ok = true;
+    for (const w of words) {
+      if (!nt.includes(w)) { ok = false; break; }
+    }
+    if (!ok) continue;
+
+    // Приоритет: точное совпадение / начинается с запроса
+    const score = (nt === cleanQ ? 3 : nt.startsWith(cleanQ) ? 2 : 1);
+    matched.push({
+      inBase: true,
+      rowIndex: item.r,
+      tp: item.tp,
+      title: item.t,
+      origTitle: '',
+      year: (String(item.y || '').match(/\d{4}/) || [''])[0] || item.y,
+      country: item.c || '',
+      poster: item.p || '',
+      rk: item.rk || '',
+      rt: item.rt || '',
+      sInfo: item.s || '',
+      score: score
+    });
+  }
+  matched.sort((a, b) => b.score - a.score || (parseInt(b.year || 0, 10) - parseInt(a.year || 0, 10)));
+  return matched.slice(0, 25);
+}
+
+function findInLocalCatalog(title, origTitle, year) {
+  if (!localCatalog || !localCatalog.length) return null;
+  const names = [normCompact(title), normCompact(origTitle)].filter(Boolean);
+  const y = parseInt(year, 10);
+  for (const item of localCatalog) {
+    const lt = normCompact(item.t);
+    if (!names.includes(lt)) continue;
+    const ys = String(item.y || '').match(/\d{4}/g);
+    if (!y || !ys || (y >= parseInt(ys[0], 10) - 1 && y <= parseInt(ys[ys.length - 1], 10) + 1)) {
+      return item;
+    }
+  }
+  return null;
+}
+
+async function runUnifiedSearch(queryStr) {
+  const seq = ++searchSeq;
+  $('searchResults').innerHTML = '<div class="s-status">🔍 Ищу…</div>';
+
+  const catalog = await ensureCatalogLoaded();
+  if (seq !== searchSeq) return;
+
+  const localHits = matchLocalCatalog(catalog, queryStr);
+  // Показываем локальные результаты сразу, пока подгружается TMDB
+  if (localHits.length) {
+    lastSearchItems = localHits;
+    renderSearchResults(lastSearchItems, queryStr);
+  }
+
+  // Параллельный запрос в TMDB API (для фильмов/сериалов, которых нет в базе)
+  let tmdbHits = [];
+  try {
+    const cleanForTmdb = queryStr.replace(/\b(19|20)\d{2}\b/, '').trim() || queryStr;
+    const tmdbRes = await (await fetch(
+      `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_KEY}&language=ru-RU&query=${encodeURIComponent(cleanForTmdb)}`
+    )).json();
+
+    if (seq !== searchSeq) return;
+
+    const existingKeys = new Set(localHits.map(x => normCompact(x.title) + '_' + (x.year || '')));
+    const ym = queryStr.match(/\b(19|20)\d{2}\b/);
+    const filterY = ym ? ym[0] : '';
+
+    for (const r of (tmdbRes.results || [])) {
+      if (r.media_type !== 'movie' && r.media_type !== 'tv') continue;
+      const t = r.title || r.name || '';
+      const orig = r.original_title || r.original_name || '';
+      const y = (r.release_date || r.first_air_date || '').substring(0, 4);
+      if (filterY && y && Math.abs(parseInt(y, 10) - parseInt(filterY, 10)) > 1) continue;
+
+      // Проверяем, нет ли уже этого тайтла в локальной базе
+      const inLocal = findInLocalCatalog(t, orig, y);
+      if (inLocal) {
+        const key = normCompact(inLocal.t) + '_' + ((String(inLocal.y || '').match(/\d{4}/) || [''])[0] || '');
+        if (!existingKeys.has(key)) {
+          existingKeys.add(key);
+          localHits.push({
+            inBase: true, rowIndex: inLocal.r, tp: inLocal.tp, title: inLocal.t, origTitle: orig !== inLocal.t ? orig : '',
+            year: (String(inLocal.y || '').match(/\d{4}/) || [''])[0] || inLocal.y,
+            country: inLocal.c || '', poster: inLocal.p || '', rk: inLocal.rk || '', rt: inLocal.rt || '', sInfo: inLocal.s || ''
+          });
+        } else {
+          const ex = localHits.find(x => (normCompact(x.title) + '_' + (x.year || '')) === key);
+          if (ex && !ex.origTitle && orig && orig !== ex.title) ex.origTitle = orig;
+        }
+        continue;
+      }
+
+      if (existingKeys.has(normCompact(t) + '_' + y)) continue;
+      existingKeys.add(normCompact(t) + '_' + y);
+
+      tmdbHits.push({
+        inBase: false,
+        tmdbId: r.id,
+        kind: r.media_type === 'movie' ? 'm' : 't',
+        tp: r.media_type === 'movie' ? 'movie' : 'series',
+        title: t,
+        origTitle: orig !== t ? orig : '',
+        year: y,
+        country: (r.origin_country || []).map(c => ISO_RU[c] || c).join(', '),
+        poster: r.poster_path ? `https://image.tmdb.org/t/p/w200${r.poster_path}` : '',
+        rk: '',
+        rt: r.vote_average ? r.vote_average.toFixed(1) : '',
+        sInfo: ''
+      });
+      if (tmdbHits.length >= 15) break;
+    }
+  } catch (e) { console.warn('TMDB search:', e); }
+
+  if (seq !== searchSeq) return;
+  lastSearchItems = localHits.concat(tmdbHits);
+  renderSearchResults(lastSearchItems, queryStr);
+}
+
+function renderSearchResults(items, queryStr) {
+  let list = items || [];
+  if (searchFilter === 'base') list = list.filter(x => x.inBase);
+  else if (searchFilter === 'series') list = list.filter(x => x.tp === 'series');
+  else if (searchFilter === 'movie') list = list.filter(x => x.tp === 'movie');
+
+  if (!list.length) {
+    $('searchResults').innerHTML = `<div class="s-status">По запросу «<b>${esc(queryStr)}</b>» ничего не найдено 😔</div>`;
+    return;
+  }
+
+  $('searchResults').innerHTML = list.map((it, idx) => {
+    const badges =
+      (it.rk ? `<span class="s-badge kp">КП ${esc(it.rk)}</span>` : '') +
+      (it.rt ? `<span class="s-badge tm">IMDb ${esc(it.rt)}</span>` : '');
+    const typeLabel = it.tp === 'movie'
+      ? `<span class="s-type-m">Фильм</span>`
+      : `<span class="s-type-s">Сериал</span>`;
+    const subParts = [];
+    if (it.origTitle) subParts.push(esc(it.origTitle));
+    subParts.push(it.inBase ? '<span class="inb">✅ В базе</span>' : '<span class="outb">🌐 Нет в базе</span>');
+    const rightBot = it.inBase
+      ? (it.sInfo ? `<span class="s-eps">${esc(it.sInfo)}</span>` : `<span class="s-eps">▶ Смотреть</span>`)
+      : `<span class="s-req">📩 Заявка</span>`;
+
+    return `
+      <div class="s-item" data-idx="${idx}" data-key="${it.inBase ? 'b_' + it.rowIndex + '_' + it.tp : 't_' + it.tmdbId + '_' + it.kind}">
+        <img class="s-poster" src="${esc(it.poster || 'https://via.placeholder.com/100x150?text=No+Poster')}" alt="" loading="lazy">
+        <div class="s-info">
+          <div>
+            <div class="s-top">
+              <div class="s-title">${esc(it.title)} ${it.year ? `<small>(${esc(it.year)})</small>` : ''}</div>
+              <div class="s-badges">${badges}</div>
+            </div>
+            <div class="s-sub">${subParts.join(' · ')}</div>
+          </div>
+          <div class="s-bot">
+            <div class="s-meta">${typeLabel}${it.country ? ' &nbsp;|&nbsp; ' + esc(it.country) : ''}</div>
+            ${rightBot}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  $('searchResults').onclick = ev => {
+    const el = ev.target.closest('.s-item');
+    if (!el) return;
+    const item = list[+el.dataset.idx];
+    if (!item) return;
+    hap('impactOccurred', 'medium');
+
+    if (item.inBase) {
+      const uidPart = (userId && userId !== "0") ? `&uid=${encodeURIComponent(userId)}` : '';
+      location.search = `?rowIndex=${item.rowIndex}&type=${item.tp}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}${uidPart}`;
+    } else {
+      closeSearch();
+      loadTmdbCard(item.tmdbId, item.kind, item.title, item.year || '');
+    }
+  };
+}
+
+// ============================================================
+// ЗАГРУЗКА КАРТОЧКИ ИЗ TMDB / БАЗЫ
+// ============================================================
 async function fetchTmdbDirect(id, kind) {
   const k = kind === 'm' ? 'movie' : 'tv';
-  const base = `https://api.themoviedb.org/3/${k}/${id}?api_key=ca153f9966020e101edec817d9a01699`;
+  const base = `https://api.themoviedb.org/3/${k}/${id}?api_key=${TMDB_KEY}`;
   const t = await (await fetch(base + "&language=ru-RU&append_to_response=videos,credits&include_video_language=ru,en,null")).json();
   if (!t || !t.id) throw new Error(t && t.status_message ? t.status_message : "TMDB: нет данных");
   let description = t.overview || "";
@@ -455,7 +786,8 @@ async function fetchTmdbDirect(id, kind) {
     ok: true, title: t.title || t.name || "", originalTitle: t.original_title || t.original_name || "", tagline: t.tagline || "",
     year: (t.release_date || t.first_air_date || "").substring(0, 4),
     poster: t.poster_path ? "https://image.tmdb.org/t/p/w500" + t.poster_path : "",
-    country: iso.map(i => String(i).toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) + " " + i).join(", "), countryRaw: iso.join(", "),
+    country: iso.map(i => { const u = String(i).toUpperCase(); return u.replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) + " " + (ISO_RU[u] || u); }).join(", "),
+    countryRaw: iso.map(i => ISO_RU[String(i).toUpperCase()] || i).join(", "),
     genres: (t.genres || []).map(g => g.name).join(", "), description,
     trailer: vid ? "https://www.youtube.com/watch?v=" + vid.key : "",
     ratingTMDB: t.vote_average ? String(Math.round(t.vote_average * 10) / 10) : "", ratingKP: "",
@@ -465,20 +797,25 @@ async function fetchTmdbDirect(id, kind) {
 }
 
 async function loadBasic() {
+  if (!rowIndex) {
+    show();
+    openSearch();
+    return;
+  }
   try {
     const data = await (await fetch(`${API_URL}?action=basic&rowIndex=${rowIndex}&type=${type}&userId=${userId}&_t=${Date.now()}`)).json();
     if (!data.ok) throw new Error(data.error || "Unknown error");
-    
+
     document.title = data.title;
     setPoster(data.poster || 'https://via.placeholder.com/500x750?text=No+Poster');
     $('title').textContent = data.title;
-    
+
     tableTMDB = data.ratingTMDB;
     tableKP = data.ratingKP;
     setRings(tableTMDB, tableKP);
-    
+
     $('chips').innerHTML = chip(type === 'movie' ? '🍿 Фильм' : '📺 Сериал') + (data.year ? chip('📅 ' + data.year) : '');
-    
+
     $('country').innerHTML = data.country || "—";
     $('genres').textContent = data.genres || "—";
     setDesc(data.description);
@@ -494,7 +831,7 @@ async function loadBasic() {
     $('action-row').style.display = 'flex'; $('not-in-base').style.display = 'none';
     $('main-action-btn').onclick = openInBot;
     show();
-    
+
     loadExtended();
   } catch (e) { console.error(e); show(); tg.showAlert("Ошибка загрузки: " + e.message); }
 }
@@ -513,12 +850,12 @@ async function loadExtended() {
 
     let c = '';
     if (d.status) c += chip('🚦 ' + (d.status === "Ended" ? "Завершён" : d.status === "Returning Series" ? "Идёт показ" : d.status));
-    
-    if (d.runtime > 0) { 
-        const h = Math.floor(d.runtime / 60), m = d.runtime % 60; 
-        c += chip('⏱ ' + (h > 0 ? `${h} ч ${m} мин` : `${m} мин`)); 
+
+    if (d.runtime > 0) {
+        const h = Math.floor(d.runtime / 60), m = d.runtime % 60;
+        c += chip('⏱ ' + (h > 0 ? `${h} ч ${m} мин` : `${m} мин`));
     } else if (type === 'series') {
-        c += chip('⏱ ~45 мин'); 
+        c += chip('⏱ ~45 мин');
     }
 
     if (d.ageRating) c += chip(d.ageRating, 'hot');
@@ -526,7 +863,7 @@ async function loadExtended() {
     let budgetVal = d.budgetKP || d.budget || 0;
     if (budgetVal > 0) c += chip('💰 $' + (budgetVal / 1000000).toFixed(1) + ' млн');
     if (d.feesWorld > 0) c += chip('💵 $' + (d.feesWorld / 1000000).toFixed(1) + ' млн');
-    
+
     if (d.premiereWorld) c += chip('🗓 ' + new Date(d.premiereWorld).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'}));
 
     $('chips').insertAdjacentHTML('beforeend', c);
@@ -540,15 +877,14 @@ async function loadExtended() {
       $('providers-container').style.display = 'block';
       $('providers').innerHTML = d.watchProviders.map(p => `<img src="${esc(p.logo)}" title="${esc(p.name)}" alt="${esc(p.name)}">`).join('');
     }
-    
-    // 🚀 ДОБАВЛЕН draggable="false" ДЛЯ КАРТИНОК
+
     if (d.backdrops && d.backdrops.length) {
       frames = d.backdrops;
       $('backdrops-section').style.display = 'block';
       $('backdrops').innerHTML = frames.map((b, i) => `<img class="bd" data-i="${i}" src="${esc(b)}" alt="Кадр ${i + 1}" loading="lazy" draggable="false">`).join('');
       $('backdrops').onclick = ev => { const el = ev.target.closest('.bd'); if (el) openLightbox(+el.dataset.i); };
     }
-    
+
     if (type === 'series') {
       seasonsData = buildSeasons(d.seasons);
       if (seasonsData.length) {
@@ -557,8 +893,7 @@ async function loadExtended() {
         $('seasons').onclick = ev => { const el = ev.target.closest('.season'); if (el) openSeasonFromPage(+el.dataset.s); };
       }
     }
-    
-    // 🚀 ДОБАВЛЕН draggable="false" ДЛЯ КАРТИНОК
+
     if (d.similar && d.similar.length) {
       $('similar-section').style.display = 'block';
       $('similar').innerHTML = d.similar.map((m, i) => `<div class="sim" data-i="${i}"><img src="${esc(m.poster)}" alt="" draggable="false"><p>${esc(m.title)}</p><small>${esc(m.year)}</small></div>`).join('');
@@ -568,7 +903,6 @@ async function loadExtended() {
         openSimilar(m.id, m.kind, m.rowIndex || 0, m.title, m.year || '');
       };
     }
-    // 🚀 ИНИЦИАЛИЗИРУЕМ DRAG-TO-SCROLL ПОСЛЕ ЗАГРУЗКИ КАРУСЕЛЕЙ
     initDragScroll();
   } catch (e) { console.error("loadExtended:", e); }
 }
@@ -615,8 +949,9 @@ function continueWatching() {
 
 function openSimilar(id, kind, localRow, title, year) {
   hap('selectionChanged');
+  const uidPart = (userId && userId !== "0") ? `&uid=${encodeURIComponent(userId)}` : '';
   if (localRow && localRow > 0) {
-    location.search = `?rowIndex=${localRow}&type=${kind === 'm' ? 'movie' : 'series'}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}`;
+    location.search = `?rowIndex=${localRow}&type=${kind === 'm' ? 'movie' : 'series'}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}${uidPart}`;
   } else loadTmdbCard(id, kind, title, year);
 }
 function showRequestButton() { const b = $('main-action-btn'); b.disabled = false; b.innerHTML = '📩 Оставить заявку'; b.onclick = requestMovie; }
@@ -642,7 +977,11 @@ async function loadTmdbCard(id, kind, title, year) {
     if (!data) {
       data = JSON.parse(await (await fetch(`${API_URL}?action=tmdb_by_id&id=${encodeURIComponent(id)}&kind=${kind}&_t=${Date.now()}`)).text());
     }
-    if (data && data.ok && data.inBase) { location.search = `?rowIndex=${data.rowIndex}&type=${data.type}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}`; return; }
+    if (data && data.ok && data.inBase) {
+      const uidPart = (userId && userId !== "0") ? `&uid=${encodeURIComponent(userId)}` : '';
+      location.search = `?rowIndex=${data.rowIndex}&type=${data.type}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}${uidPart}`;
+      return;
+    }
     if (!data || !data.ok) throw new Error((data && data.error) || "Нет данных");
     currentTmdb.title = data.title || title; currentTmdb.year = data.year || year; currentTmdb.countryRaw = data.countryRaw || "";
     document.title = currentTmdb.title;
