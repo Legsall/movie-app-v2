@@ -19,8 +19,10 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 #skeleton{padding:70px 40px 0}
 #app{display:none}
 .close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:50;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,18,.55);backdrop-filter:blur(12px);color:#fff;font-size:16px;cursor:pointer}
-.search-fab{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:50;height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(11,10,18,.55);backdrop-filter:blur(12px);color:#fff;font:700 13px Manrope;display:flex;align-items:center;gap:6px;cursor:pointer}
-.search-fab:active,.close:active{transform:scale(.95)}
+.top-left{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:50;display:flex;align-items:center;gap:8px}
+.search-fab,.back-fab{height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(11,10,18,.55);backdrop-filter:blur(12px);color:#fff;font:700 13px Manrope;display:flex;align-items:center;gap:6px;cursor:pointer}
+.back-fab{background:rgba(26,21,48,.82);border-color:rgba(143,211,255,.35)}
+.search-fab:active,.back-fab:active,.close:active{transform:scale(.95)}
 
 .stage{perspective:900px;padding:calc(64px + env(safe-area-inset-top)) 0 10px;display:flex;justify-content:center}
 .card3d{position:relative;width:min(64vw,300px);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s ease-out;touch-action:pan-y}
@@ -159,7 +161,10 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 </head>
 <body>
 <div id="ambient"></div>
-<button class="search-fab" onclick="openSearch()" aria-label="Поиск">🔍 <span>Поиск</span></button>
+<div class="top-left">
+  <button class="back-fab" id="backFab" onclick="goBack()" style="display:none">← <span id="backFabText">Назад</span></button>
+  <button class="search-fab" id="searchFab" onclick="openSearch()" aria-label="Поиск">🔍 <span id="searchFabText">Поиск</span></button>
+</div>
 <button class="close" onclick="closeApp()" aria-label="Закрыть">✕</button>
 
 <div id="skeleton"><div class="skel" style="aspect-ratio:2/3;max-width:260px;margin:0 auto 24px"></div><div class="skel" style="height:30px;width:70%;margin:0 auto 12px"></div><div class="skel" style="height:18px"></div></div>
@@ -260,8 +265,8 @@ try { tg.setHeaderColor('#0b0a12'); tg.setBackgroundColor('#0b0a12'); } catch(e)
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
-const rowIndex = q.get('rowIndex');
-const type = q.get('type') || 'movie';
+let rowIndex = q.get('rowIndex');
+let type = q.get('type') || 'movie';
 const API_URL = "https://script.google.com/macros/s/AKfycbwhZmKEAZuZB3brvuxrd6w_YB0euBjfk1Du-Xq1f5EUKGKdm95pRkm2rJMx2GqfkDxf/exec";
 const botUsername = q.get('bot') || "katxlog_bot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
@@ -272,11 +277,14 @@ let isInWatchlist = false, isMuted = false, currentTmdb = null, progressData = n
 let episodesList = [], seasonsData = [], frames = [], frameIdx = 0, sheetOpen = false, sheetView = 'seasons', lbOpen = false, searchOpen = false;
 let tableTMDB = "", tableKP = "";
 let searchFilter = 'all', lastSearchItems = [], searchTimer = null, searchSeq = 0;
+let navStack = [], currentCard = null, loadSeq = 0;
 
 const hap = (k,v) => { try { tg.HapticFeedback?.[k](v); } catch(e){} };
 
 function initDragScroll() {
     document.querySelectorAll('.hs').forEach(slider => {
+        if (slider.dataset.dragInit) return;
+        slider.dataset.dragInit = '1';
         let isDown = false, startX, scrollLeft, isDragging = false;
         slider.addEventListener('mousedown', (e) => {
             isDown = true; isDragging = false;
@@ -363,16 +371,50 @@ function toggleReadMore() {
 function show() { $('skeleton').style.display = 'none'; $('app').style.display = 'block'; }
 
 function syncBackButton() {
-  try { (sheetOpen || lbOpen || searchOpen) ? tg.BackButton.show() : tg.BackButton.hide(); } catch(e){}
+  const needBack = sheetOpen || lbOpen || (searchOpen && !!currentCard) || navStack.length > 0;
+  try { needBack ? tg.BackButton.show() : tg.BackButton.hide(); } catch(e){}
   document.body.classList.toggle('locked', sheetOpen || lbOpen || searchOpen);
 }
-try {
-  tg.BackButton.onClick(() => {
-    if (lbOpen) closeLightbox();
-    else if (searchOpen) closeSearch();
-    else if (sheetOpen) { sheetView === 'episodes' && seasonsData.length > 1 ? showSeasonList() : closeSheet(); }
-  });
-} catch(e){}
+
+function updateNavButtons() {
+  const bf = $('backFab'), bt = $('backFabText'), st = $('searchFabText');
+  if (navStack.length > 0) {
+    const top = navStack[navStack.length - 1];
+    bt.textContent = top.kind === 'search' ? 'К поиску' : 'Назад';
+    bf.style.display = 'flex';
+    st.style.display = 'none';
+  } else {
+    bf.style.display = 'none';
+    st.style.display = 'inline';
+  }
+  syncBackButton();
+}
+
+function goBack() {
+  if (lbOpen) { closeLightbox(); return; }
+  if (sheetOpen) {
+    if (sheetView === 'episodes' && seasonsData.length > 1) showSeasonList();
+    else closeSheet();
+    return;
+  }
+  if (searchOpen) {
+    if (currentCard) closeSearch();
+    return;
+  }
+  if (!navStack.length) return;
+  hap('selectionChanged');
+  const prev = navStack.pop();
+  updateNavButtons();
+  if (prev.kind === 'search') {
+    openSearch(true);
+  } else if (prev.kind === 'local') {
+    openLocalCard(prev.rowIndex, prev.type);
+  } else if (prev.kind === 'tmdb') {
+    loadTmdbCard(prev.id, prev.tmdbKind, prev.title, prev.year);
+  }
+}
+
+try { tg.BackButton.onClick(() => goBack()); } catch(e){}
 
 function bigUrl(u) { return String(u).replace('/w780/', '/w1280/'); }
 function openLightbox(i) {
@@ -509,15 +551,16 @@ function isLocalDup(localHits, title, orig, year) {
   }) || null;
 }
 
-function openSearch() {
-  hap('impactOccurred', 'light');
+function openSearch(keepState) {
+  if (!keepState) hap('impactOccurred', 'light');
   searchOpen = true;
   $('searchModal').classList.add('open');
   syncBackButton();
-  setTimeout(() => $('searchInput').focus(), 120);
+  if (!keepState) setTimeout(() => $('searchInput').focus(), 120);
 }
 
 function closeSearch() {
+  if (!currentCard) { closeApp(); return; }
   searchOpen = false;
   $('searchModal').classList.remove('open');
   syncBackButton();
@@ -617,7 +660,6 @@ async function runUnifiedSearch(queryStr) {
     if (needAltCheck.length < 10) needAltCheck.push({ id: r.id, kind, title: t, orig, year: y });
   }
 
-  // Если в базе тайтл записан на оригинальном языке / под другим именем — допроверяем через match_tmdb
   if (needAltCheck.length && !catalogError) {
     try {
       const mRes = await fetch(`${API_URL}?action=match_tmdb&items=${encodeURIComponent(JSON.stringify(needAltCheck))}&_t=${Date.now()}`).then(r => r.json());
@@ -720,11 +762,14 @@ function renderSearchResults(items, queryStr) {
     if (!item) return;
     hap('impactOccurred', 'medium');
 
+    navStack.push({ kind: 'search' });
+    updateNavButtons();
+    searchOpen = false;
+    $('searchModal').classList.remove('open');
+
     if (item.inBase) {
-      const uidPart = (userId && userId !== "0") ? `&uid=${encodeURIComponent(userId)}` : '';
-      location.search = `?rowIndex=${item.rowIndex}&type=${item.tp}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}${uidPart}`;
+      openLocalCard(item.rowIndex, item.tp);
     } else {
-      closeSearch();
       loadTmdbCard(item.tmdbId, item.kind, item.title, item.year || '');
     }
   };
@@ -733,6 +778,41 @@ function renderSearchResults(items, queryStr) {
 // ============================================================
 // ЗАГРУЗКА КАРТОЧКИ ИЗ TMDB / БАЗЫ
 // ============================================================
+function resetCardUI() {
+  closeSheet(); closeLightbox();
+  window.scrollTo(0, 0);
+  episodesList = []; seasonsData = []; frames = []; progressData = null;
+  currentTmdb = null; tableTMDB = ""; tableKP = "";
+  $('title').textContent = 'Загрузка…';
+  $('originalTitle').textContent = '';
+  $('tagline').textContent = '';
+  setPoster('');
+  $('rings').innerHTML = '';
+  $('chips').innerHTML = chip('⏳ Загрузка…');
+  setDesc('', 'Загрузка…');
+  $('country').textContent = '—';
+  $('genres').textContent = '—';
+  ['director-row','cast-row','companies-row'].forEach(i => $(i).style.display = 'none');
+  ['trailer-section','backdrops-section','seasons-section','similar-section','providers-container'].forEach(i => $(i).style.display = 'none');
+  $('continue-btn').style.display = 'none';
+  $('trailer-iframe').src = '';
+  $('action-row').style.display = 'flex';
+  $('not-in-base').style.display = 'none';
+  const bb = $('main-action-btn');
+  bb.disabled = false;
+  bb.innerHTML = '▶ Смотреть в боте';
+  bb.onclick = openInBot;
+}
+
+function openLocalCard(rIdx, tp) {
+  rowIndex = String(rIdx);
+  type = tp || 'movie';
+  currentCard = { kind: 'local', rowIndex, type };
+  resetCardUI();
+  updateNavButtons();
+  loadBasic();
+}
+
 async function fetchTmdbDirect(id, kind) {
   const k = kind === 'm' ? 'movie' : 'tv';
   const base = `https://api.themoviedb.org/3/${k}/${id}?api_key=${TMDB_KEY}`;
@@ -764,8 +844,12 @@ async function loadBasic() {
     openSearch();
     return;
   }
+  const seq = ++loadSeq;
+  currentCard = { kind: 'local', rowIndex: String(rowIndex), type };
+  updateNavButtons();
   try {
     const data = await (await fetch(`${API_URL}?action=basic&rowIndex=${rowIndex}&type=${type}&userId=${userId}&_t=${Date.now()}`)).json();
+    if (seq !== loadSeq) return;
     if (!data.ok) throw new Error(data.error || "Unknown error");
 
     document.title = data.title;
@@ -794,14 +878,17 @@ async function loadBasic() {
     $('main-action-btn').onclick = openInBot;
     show();
 
-    loadExtended();
-  } catch (e) { console.error(e); show(); tg.showAlert("Ошибка загрузки: " + e.message); }
+    loadExtended(seq);
+  } catch (e) {
+    if (seq !== loadSeq) return;
+    console.error(e); show(); tg.showAlert("Ошибка загрузки: " + e.message);
+  }
 }
 
-async function loadExtended() {
+async function loadExtended(seq) {
   try {
     const d = await (await fetch(`${API_URL}?action=tmdb&rowIndex=${rowIndex}&type=${type}&_t=${Date.now()}`)).json();
-    if (!d.ok) return;
+    if (seq !== loadSeq || !d.ok) return;
 
     let finalTMDB = d.ratingTMDB || tableTMDB;
     let finalKP = d.ratingKP || tableKP;
@@ -911,51 +998,50 @@ function continueWatching() {
 
 function openSimilar(id, kind, localRow, title, year) {
   hap('selectionChanged');
-  const uidPart = (userId && userId !== "0") ? `&uid=${encodeURIComponent(userId)}` : '';
+  if (currentCard) navStack.push(currentCard);
+  updateNavButtons();
   if (localRow && localRow > 0) {
-    location.search = `?rowIndex=${localRow}&type=${kind === 'm' ? 'movie' : 'series'}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}${uidPart}`;
-  } else loadTmdbCard(id, kind, title, year);
+    openLocalCard(localRow, kind === 'm' ? 'movie' : 'series');
+  } else {
+    loadTmdbCard(id, kind, title, year);
+  }
 }
 function showRequestButton() { const b = $('main-action-btn'); b.disabled = false; b.innerHTML = '📩 Оставить заявку'; b.onclick = requestMovie; }
 
 async function loadTmdbCard(id, kind, title, year) {
+  const seq = ++loadSeq;
+  currentCard = { kind: 'tmdb', id, tmdbKind: kind, title, year };
+  resetCardUI();
+  show();
+  updateNavButtons();
   currentTmdb = { id, kind, title, year, countryRaw: "" };
-  episodesList = []; seasonsData = []; frames = []; progressData = null;
-  closeSheet(); closeLightbox();
-  window.scrollTo(0, 0);
-  $('title').textContent = title; $('originalTitle').textContent = ''; $('tagline').textContent = '';
-  setPoster(''); $('rings').innerHTML = '';
-  $('chips').innerHTML = chip('⏳ Загрузка…');
+  $('title').textContent = title;
   setDesc('', 'Загрузка описания…');
-  $('country').textContent = "—"; $('genres').textContent = "—";
-  ['director-row','cast-row','companies-row'].forEach(i => $(i).style.display = 'none');
-  ['trailer-section','backdrops-section','seasons-section','similar-section','providers-container'].forEach(i => $(i).style.display = 'none');
-  $('continue-btn').style.display = 'none'; $('trailer-iframe').src = '';
   $('action-row').style.display = 'none'; $('not-in-base').style.display = 'block';
   const bb = $('main-action-btn'); bb.innerHTML = '⏳ Загрузка…'; bb.disabled = true;
   try {
     let data = null;
     try { data = await fetchTmdbDirect(id, kind); } catch (e1) { console.warn("TMDB direct:", e1); }
+    if (seq !== loadSeq) return;
 
-    // Всегда проверяем наличие в нашей базе (даже если fetchTmdbDirect сработал напрямую)
     try {
       const chkTitle = (data && data.title) || title;
       const chkOrig = (data && data.originalTitle) || '';
       const chkYear = (data && data.year) || year || '';
       const chk = await fetch(`${API_URL}?action=check_local&kind=${encodeURIComponent(kind)}&title=${encodeURIComponent(chkTitle)}&original=${encodeURIComponent(chkOrig)}&year=${encodeURIComponent(chkYear)}&_t=${Date.now()}`).then(r => r.json());
+      if (seq !== loadSeq) return;
       if (chk && chk.ok && chk.inBase) {
-        const uidPart = (userId && userId !== "0") ? `&uid=${encodeURIComponent(userId)}` : '';
-        location.search = `?rowIndex=${chk.rowIndex}&type=${chk.type}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}${uidPart}`;
+        openLocalCard(chk.rowIndex, chk.type);
         return;
       }
     } catch (eChk) { console.warn("check_local:", eChk); }
 
     if (!data) {
       data = JSON.parse(await (await fetch(`${API_URL}?action=tmdb_by_id&id=${encodeURIComponent(id)}&kind=${kind}&_t=${Date.now()}`)).text());
+      if (seq !== loadSeq) return;
     }
     if (data && data.ok && data.inBase) {
-      const uidPart = (userId && userId !== "0") ? `&uid=${encodeURIComponent(userId)}` : '';
-      location.search = `?rowIndex=${data.rowIndex}&type=${data.type}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}${uidPart}`;
+      openLocalCard(data.rowIndex, data.type);
       return;
     }
     if (!data || !data.ok) throw new Error((data && data.error) || "Нет данных");
@@ -973,11 +1059,12 @@ async function loadTmdbCard(id, kind, title, year) {
     setDesc(data.description, 'Описание пока отсутствует.');
     setTrailer(data.trailer);
   } catch (e) {
+    if (seq !== loadSeq) return;
     console.error("loadTmdbCard:", e);
     $('chips').innerHTML = chip(kind === 'm' ? '🍿 Фильм' : '📺 Сериал') + (year ? chip('📅 ' + year) : '') + chip('Нет в базе', 'hot');
     setDesc('', 'Не удалось загрузить данные (' + e.message + '). Вы всё равно можете оставить заявку.');
   }
-  showRequestButton();
+  if (seq === loadSeq) showRequestButton();
 }
 
 function requestMovie() {
