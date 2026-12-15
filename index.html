@@ -505,19 +505,26 @@ let navStack = [], currentCard = null, loadSeq = 0;
 let homeData = null, homeActive = false, heroItems = [], heroTimer = null;
 let CATALOG = [], CATALOG_MAP = new Map(), CATALOG_VER = "", catalogInFlight = null;
 const CARD_CACHE = new Map();
-let browseState = { mode: 'home', tab: 'all', genre: '', typeFilter: 'all', sort: 'new', items: [], shown: 30, seq: 0 };
+let browseState = { mode: 'home', tab: 'all', genre: '', typeFilter: 'all', sort: 'new', items: [], shown: 30, seq: 0, serverMode: false };
 
 const hap = (k, v) => { try { tg.HapticFeedback?.[k](v); } catch(e){} };
 const expandPoster = p => !p ? '' : (String(p).startsWith('~t') ? 'https://image.tmdb.org/t/p/w500' + String(p).slice(2) : String(p));
 const thumbUrl = (u, w) => !u ? 'https://via.placeholder.com/200x300?text=No+Poster' : String(u).replace('/t/p/w500/', `/t/p/${w}/`);
 
 function applyBotAvatar(url) {
-  if (!url) return;
+  if (!url || String(url).startsWith('data:application/octet-stream')) return;
   const img = $('botLogoImg'), fb = $('botLogoFallback');
-  img.onload = () => { img.style.display = 'block'; fb.style.display = 'none'; };
-  img.onerror = () => { img.style.display = 'none'; fb.style.display = 'grid'; };
+  img.onload = () => {
+    img.style.display = 'block';
+    fb.style.display = 'none';
+    try { localStorage.setItem('lx_bot_avatar_v2', url); } catch (e) {}
+  };
+  img.onerror = () => {
+    img.style.display = 'none';
+    fb.style.display = 'grid';
+    try { localStorage.removeItem('lx_bot_avatar_v2'); } catch (e) {}
+  };
   img.src = url;
-  try { localStorage.setItem('lx_bot_avatar', url); } catch (e) {}
 }
 
 function setCatalogData(rawItems, ver, skipSave) {
@@ -669,8 +676,9 @@ function getAllGenresList() {
   if (CATALOG.length) {
     const cnt = {};
     for (const it of CATALOG) {
-      String(it.g || '').split(',').forEach(x => {
-        const cl = x.trim(); if (!cl || cl === '-' || cl === 'Нет' || cl.length < 3) return;
+      String(it.g || '').split(/[,;/|]+/).forEach(x => {
+        const cl = x.replace(/^[.\s]+|[.\s]+$/g, '').trim();
+        if (!cl || cl === '-' || cl === 'Нет' || cl.length < 3) return;
         const cap = cl.charAt(0).toUpperCase() + cl.slice(1).toLowerCase();
         cnt[cap] = (cnt[cap] || 0) + 1;
       });
@@ -757,7 +765,7 @@ function renderHomeView(d) {
 function openMyWatchlistView() {
   if (!homeData) return;
   hap('selectionChanged');
-  browseState.mode = 'watch'; browseState.genre = '';
+  browseState.mode = 'watch'; browseState.genre = ''; browseState.serverMode = false;
   $('heroSection').style.display = 'none'; $('homeFeed').style.display = 'none'; $('homeBrowse').style.display = 'block';
   $('genreActiveBar').style.display = 'none'; $('browseTypePills').style.display = 'none';
   $('browseSortBox').style.display = 'none'; $('browseMore').style.display = 'none';
@@ -794,6 +802,7 @@ function switchHomeCat(mode, genreName) {
     bar.style.setProperty('--gc1', st.c1); bar.style.setProperty('--gc2', st.c2);
     $('genreActiveIco').textContent = st.i;
     $('genreActiveName').textContent = genreName;
+    $('genreActiveCount').textContent = 'Ищу…';
     $('browseTypePills').style.display = 'flex';
     $('browseTypePills').querySelectorAll('.b-type-pill').forEach(p => p.classList.toggle('on', p.dataset.tp === browseState.typeFilter));
     $('browseTitle').textContent = 'Подборка';
@@ -807,8 +816,38 @@ function switchHomeCat(mode, genreName) {
   browseState.tab = mode === 'genre' ? 'all' : mode;
   browseState.sort = mode === 'top' ? 'top' : 'new';
   browseState.shown = 30;
+  browseState.serverMode = false;
   document.querySelectorAll('.h-sort button').forEach(b => b.classList.toggle('on', b.dataset.s === browseState.sort));
   renderBrowseFast();
+}
+
+async function fetchBrowseServer(append) {
+  const seq = browseState.seq;
+  const tpTarget = browseState.mode === 'genre' ? browseState.typeFilter : browseState.tab;
+  const offset = append ? browseState.items.length : 0;
+  if (append) $('browseMore').textContent = 'Загружаю…';
+  try {
+    const bUrl = `${API_URL}?action=browse&tab=${encodeURIComponent(tpTarget)}&genre=${encodeURIComponent(browseState.genre)}&sort=${encodeURIComponent(browseState.sort)}&offset=${offset}&limit=30&_t=${Date.now()}`;
+    const bd = await (await fetch(bUrl)).json();
+    if (seq !== browseState.seq || !bd || !bd.ok) return false;
+    browseState.serverMode = true;
+    browseState.items = append ? browseState.items.concat(bd.items || []) : (bd.items || []);
+    browseState.serverHasMore = !!bd.hasMore;
+    browseState.serverTotal = bd.total || browseState.items.length;
+    if (browseState.mode === 'genre') $('genreActiveCount').textContent = `Найдено: ${browseState.serverTotal}`;
+    $('browseGrid').innerHTML = browseState.items.length
+      ? browseState.items.map(it => cardTileHtml(it, 0)).join('')
+      : '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:30px">Ничего не найдено</div>';
+    if (browseState.serverHasMore) {
+      $('browseMore').style.display = 'block';
+      $('browseMore').textContent = `Показать ещё (${browseState.items.length} из ${browseState.serverTotal})`;
+    } else {
+      $('browseMore').style.display = 'none';
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 async function renderBrowseFast() {
@@ -820,18 +859,36 @@ async function renderBrowseFast() {
     if (seq !== browseState.seq) return;
   }
 
-  const gTarget = browseState.genre.toLowerCase();
+  // Если каталог с сервера не загрузился (например, ещё старое развёртывание GAS) — делаем запрос action=browse
+  if (!CATALOG.length) {
+    const ok = await fetchBrowseServer(false);
+    if (!ok && seq === browseState.seq) {
+      $('browseGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--hint);padding:30px">Не удалось загрузить список</div>';
+    }
+    return;
+  }
+
+  browseState.serverMode = false;
+  const gTarget = browseState.genre.toLowerCase().trim();
   const tpTarget = browseState.mode === 'genre' ? browseState.typeFilter : browseState.tab;
-  const list = CATALOG.filter(it => {
+  let list = CATALOG.filter(it => {
     if (tpTarget === 'movie' && it.tp !== 'movie') return false;
     if (tpTarget === 'series' && it.tp !== 'series') return false;
     if (browseState.tab === 'top' && !it.rt && !it.rk) return false;
     if (gTarget) {
-      const arr = String(it.g || '').toLowerCase().split(',').map(x => x.trim());
+      const arr = String(it.g || '').toLowerCase().split(/[,;/|]+/).map(x => x.replace(/^[.\s]+|[.\s]+$/g, '')).filter(Boolean);
       if (!arr.includes(gTarget)) return false;
     }
     return true;
   });
+
+  if (gTarget && !list.length) {
+    list = CATALOG.filter(it => {
+      if (tpTarget === 'movie' && it.tp !== 'movie') return false;
+      if (tpTarget === 'series' && it.tp !== 'series') return false;
+      return String(it.g || '').toLowerCase().includes(gTarget);
+    });
+  }
 
   const rNum = x => Math.max(parseFloat(x.rk || 0) || 0, parseFloat(x.rt || 0) || 0);
   list.sort((browseState.sort === 'top' || browseState.tab === 'top')
@@ -854,7 +911,12 @@ function paintBrowseGrid() {
     more.style.display = 'none';
   }
 }
-function loadMoreBrowse() { hap('selectionChanged'); browseState.shown += 30; paintBrowseGrid(); }
+function loadMoreBrowse() {
+  hap('selectionChanged');
+  if (browseState.serverMode) { fetchBrowseServer(true); return; }
+  browseState.shown += 30;
+  paintBrowseGrid();
+}
 
 $('homeCats').onclick = ev => {
   const b = ev.target.closest('.h-cat'); if (!b || b.id === 'catGenresBtn') return;
@@ -882,7 +944,7 @@ async function openHome(keepScroll, forceReload) {
   if (!keepScroll) window.scrollTo(0, 0);
   updateNavButtons();
 
-  try { const av = localStorage.getItem('lx_bot_avatar'); if (av) applyBotAvatar(av); } catch (e) {}
+  try { const av = localStorage.getItem('lx_bot_avatar_v2'); if (av) applyBotAvatar(av); } catch (e) {}
   if (!CATALOG.length) loadLocalCatalogFromStorage();
 
   if (homeData && !forceReload) {
@@ -911,15 +973,15 @@ async function openHome(keepScroll, forceReload) {
     if (!d || !d.ok) throw new Error(d?.error || 'Неизвестный ответ сервера');
 
     if (d.botAvatar) applyBotAvatar(d.botAvatar);
-    else if (!localStorage.getItem('lx_bot_avatar')) {
-      fetch(`${API_URL}?action=bot_avatar`).then(r => r.json()).then(a => { if (a?.ok && a.avatar) applyBotAvatar(a.avatar); }).catch(()=>{});
+    else if (!localStorage.getItem('lx_bot_avatar_v2')) {
+      fetch(`${API_URL}?action=bot_avatar&_t=${Date.now()}`).then(r => r.json()).then(a => { if (a?.ok && a.avatar) applyBotAvatar(a.avatar); }).catch(()=>{});
     }
 
-    if (Array.isArray(d.catalog)) {
+    if (Array.isArray(d.catalog) && d.catalog.length) {
       setCatalogData(d.catalog, d.catVersion, false);
       delete d.catalog;
-    } else if (d.catVersion && d.catVersion !== CATALOG_VER) {
-      fetch(`${API_URL}?action=catalog&_t=${Date.now()}`).then(r => r.json()).then(c => { if (c?.ok) setCatalogData(c.items, c.version, false); }).catch(()=>{});
+    } else if (!CATALOG.length || (d.catVersion && d.catVersion !== CATALOG_VER)) {
+      ensureCatalogLoaded();
     }
 
     homeData = d;
