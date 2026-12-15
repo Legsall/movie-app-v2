@@ -115,7 +115,7 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 .empty{grid-column:1/-1;text-align:center;color:var(--hint);padding:30px 10px;font-size:14px}
 .hint-cur{font-size:12px;color:var(--hint);text-align:center;margin-bottom:12px}
 
-/* 🔍 ОКНО ПОИСКА (СТИЛЬ КАК НА СКРИНШОТЕ) */
+/* 🔍 ОКНО ПОИСКА */
 #searchModal{position:fixed;inset:0;z-index:180;background:rgba(11,10,18,.95);backdrop-filter:blur(22px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .22s}
 #searchModal.open{opacity:1;pointer-events:auto}
 .s-head{padding:calc(12px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line);max-width:640px;width:100%;margin:0 auto}
@@ -250,7 +250,7 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
     </div>
   </div>
   <div class="s-body" id="searchResults">
-    <div class="s-status">Введите название фильма или сериала.<br><small>Ищет сразу по вашей базе и в TMDB</small></div>
+    <div class="s-status">Введите название фильма или сериала.</div>
   </div>
 </div>
 
@@ -259,19 +259,19 @@ const tg = window.Telegram.WebApp; tg.expand();
 try { tg.setHeaderColor('#0b0a12'); tg.setBackgroundColor('#0b0a12'); } catch(e){}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const q = new URLSearchParams(location.search);
+const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
 const rowIndex = q.get('rowIndex');
 const type = q.get('type') || 'movie';
 const API_URL = q.get('api') || "https://script.google.com/macros/s/AKfycbwVAtsvgEXxbXaWjYLokF4nFUYWC1kHkwa5PbGMJ20hQgQ-C9IAJiVN7FmfIuADfFWN/exec";
 const botUsername = q.get('bot') || "katxlog_bot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
 const TMDB_KEY = "ca153f9966020e101edec817d9a01699";
-const ISO_RU = {US:"США",GB:"Великобритания",RU:"Россия",FR:"Франция",DE:"Германия",IT:"Италия",ES:"Испания",CA:"Канада",AU:"Австралия",JP:"Япония",KR:"Южная Корея",CN:"Китай",IN:"Индия",BR:"Бразилия",MX:"Мексика",TR:"Турция",UA:"Украина",BY:"Беларусь",KZ:"Казахстан",PL:"Польша",SE:"Швеция",NO:"Норвегия",DK:"Дания",FI:"Финляндия",NL:"Нидерланды",BE:"Бельгия",CH:"Швейцария",AT:"Австрия",IE:"Ирландия",NZ:"Новая Зеландия"};
+const ISO_RU = {US:"США",GB:"Великобритания",RU:"Россия",FR:"Франция",DE:"Германия",IT:"Италия",ES:"Испания",CA:"Канада",AU:"Австралия",JP:"Япония",KR:"Южная Корея",CN:"Китай",IN:"Индия",BR:"Бразилия",MX:"Мексика",TR:"Турция",UA:"Украина",BY:"Беларусь",KZ:"Казахстан",PL:"Польша",SE:"Швеция",NO:"Норвегия",DK:"Дания",FI:"Финдия",NL:"Нидерланды",BE:"Бельгия",CH:"Швейцария",AT:"Австрия",IE:"Ирландия",NZ:"Новая Зеландия"};
 
 let isInWatchlist = false, isMuted = false, currentTmdb = null, progressData = null;
 let episodesList = [], seasonsData = [], frames = [], frameIdx = 0, sheetOpen = false, sheetView = 'seasons', lbOpen = false, searchOpen = false;
 let tableTMDB = "", tableKP = "";
-let localCatalog = null, catalogLoading = null, searchFilter = 'all', lastSearchItems = [], searchTimer = null, searchSeq = 0;
+let searchFilter = 'all', lastSearchItems = [], searchTimer = null, searchSeq = 0;
 
 const hap = (k,v) => { try { tg.HapticFeedback?.[k](v); } catch(e){} };
 
@@ -485,16 +485,28 @@ function playEpisode(absoluteIdx) {
 }
 
 // ============================================================
-// ============================================================
 // 🔍 ПОИСК (ТОЛЬКО ПО ВВЕДЁННОМУ ЗАПРОСУ: БАЗА + TMDB API)
 // ============================================================
 let catalogError = "";
 
-function normSearch(s) {
-  return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-}
 function normCompact(s) {
   return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/й/g, 'и').replace(/[^a-zа-я0-9]/g, '');
+}
+function titleVariantsCompact(s) {
+  const raw = String(s || '');
+  const noBr = raw.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ');
+  const parts = [raw, noBr].concat(raw.split(/[\/|]+/)).concat(noBr.split(/[\/|]+/));
+  return [...new Set(parts.map(normCompact).filter(Boolean))];
+}
+function isLocalDup(localHits, title, orig, year) {
+  const tNorms = [normCompact(title), normCompact(orig)].filter(Boolean);
+  const ty = parseInt(year, 10);
+  return localHits.find(x => {
+    const vars = titleVariantsCompact(x.title);
+    if (!tNorms.some(n => vars.includes(n))) return false;
+    const xy = parseInt(x.year, 10);
+    return !xy || !ty || Math.abs(xy - ty) <= 1;
+  }) || null;
 }
 
 function openSearch() {
@@ -516,7 +528,7 @@ function clearSearchInput() {
   $('searchClear').style.display = 'none';
   lastSearchItems = [];
   catalogError = "";
-  $('searchResults').innerHTML = '<div class="s-status">Введите название фильма или сериала.<br><small>Ищет сразу по вашей базе и в TMDB</small></div>';
+  $('searchResults').innerHTML = '<div class="s-status">Введите название фильма или сериала.</div>';
   $('searchInput').focus();
 }
 
@@ -550,24 +562,24 @@ async function runUnifiedSearch(queryStr) {
 
   const cleanForTmdb = queryStr.replace(/\b(19|20)\d{2}\b/, '').trim() || queryStr;
 
+  const mapLocalItem = it => ({
+    inBase: true,
+    rowIndex: it.r,
+    tp: it.tp,
+    title: it.t,
+    origTitle: '',
+    year: it.y || '',
+    country: it.c || '',
+    poster: it.p || '',
+    rk: it.rk || '',
+    rt: it.rt || '',
+    sInfo: it.s || ''
+  });
+
   const localPromise = fetch(`${API_URL}?action=search&q=${encodeURIComponent(queryStr)}&_t=${Date.now()}`)
     .then(r => r.json())
     .then(d => {
-      if (d && d.ok && Array.isArray(d.items)) {
-        return d.items.map(it => ({
-          inBase: true,
-          rowIndex: it.r,
-          tp: it.tp,
-          title: it.t,
-          origTitle: '',
-          year: it.y || '',
-          country: it.c || '',
-          poster: it.p || '',
-          rk: it.rk || '',
-          rt: it.rt || '',
-          sInfo: it.s || ''
-        }));
-      }
+      if (d && d.ok && Array.isArray(d.items)) return d.items.map(mapLocalItem);
       catalogError = (d && d.error) ? d.error : "Ошибка ответа сервера";
       return [];
     })
@@ -580,14 +592,14 @@ async function runUnifiedSearch(queryStr) {
     .then(r => r.json())
     .catch(() => ({ results: [] }));
 
-  const [localHits, tmdbRes] = await Promise.all([localPromise, tmdbPromise]);
+  let [localHits, tmdbRes] = await Promise.all([localPromise, tmdbPromise]);
   if (seq !== searchSeq) return;
 
-  const existingKeys = new Set(localHits.map(x => normCompact(x.title) + '_' + (x.year || '')));
   const ym = queryStr.match(/\b(19|20)\d{2}\b/);
   const filterY = ym ? ym[0] : '';
-  const tmdbHits = [];
 
+  const tmdbRaw = [];
+  const needAltCheck = [];
   for (const r of (tmdbRes.results || [])) {
     if (r.media_type !== 'movie' && r.media_type !== 'tv') continue;
     const t = r.title || r.name || '';
@@ -595,29 +607,48 @@ async function runUnifiedSearch(queryStr) {
     const y = (r.release_date || r.first_air_date || '').substring(0, 4);
     if (filterY && y && Math.abs(parseInt(y, 10) - parseInt(filterY, 10)) > 1) continue;
 
-    const k1 = normCompact(t) + '_' + y;
-    const k2 = normCompact(orig) + '_' + y;
-    if (existingKeys.has(k1) || (orig && existingKeys.has(k2))) {
-      const ex = localHits.find(x => (normCompact(x.title) + '_' + (x.year || '')) === k1 || (normCompact(x.title) + '_' + (x.year || '')) === k2);
-      if (ex && !ex.origTitle && orig && orig !== ex.title) ex.origTitle = orig;
+    const dup = isLocalDup(localHits, t, orig, y);
+    if (dup) {
+      if (!dup.origTitle && orig && orig !== dup.title) dup.origTitle = orig;
       continue;
     }
+    const kind = r.media_type === 'movie' ? 'm' : 't';
+    tmdbRaw.push({ r, t, orig, y, kind });
+    if (needAltCheck.length < 10) needAltCheck.push({ id: r.id, kind, title: t, orig, year: y });
+  }
 
-    // Проверка без года на случай разницы +-1 год с базой
-    const dupNoYear = localHits.some(x => {
-      const sameTitle = normCompact(x.title) === normCompact(t) || (orig && normCompact(x.title) === normCompact(orig));
-      if (!sameTitle) return false;
-      const xy = parseInt(x.year, 10), ty = parseInt(y, 10);
-      return !xy || !ty || Math.abs(xy - ty) <= 1;
-    });
-    if (dupNoYear) continue;
+  // Если в базе тайтл записан на оригинальном языке / под другим именем — допроверяем через match_tmdb
+  if (needAltCheck.length && !catalogError) {
+    try {
+      const mRes = await fetch(`${API_URL}?action=match_tmdb&items=${encodeURIComponent(JSON.stringify(needAltCheck))}&_t=${Date.now()}`).then(r => r.json());
+      if (seq !== searchSeq) return;
+      if (mRes && mRes.ok && Array.isArray(mRes.items)) {
+        for (const it of mRes.items) {
+          if (!localHits.some(x => x.tp === it.tp && x.rowIndex === it.r)) {
+            localHits.push(mapLocalItem(it));
+          }
+        }
+      }
+    } catch (e) {}
+  }
 
-    existingKeys.add(k1);
+  const tmdbHits = [];
+  const seenTmdb = new Set();
+  for (const { r, t, orig, y, kind } of tmdbRaw) {
+    const dup = isLocalDup(localHits, t, orig, y);
+    if (dup) {
+      if (!dup.origTitle && orig && orig !== dup.title) dup.origTitle = orig;
+      continue;
+    }
+    const k = normCompact(t) + '_' + y;
+    if (seenTmdb.has(k)) continue;
+    seenTmdb.add(k);
+
     tmdbHits.push({
       inBase: false,
       tmdbId: r.id,
-      kind: r.media_type === 'movie' ? 'm' : 't',
-      tp: r.media_type === 'movie' ? 'movie' : 'series',
+      kind,
+      tp: kind === 'm' ? 'movie' : 'series',
       title: t,
       origTitle: orig !== t ? orig : '',
       year: y,
@@ -905,6 +936,20 @@ async function loadTmdbCard(id, kind, title, year) {
   try {
     let data = null;
     try { data = await fetchTmdbDirect(id, kind); } catch (e1) { console.warn("TMDB direct:", e1); }
+
+    // Всегда проверяем наличие в нашей базе (даже если fetchTmdbDirect сработал напрямую)
+    try {
+      const chkTitle = (data && data.title) || title;
+      const chkOrig = (data && data.originalTitle) || '';
+      const chkYear = (data && data.year) || year || '';
+      const chk = await fetch(`${API_URL}?action=check_local&kind=${encodeURIComponent(kind)}&title=${encodeURIComponent(chkTitle)}&original=${encodeURIComponent(chkOrig)}&year=${encodeURIComponent(chkYear)}&_t=${Date.now()}`).then(r => r.json());
+      if (chk && chk.ok && chk.inBase) {
+        const uidPart = (userId && userId !== "0") ? `&uid=${encodeURIComponent(userId)}` : '';
+        location.search = `?rowIndex=${chk.rowIndex}&type=${chk.type}&bot=${encodeURIComponent(botUsername)}&api=${encodeURIComponent(API_URL)}${uidPart}`;
+        return;
+      }
+    } catch (eChk) { console.warn("check_local:", eChk); }
+
     if (!data) {
       data = JSON.parse(await (await fetch(`${API_URL}?action=tmdb_by_id&id=${encodeURIComponent(id)}&kind=${kind}&_t=${Date.now()}`)).text());
     }
