@@ -262,7 +262,7 @@ const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'
 const q = new URLSearchParams(location.search);
 const rowIndex = q.get('rowIndex');
 const type = q.get('type') || 'movie';
-const API_URL = q.get('api') || "https://script.google.com/macros/s/AKfycbznYiEClrr5hBugCfF4TEGE5upb_uQJaxIbItsQklybzJ3B1ElAaxgC3mQ7dW1VbD28qA/exec";
+const API_URL = q.get('api') || "https://script.google.com/macros/s/AKfycbwVAtsvgEXxbXaWjYLokF4nFUYWC1kHkwa5PbGMJ20hQgQ-C9IAJiVN7FmfIuADfFWN/exec";
 const botUsername = q.get('bot') || "katxlog_bot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
 const TMDB_KEY = "ca153f9966020e101edec817d9a01699";
