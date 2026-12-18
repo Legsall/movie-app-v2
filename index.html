@@ -466,7 +466,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
 let rowIndex = q.get('rowIndex'), type = q.get('type') || 'movie';
-const API_URL = "https://script.google.com/macros/s/AKfycbxc6Hy2urGp13ORiX6csfao6qz3LZR1B_YmRwSHj9PBKaPc2gxQ6JDfcHEkZqucu_Mg/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzqkRJECToPpKGvKSAb3Kpa-ru4ENE7KvJNjn3LIdv5qoxjnvOa2_6FYa-kjFUBlJcW/exec";
 const botUsername = q.get('bot') || "katxlog_bot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
 const TMDB_KEY = "ca153f9966020e101edec817d9a01699";
