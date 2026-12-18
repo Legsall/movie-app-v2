@@ -469,7 +469,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
 let rowIndex = q.get('rowIndex'), type = normType(q.get('type') || 'movie');
-const API_URL = "https://script.google.com/macros/s/AKfycbzEV4uXHZgDHzkDwLU99HZJl3gW1owkv9WsAksk_bjddEGu_asuwfaQB-_1dyOcPiL8/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbwxIsixjVM-LHhrCQy6r3iTnmiLxlYvkh7IKv2pDUJtRmarbqH5BvLxZgAYcERUyU7Q/exec";
 // Имя НОВОГО бота (без @). Параметр ?bot= намеренно игнорируем, он мог прийти из старого кэша.
 const botUsername = "TomixMediaBot"; // ← впишите точный username нового бота
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
