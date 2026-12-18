@@ -469,11 +469,12 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
 let rowIndex = q.get('rowIndex'), type = normType(q.get('type') || 'movie');
-const API_URL = "https://script.google.com/macros/s/AKfycbzpOZibhIlQCZ4auaRGSc2Kztl2wR15SOBpzfxdOb5FFT3-PL3d9sd1_WKp8pL7563o/exec";
-const botUsername = q.get('bot') || "TomixMediaBot";
+const API_URL = "https://script.google.com/macros/s/AKfycbzEV4uXHZgDHzkDwLU99HZJl3gW1owkv9WsAksk_bjddEGu_asuwfaQB-_1dyOcPiL8/exec";
+// Имя НОВОГО бота (без @). Параметр ?bot= намеренно игнорируем, он мог прийти из старого кэша.
+const botUsername = "TomixMediaBot"; // ← впишите точный username нового бота
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
 const TMDB_KEY = "ca153f9966020e101edec817d9a01699";
-const ISO_RU = {US:"США",GB:"Великобритания",RU:"Россия",FR:"Франция",DE:"Германия",IT:"Италия",ES:"Испания",CA:"Канада",AU:"Австралия",JP:"Япония",KR:"Южная Корея",CN:"Китай",IN:"Индия",BR:"Бразилия",MX:"Мексика",TR:"Турция",UA:"Украина",BY:"Беларусь",KZ:"Казахстан",PL:"Польша",SE:"Швеция",NO:"Норвегия",DK:"Дания",FI:"Финдия",NL:"Нидерланды",BE:"Бельгия",CH:"Швейцария",AT:"Австрия",IE:"Ирландия",NZ:"Новая Зеландия"};
+const ISO_RU = {US:"США",GB:"Великобритания",RU:"Россия",FR:"Франция",DE:"Германия",IT:"Италия",ES:"Испания",CA:"Канада",AU:"Австралия",JP:"Япония",KR:"Южная Корея",CN:"Китай",IN:"Индия",BR:"Бразилия",MX:"Мексика",TR:"Турция",UA:"Украина",BY:"Беларусь",KZ:"Казахстан",PL:"Польша",SE:"Швеция",NO:"Норвегия",DK:"Дания",FI:"Финляндия",NL:"Нидерланды",BE:"Бельгия",CH:"Швейцария",AT:"Австрия",IE:"Ирландия",NZ:"Новая Зеландия"};
 const GENRE_META = {
   "Драма":          { i:"💔", c1:"rgba(255,93,115,.26)",  c2:"rgba(160,40,90,.12)",   a:"#ff5d73" },
   "Боевик":         { i:"💥", c1:"rgba(255,140,66,.28)",  c2:"rgba(220,50,50,.12)",   a:"#ff8c42" },
@@ -1355,23 +1356,7 @@ function resetCardUI() {
   updateNavButtons();
   loadBasic();
 }
-  
-async function loadBasic() {
-  type = normType(type);
-  if (!rowIndex) { openHome(false, false); return; }
-  resetCardUI();
-  const pre = CATALOG_MAP.get(type + '_' + rowIndex);
-  if (pre) {
-    document.title = pre.t; setPoster(pre.p); $('title').textContent = pre.t;
-    tableTMDB = pre.rt; tableKP = pre.rk; setRings(pre.rt, pre.rk);
-    baseChipsHtml = chip(type === 'movie' ? '🍿 Фильм' : '📺 Сериал') + (pre.y ? chip('📅 ' + pre.y) : '');
-    $('chips').innerHTML = baseChipsHtml;
-    $('country').textContent = pre.c || '—'; $('genres').textContent = pre.g || '—';
-    show();
-  }
-  updateNavButtons();
-  loadBasic();
-}
+
 
 function applyBasicData(data) {
   document.title = data.title;
