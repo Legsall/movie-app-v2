@@ -463,9 +463,12 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 const tg = window.Telegram.WebApp; tg.expand();
 try { tg.setHeaderColor('#0b0a12'); tg.setBackgroundColor('#0b0a12'); } catch(e){}
 const $ = id => document.getElementById(id);
+  function normType(tp) {
+  return (tp === 'm' || tp === 'movie') ? 'movie' : 'series';
+}
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
-let rowIndex = q.get('rowIndex'), type = q.get('type') || 'movie';
+let rowIndex = q.get('rowIndex'), type = normType(q.get('type') || 'movie');
 const API_URL = "https://script.google.com/macros/s/AKfycbzpOZibhIlQCZ4auaRGSc2Kztl2wR15SOBpzfxdOb5FFT3-PL3d9sd1_WKp8pL7563o/exec";
 const botUsername = q.get('bot') || "TomixMediaBot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
@@ -651,12 +654,13 @@ function show() {
 
 // ================= ГЛАВНАЯ И ЖАНРЫ =================
 function cardTileHtml(it, rank) {
+  const tp = normType(it.tp);
   const rat = Math.max(parseFloat(it.rk || 0) || 0, parseFloat(it.rt || 0) || 0);
   const rankBadge = rank ? `<div class="mcard-rank ${rank <= 3 ? 'r' + rank : ''}">${rank}</div>` : '';
   const ratBadge = rat > 0 ? `<div class="mcard-rat">★ ${rat.toFixed(1)}</div>` : '';
-  const tagBadge = it.s ? `<div class="mcard-tag">${esc(it.s)}</div>` : (it.tp === 'movie' ? `<div class="mcard-tag">🍿</div>` : '');
+  const tagBadge = it.s ? `<div class="mcard-tag">${esc(it.s)}</div>` : (tp === 'movie' ? `<div class="mcard-tag">🍿</div>` : '');
   const poster = thumbUrl(it.p, 'w342');
-  return `<div class="mcard" data-r="${it.r}" data-tp="${it.tp}"><div class="mcard-img-wrap"><img src="${esc(poster)}" alt="" loading="lazy" decoding="async" draggable="false">${ratBadge}${rankBadge}${tagBadge}</div><div class="mcard-t">${esc(it.t)}</div><div class="mcard-y">${esc(it.y || (it.tp === 'movie' ? 'Фильм' : 'Сериал'))}</div></div>`;
+  return `<div class="mcard" data-r="${it.r}" data-tp="${tp}"><div class="mcard-img-wrap"><img src="${esc(poster)}" alt="" loading="lazy" decoding="async" draggable="false">${ratBadge}${rankBadge}${tagBadge}</div><div class="mcard-t">${esc(it.t)}</div><div class="mcard-y">${esc(it.y || (tp === 'movie' ? 'Фильм' : 'Сериал'))}</div></div>`;
 }
 function railHtml(id, title, items, browseTab, numbered) {
   if (!items || !items.length) return '';
@@ -718,10 +722,11 @@ function renderHero(hero) {
   if (!heroItems.length) { sec.style.display = 'none'; return; }
   sec.style.display = 'block';
   track.innerHTML = heroItems.map((it, idx) => {
-    const poster = it.p || 'https://via.placeholder.com/200x300?text=No+Poster';
-    const meta = [it.tp === 'movie' ? '🍿 Фильм' : '📺 Сериал', it.y, it.g].filter(Boolean).join(' • ');
-    return `<div class="hero-slide" data-r="${it.r}" data-tp="${it.tp}" data-idx="${idx}"><div class="hero-bg" style="background-image:url('${esc(poster)}')"></div><div class="hero-grad"></div><div class="hero-body"><div class="hero-info"><div class="hero-badges"><span class="hb hot">✨ В фокусе</span>${it.rk ? `<span class="hb kp">КП ${esc(it.rk)}</span>` : ''}${it.rt ? `<span class="hb tm">IMDb ${esc(it.rt)}</span>` : ''}</div><div class="hero-title">${esc(it.t)}</div><div class="hero-meta">${esc(meta)}</div>${it.d ? `<div class="hero-desc">${esc(it.d)}…</div>` : ''}<div class="hero-btns"><span class="hero-cta">▶ Подробнее</span>${it.s ? `<span class="hero-sub">📺 ${esc(it.s)}</span>` : ''}</div></div><img class="hero-poster" src="${esc(poster)}" alt="" draggable="false"></div></div>`;
-  }).join('');
+  const tp = normType(it.tp);
+  const poster = it.p || 'https://via.placeholder.com/200x300?text=No+Poster';
+  const meta = [tp === 'movie' ? '🍿 Фильм' : '📺 Сериал', it.y, it.g].filter(Boolean).join(' • ');
+  return `<div class="hero-slide" data-r="${it.r}" data-tp="${tp}" data-idx="${idx}">...`;
+}).join('');
   dots.innerHTML = heroItems.map((_, i) => `<div class="hero-dot${i === 0 ? ' on' : ''}" data-i="${i}"></div>`).join('');
   track.onscroll = () => {
     const idx = Math.round(track.scrollLeft / (track.clientWidth || 1));
@@ -1001,7 +1006,7 @@ async function openHome(keepScroll, forceReload) {
 function openFromHome(rIdx, tp) {
   hap('impactOccurred', 'medium');
   navStack.push({ kind: 'home' }); updateNavButtons();
-  openLocalCard(rIdx, tp);
+  openLocalCard(rIdx, normType(tp));
 }
 function goHomeFromCard() { hap('selectionChanged'); navStack = []; openHome(false, false); }
 
@@ -1196,7 +1201,7 @@ async function runUnifiedSearch(queryStr) {
     $('searchResults').innerHTML = '<div class="s-status">🔍 Ищу…</div>';
   }
 
-  const localPromise = CATALOG.length ? Promise.resolve(localHits) : fetch(`${API_URL}?action=search&q=${encodeURIComponent(queryStr)}&_t=${Date.now()}`).then(r => r.json()).then(d => (d?.ok && Array.isArray(d.items)) ? d.items.map(it => ({ inBase: true, rowIndex: it.r, tp: it.tp, title: it.t, origTitle: '', year: it.y || '', country: it.c || '', poster: it.p || '', rk: it.rk || '', rt: it.rt || '', sInfo: it.s || '' })) : []).catch(() => []);
+  const localPromise = CATALOG.length ? Promise.resolve(localHits) : fetch(`${API_URL}?action=search&q=${encodeURIComponent(queryStr)}&_t=${Date.now()}`).then(r => r.json()).then(d => (d?.ok && Array.isArray(d.items)) ? d.items.map(it => ({ inBase: true, rowIndex: it.r, tp: normType(it.tp), title: it.t, origTitle: '', year: it.y || '', country: it.c || '', poster: it.p || '', rk: it.rk || '', rt: it.rt || '', sInfo: it.s || '' })) : []).catch(() => []);
   const tmdbPromise = fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_KEY}&language=ru-RU&query=${encodeURIComponent(cleanForTmdb)}`).then(r => r.json()).catch(() => ({ results: [] }));
 
   const [loc, tmdbRes] = await Promise.all([localPromise, tmdbPromise]);
@@ -1254,7 +1259,7 @@ function renderSearchResults(items, queryStr, stillLoadingTmdb) {
     hap('impactOccurred', 'medium');
     navStack.push({ kind: 'search' }); updateNavButtons();
     searchOpen = false; $('searchModal').classList.remove('open');
-    if (item.inBase) openLocalCard(item.rowIndex, item.tp);
+    if (item.inBase) openLocalCard(item.rowIndex, normType(item.tp));
     else loadTmdbCard(item.tmdbId, item.kind, item.title, item.year || '');
   };
 }
@@ -1274,7 +1279,7 @@ function resetCardUI() {
 }
 
 function openLocalCard(rIdx, tp) {
-  rowIndex = String(rIdx); type = tp || 'movie'; currentCard = { kind: 'local', rowIndex, type };
+  rowIndex = String(rIdx); type = normType(tp); currentCard = { kind: 'local', rowIndex, type };
   resetCardUI();
   const pre = CATALOG_MAP.get(type + '_' + rowIndex);
   if (pre) {
@@ -1350,6 +1355,7 @@ function applyExtendedData(d) {
 }
 
 async function loadBasic() {
+  type = normType(type);
   if (!rowIndex) { openHome(false, false); return; }
   const seq = ++loadSeq, cacheKey = type + '_' + rowIndex;
   currentCard = { kind: 'local', rowIndex: String(rowIndex), type };
