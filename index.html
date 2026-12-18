@@ -1055,7 +1055,8 @@ async function openHome(keepScroll, forceReload) {
 
 function openFromHome(rIdx, tp) {
   hap('impactOccurred', 'medium');
-  navStack.push({ kind: 'home' }); updateNavButtons();
+  navStack.push({ kind: 'home' });
+  updateNavButtons();
   openLocalCard(rIdx, normType(tp));
 }
 function goHomeFromCard() { hap('selectionChanged'); navStack = []; openHome(false, false); }
