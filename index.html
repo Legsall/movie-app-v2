@@ -469,7 +469,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
 let rowIndex = q.get('rowIndex'), type = normType(q.get('type') || 'movie');
-const API_URL = "https://script.google.com/macros/s/AKfycbw50NyBN_65Pe3D_sZuaCsdnTPyi5xszPOY4cvIxFDyjy0saccTq4IJqElkwyOyldYW/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbxsXKXuapi-gHjwuyrU6mGWMnzs_mLIAuO-QtDC8PI0V1M-9rfcgtv8UJeTCpdnjbgN/exec";
 // Имя НОВОГО бота (без @). Параметр ?bot= намеренно игнорируем, он мог прийти из старого кэша.
 const botUsername = "TomixMediaBot"; // ← впишите точный username нового бота
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
@@ -726,6 +726,7 @@ function renderHero(hero) {
   track.innerHTML = heroItems.map((it, idx) => {
     const tp = normType(it.tp || it.type);
     const row = it.r != null ? it.r : (it.rowIndex || 0);
+    const isOut = !row || it.inBase === false;
     const title = it.t || it.title || '';
     const year = it.y || it.year || '';
     const genres = it.g || it.genres || '';
@@ -745,7 +746,7 @@ function renderHero(hero) {
       <div class="hero-body">
         <div class="hero-info">
           <div class="hero-badges">
-            <span class="hb hot">✨ В фокусе</span>
+            <span class="hb hot">${isOut ? '🌐 Новинка TMDB' : '✨ В фокусе'}</span>
             ${rk ? `<span class="hb kp">КП ${esc(rk)}</span>` : ''}
             ${rt ? `<span class="hb tm">IMDb ${esc(rt)}</span>` : ''}
           </div>
@@ -753,7 +754,7 @@ function renderHero(hero) {
           <div class="hero-meta">${esc(meta)}</div>
           ${desc ? `<div class="hero-desc">${esc(desc)}…</div>` : ''}
           <div class="hero-btns">
-            <span class="hero-cta">▶ Подробнее</span>
+            <span class="hero-cta">${isOut ? '📩 Заявка / О фильме' : '▶ Подробнее'}</span>
             ${sInfo ? `<span class="hero-sub">📺 ${esc(sInfo)}</span>` : ''}
           </div>
         </div>
@@ -780,7 +781,21 @@ function renderHero(hero) {
 
   track.onclick = ev => {
     const sl = ev.target.closest('.hero-slide');
-    if (sl) openFromHome(+sl.dataset.r, normType(sl.dataset.tp));
+    if (!sl) return;
+    const item = heroItems[+sl.dataset.idx];
+    if (item && item.tmdbId && (!item.r || item.inBase === false)) {
+      hap('impactOccurred', 'medium');
+      navStack.push({ kind: 'home' });
+      updateNavButtons();
+      loadTmdbCard(
+        item.tmdbId,
+        item.kind || (normType(item.tp) === 'movie' ? 'm' : 't'),
+        item.t || item.title || '',
+        item.y || item.year || ''
+      );
+    } else {
+      openFromHome(+sl.dataset.r, normType(sl.dataset.tp));
+    }
   };
 
   const firstBg = heroItems[0]?.p || heroItems[0]?.poster;
@@ -1011,7 +1026,7 @@ async function openHome(keepScroll, forceReload) {
   let hasCachedHome = false;
   if (!forceReload) {
     try {
-      const rawH = localStorage.getItem('tomix_home_v2_' + userId);
+      const rawH = localStorage.getItem('tomix_home_v3_' + userId);
       if (rawH) {
         const parsedH = JSON.parse(rawH);
         if (parsedH && parsedH.ok) { homeData = parsedH; renderHomeView(parsedH); hasCachedHome = true; }
@@ -1041,7 +1056,7 @@ async function openHome(keepScroll, forceReload) {
     }
 
     homeData = d;
-    try { localStorage.setItem('tomix_home_v2_' + userId, JSON.stringify(d)); } catch (e) {}
+    try { localStorage.setItem('tomix_home_v3_' + userId, JSON.stringify(d)); } catch (e) {}
     if (homeActive) {
       renderHomeView(d);
       if (browseState.mode !== 'home' && browseState.mode !== 'watch') renderBrowseFast();
