@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>L.X Log — Каталог</title>
+<title>TOMIX — Каталог</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -294,8 +294,8 @@ h3{font:800 16px Unbounded,sans-serif;margin:24px 0 12px}
 <div id="homeView">
   <div class="h-top">
     <div class="h-brand">
-      <div class="h-logo" id="botLogo"><img id="botLogoImg" alt="Bot"><span id="botLogoFallback">LX</span></div>
-      <div class="h-brand-txt"><b>L.X Log</b><small id="homeStats">Загружаем каталог…</small></div>
+      <div class="h-logo" id="botLogo"><img id="botLogoImg" alt="Bot"><span id="botLogoFallback">TMX</span></div>
+      <div class="h-brand-txt"><b>TOMIX</b><small id="homeStats">Загружаем каталог…</small></div>
     </div>
     <div class="h-top-acts">
       <button class="h-icon-btn rnd" onclick="openRandom()">🎲 <span>Повезёт</span></button>
@@ -466,8 +466,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const q = new URLSearchParams(location.search.replace(/\?/g, '&').replace(/^&/, '?'));
 let rowIndex = q.get('rowIndex'), type = q.get('type') || 'movie';
-const API_URL = "https://script.google.com/macros/s/AKfycbzqkRJECToPpKGvKSAb3Kpa-ru4ENE7KvJNjn3LIdv5qoxjnvOa2_6FYa-kjFUBlJcW/exec";
-const botUsername = q.get('bot') || "katxlog_bot";
+const API_URL = "https://script.google.com/macros/s/AKfycbzpOZibhIlQCZ4auaRGSc2Kztl2wR15SOBpzfxdOb5FFT3-PL3d9sd1_WKp8pL7563o/exec";
+const botUsername = q.get('bot') || "TomixMediaBot";
 const userId = tg.initDataUnsafe?.user?.id || q.get('uid') || "0";
 const TMDB_KEY = "ca153f9966020e101edec817d9a01699";
 const ISO_RU = {US:"США",GB:"Великобритания",RU:"Россия",FR:"Франция",DE:"Германия",IT:"Италия",ES:"Испания",CA:"Канада",AU:"Австралия",JP:"Япония",KR:"Южная Корея",CN:"Китай",IN:"Индия",BR:"Бразилия",MX:"Мексика",TR:"Турция",UA:"Украина",BY:"Беларусь",KZ:"Казахстан",PL:"Польша",SE:"Швеция",NO:"Норвегия",DK:"Дания",FI:"Финдия",NL:"Нидерланды",BE:"Бельгия",CH:"Швейцария",AT:"Австрия",IE:"Ирландия",NZ:"Новая Зеландия"};
@@ -517,12 +517,12 @@ function applyBotAvatar(url) {
   img.onload = () => {
     img.style.display = 'block';
     fb.style.display = 'none';
-    try { localStorage.setItem('lx_bot_avatar_v2', url); } catch (e) {}
+    try { localStorage.setItem('tomix_bot_avatar_v2', url); } catch (e) {}
   };
   img.onerror = () => {
     img.style.display = 'none';
     fb.style.display = 'grid';
-    try { localStorage.removeItem('lx_bot_avatar_v2'); } catch (e) {}
+    try { localStorage.removeItem('tomix_bot_avatar_v2'); } catch (e) {}
   };
   img.src = url;
 }
@@ -538,13 +538,13 @@ function setCatalogData(rawItems, ver, skipSave) {
   for (const it of CATALOG) CATALOG_MAP.set(it.tp + '_' + it.r, it);
   CATALOG_VER = ver || String(Date.now());
   if (!skipSave) {
-    try { localStorage.setItem('lx_cat_v2', JSON.stringify({ ver: CATALOG_VER, ts: Date.now(), items: rawItems })); } catch (e) {}
+    try { localStorage.setItem('tomix_cat_v2', JSON.stringify({ ver: CATALOG_VER, ts: Date.now(), items: rawItems })); } catch (e) {}
   }
 }
 
 function loadLocalCatalogFromStorage() {
   try {
-    const raw = localStorage.getItem('lx_cat_v2');
+    const raw = localStorage.getItem('tomix_cat_v2');
     if (!raw) return false;
     const p = JSON.parse(raw);
     if (p && Array.isArray(p.items) && p.items.length) { setCatalogData(p.items, p.ver, true); return true; }
@@ -944,7 +944,7 @@ async function openHome(keepScroll, forceReload) {
   if (!keepScroll) window.scrollTo(0, 0);
   updateNavButtons();
 
-  try { const av = localStorage.getItem('lx_bot_avatar_v2'); if (av) applyBotAvatar(av); } catch (e) {}
+  try { const av = localStorage.getItem('tomix_bot_avatar_v2'); if (av) applyBotAvatar(av); } catch (e) {}
   if (!CATALOG.length) loadLocalCatalogFromStorage();
 
   if (homeData && !forceReload) {
@@ -955,7 +955,7 @@ async function openHome(keepScroll, forceReload) {
   let hasCachedHome = false;
   if (!forceReload) {
     try {
-      const rawH = localStorage.getItem('lx_home_v2_' + userId);
+      const rawH = localStorage.getItem('tomix_home_v2_' + userId);
       if (rawH) {
         const parsedH = JSON.parse(rawH);
         if (parsedH && parsedH.ok) { homeData = parsedH; renderHomeView(parsedH); hasCachedHome = true; }
@@ -973,7 +973,7 @@ async function openHome(keepScroll, forceReload) {
     if (!d || !d.ok) throw new Error(d?.error || 'Неизвестный ответ сервера');
 
     if (d.botAvatar) applyBotAvatar(d.botAvatar);
-    else if (!localStorage.getItem('lx_bot_avatar_v2')) {
+    else if (!localStorage.getItem('tomix_bot_avatar_v2')) {
       fetch(`${API_URL}?action=bot_avatar&_t=${Date.now()}`).then(r => r.json()).then(a => { if (a?.ok && a.avatar) applyBotAvatar(a.avatar); }).catch(()=>{});
     }
 
@@ -985,7 +985,7 @@ async function openHome(keepScroll, forceReload) {
     }
 
     homeData = d;
-    try { localStorage.setItem('lx_home_v2_' + userId, JSON.stringify(d)); } catch (e) {}
+    try { localStorage.setItem('tomix_home_v2_' + userId, JSON.stringify(d)); } catch (e) {}
     if (homeActive) {
       renderHomeView(d);
       if (browseState.mode !== 'home' && browseState.mode !== 'watch') renderBrowseFast();
@@ -1395,7 +1395,7 @@ function syncHomeWatchlistLocal(added) {
     if (item) homeData.watch.unshift(item);
     else homeData.watch.unshift({ r: rNum, tp: type, t: $('title').textContent, y: '', p: $('poster').src || '', rt: tableTMDB, rk: tableKP, s: '' });
   }
-  try { localStorage.setItem('lx_home_v2_' + userId, JSON.stringify(homeData)); } catch (e) {}
+  try { localStorage.setItem('tomix_home_v2_' + userId, JSON.stringify(homeData)); } catch (e) {}
   $('watchCountHint').textContent = homeData.watch.length ? `Сохранено: ${homeData.watch.length}` : 'Мой список';
   if (homeActive) renderHomeView(homeData);
 }
