@@ -44,28 +44,12 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 6
 .h-search span:last-child{margin-left:auto;font-size:11px;font-weight:800;padding:4px 9px;border-radius:9px;background:rgba(143,211,255,.15);color:var(--ice)}
 
 .hero-wrap{position:relative;margin-bottom:16px}
-.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;border-radius:26px}
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;border-radius:26px;width:100%}
 .hero-track::-webkit-scrollbar{display:none}
-.hero-slide{position:relative;flex:0 0 100%;min-height:274px;border-radius:26px;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(255,255,255,.16);background:var(--plum);display:flex;align-items:flex-end;cursor:pointer;box-shadow:0 28px 54px -20px rgba(0,0,0,.92)}
-.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(18px) saturate(1.5) brightness(.5);transform:scale(1.18)}
-.hero-grad{position:absolute;inset:0;background:linear-gradient(95deg,rgba(11,10,18,.95) 0%,rgba(11,10,18,.78) 54%,rgba(11,10,18,.35) 100%),linear-gradient(180deg,rgba(11,10,18,.15) 0%,rgba(11,10,18,.97) 100%)}
-.hero-body{position:relative;z-index:2;display:flex;align-items:flex-end;gap:14px;padding:18px;width:100%}
-.hero-info{flex:1;min-width:0}
-.hero-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
-.hb{padding:4px 9px;border-radius:9px;font:800 10.5px Manrope}
-.hb.hot{background:rgba(255,93,115,.22);border:1px solid rgba(255,93,115,.5);color:#ffb3bd}
-.hb.kp{background:#d96226;color:#fff}
-.hb.tm{background:#e5a00d;color:#140e00}
-.hero-title{font:800 20px/1.16 Unbounded,sans-serif;color:#fff;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hero-meta{font-size:12px;color:var(--ice);font-weight:700;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-desc{font-size:12.5px;line-height:1.45;color:#dad4ee;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:13px}
-.hero-btns{display:flex;gap:8px;align-items:center}
-.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:13px;background:linear-gradient(100deg,var(--coral),#b35cff);color:#fff;font:800 12.5px Manrope;box-shadow:0 10px 24px -6px rgba(255,93,115,.75)}
-.hero-sub{display:inline-flex;align-items:center;gap:5px;padding:9px 12px;border-radius:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;font:700 12px Manrope}
-.hero-poster{width:110px;aspect-ratio:2/3;border-radius:16px;object-fit:cover;flex-shrink:0;box-shadow:0 20px 36px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.22);background:var(--plum)}
-.hero-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
-.hero-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);transition:width .25s,background .25s;cursor:pointer}
-.hero-dot.on{width:22px;background:var(--amber)}
+.hero-slide{position:relative;flex:0 0 100%;width:100%;min-width:100%;min-height:274px;border-radius:26px;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(255,255,255,.16);background:var(--plum);display:flex;align-items:flex-end;cursor:pointer;box-shadow:0 28px 54px -20px rgba(0,0,0,.92);isolation:isolate}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;opacity:.55}
+.hero-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(95deg,rgba(11,10,18,.95) 0%,rgba(11,10,18,.78) 54%,rgba(11,10,18,.35) 100%),linear-gradient(180deg,rgba(11,10,18,.15) 0%,rgba(11,10,18,.97) 100%)}
+.hero-body{position:relative;z-index:2;display:flex;align-items:flex-end;gap:14px;padding:18px;width:100%;box-sizing:border-box}
 
 .bento{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 .bcard{position:relative;overflow:hidden;padding:13px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:center;gap:11px;transition:transform .12s}
@@ -718,28 +702,78 @@ function closeGenresSheet() {
 
 function renderHero(hero) {
   const sec = $('heroSection'), track = $('heroTrack'), dots = $('heroDots');
-  heroItems = hero || [];
+  heroItems = Array.isArray(hero) ? hero : [];
   if (!heroItems.length) { sec.style.display = 'none'; return; }
   sec.style.display = 'block';
+
   track.innerHTML = heroItems.map((it, idx) => {
-  const tp = normType(it.tp);
-  const poster = it.p || 'https://via.placeholder.com/200x300?text=No+Poster';
-  const meta = [tp === 'movie' ? '🍿 Фильм' : '📺 Сериал', it.y, it.g].filter(Boolean).join(' • ');
-  return `<div class="hero-slide" data-r="${it.r}" data-tp="${tp}" data-idx="${idx}">...`;
-}).join('');
-  dots.innerHTML = heroItems.map((_, i) => `<div class="hero-dot${i === 0 ? ' on' : ''}" data-i="${i}"></div>`).join('');
+    const tp = normType(it.tp || it.type);
+    const row = it.r != null ? it.r : (it.rowIndex || 0);
+    const title = it.t || it.title || '';
+    const year = it.y || it.year || '';
+    const genres = it.g || it.genres || '';
+    const rk = it.rk || it.ratingKp || '';
+    const rt = it.rt || it.ratingTmdb || '';
+    const sInfo = it.s || '';
+    const desc = it.d || it.description || '';
+    const rawPoster = it.p || it.poster || '';
+    const poster = expandPoster(rawPoster) || 'https://via.placeholder.com/500x750?text=TOMIX';
+
+    const meta = [tp === 'movie' ? '🍿 Фильм' : '📺 Сериал', year, genres]
+      .filter(Boolean).join(' • ');
+
+    return `<div class="hero-slide" data-r="${row}" data-tp="${tp}" data-idx="${idx}">
+      <div class="hero-bg" style="background-image:url('${esc(poster)}')"></div>
+      <div class="hero-grad"></div>
+      <div class="hero-body">
+        <div class="hero-info">
+          <div class="hero-badges">
+            <span class="hb hot">✨ В фокусе</span>
+            ${rk ? `<span class="hb kp">КП ${esc(rk)}</span>` : ''}
+            ${rt ? `<span class="hb tm">IMDb ${esc(rt)}</span>` : ''}
+          </div>
+          <div class="hero-title">${esc(title)}</div>
+          <div class="hero-meta">${esc(meta)}</div>
+          ${desc ? `<div class="hero-desc">${esc(desc)}…</div>` : ''}
+          <div class="hero-btns">
+            <span class="hero-cta">▶ Подробнее</span>
+            ${sInfo ? `<span class="hero-sub">📺 ${esc(sInfo)}</span>` : ''}
+          </div>
+        </div>
+        <img class="hero-poster" src="${esc(poster)}" alt="" draggable="false">
+      </div>
+    </div>`;
+  }).join('');
+
+  dots.innerHTML = heroItems.map((_, i) =>
+    `<div class="hero-dot${i === 0 ? ' on' : ''}" data-i="${i}"></div>`
+  ).join('');
+
   track.onscroll = () => {
     const idx = Math.round(track.scrollLeft / (track.clientWidth || 1));
     dots.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('on', i === idx));
-    if (heroItems[idx]?.p) $('ambient').style.backgroundImage = `url("${heroItems[idx].p}")`;
+    const bg = heroItems[idx]?.p || heroItems[idx]?.poster;
+    if (bg) $('ambient').style.backgroundImage = `url("${expandPoster(bg)}")`;
   };
-  dots.onclick = ev => { const d = ev.target.closest('.hero-dot'); if (d) track.scrollTo({ left: (+d.dataset.i) * track.clientWidth, behavior: 'smooth' }); };
-  track.onclick = ev => { const sl = ev.target.closest('.hero-slide'); if (sl) openFromHome(+sl.dataset.r, sl.dataset.tp); };
-  if (heroItems[0]?.p) $('ambient').style.backgroundImage = `url("${heroItems[0].p}")`;
+
+  dots.onclick = ev => {
+    const d = ev.target.closest('.hero-dot');
+    if (d) track.scrollTo({ left: (+d.dataset.i) * track.clientWidth, behavior: 'smooth' });
+  };
+
+  track.onclick = ev => {
+    const sl = ev.target.closest('.hero-slide');
+    if (sl) openFromHome(+sl.dataset.r, normType(sl.dataset.tp));
+  };
+
+  const firstBg = heroItems[0]?.p || heroItems[0]?.poster;
+  if (firstBg) $('ambient').style.backgroundImage = `url("${expandPoster(firstBg)}")`;
+
   clearInterval(heroTimer);
   heroTimer = setInterval(() => {
     if (!homeActive || browseState.mode !== 'home' || searchOpen || currentCard) return;
-    const w = track.clientWidth || 1, next = (Math.round(track.scrollLeft / w) + 1) % heroItems.length;
+    const w = track.clientWidth || 1;
+    const next = (Math.round(track.scrollLeft / w) + 1) % heroItems.length;
     track.scrollTo({ left: next * w, behavior: 'smooth' });
   }, 6000);
 }
@@ -1278,8 +1312,9 @@ function resetCardUI() {
   const bb = $('main-action-btn'); bb.disabled = false; bb.innerHTML = '▶ Смотреть в боте'; bb.onclick = openInBot;
 }
 
-function openLocalCard(rIdx, tp) {
-  rowIndex = String(rIdx); type = normType(tp); currentCard = { kind: 'local', rowIndex, type };
+async function loadBasic() {
+  type = normType(type);
+  if (!rowIndex) { openHome(false, false); return; }
   resetCardUI();
   const pre = CATALOG_MAP.get(type + '_' + rowIndex);
   if (pre) {
